@@ -1,0 +1,284 @@
+demand_scenario_implementation_notes.txt
+DEMAND SCENARIO IMPLEMENTATION NOTES
+
+## Completed Features
+All spec items: 1, 2a-2i, 3, 4a-4b, 5a-5b, 6.1a-6.1d, 6.2a-6.2e (COMPLETE)
+
+## Files Modified
+- demand-scenario.html: Multi-model page structure
+- js/demand-scenario.js: All functionality (2550 lines)
+- css/styles.css: All styling
+- schema/README.md: CSV schema for ~160 columns
+- schema/scenario_template.csv: Multi-model CSV template
+
+## State Architecture (Spec 6.2)
+
+Multi-model state structure in js/demand-scenario.js:
+```javascript
+state = {
+  activeModel: 'nrg',  // Current tab: 'nrg', 'fanfest', or 'airports'
+  general: {           // Part 1: Shared parameters
+    dayType, selectedDate, international, domestic,
+    outsideRegion, insideRegion, tdmReduction
+  },
+  nrg: {              // NRG Stadium parameters
+    gameStartTime, gameDuration, attendance, spectator, fifaConstituent,
+    ingressTransit/TNC/WalkBike/Auto, egressTransit/TNC/WalkBike/Auto,
+    ingressProfile[18], egressProfile[18],  // 6am-11pm
+    selectedProfilePreset, arrivalODPattern, departureODPattern
+  },
+  fanfest: {          // Fan Fest parameters (no game time)
+    attendance,
+    ingress/egress mode shares,
+    ingressProfile[18], egressProfile[18],  // 6am-11pm
+    selectedProfilePreset, arrivalODPattern, departureODPattern
+  },
+  airports: {         // Airports parameters (24hr)
+    ingress/egress mode shares,
+    ingressProfile[24], egressProfile[24],  // midnight-11pm
+    selectedProfilePreset, arrivalODPattern, departureODPattern
+  }
+}
+```
+
+## HTML Structure (Spec 6.2)
+
+Page organized into three sections:
+1. **Import Section** (top): Import button + imported scenario name display
+2. **Part 1: General Parameters**: Day type, Int'l/Domestic split, Region split, TDM
+3. **Model Selector Buttons**: Three clickable tabs (NRG, Fan Fest, Airports)
+4. **Part 2: Model-Specific Sections**: Three sections (show/hide based on active tab)
+   - `#nrgSection` - Game time, attendance, spectator split, mode shares, profiles, OD patterns
+   - `#fanfestSection` - Attendance, mode shares, profiles, OD patterns
+   - `#airportsSection` - Mode shares, profiles (24hr), OD patterns
+
+### ID Naming Convention
+All model-specific elements use prefixes:
+- NRG Stadium: `nrg_*` (e.g., `nrg_attendance`, `nrg_ingressTransit`)
+- Fan Fest: `fanfest_*` (e.g., `fanfest_attendance`, `fanfest_profileChart`)
+- Airports: `airports_*` (e.g., `airports_ingressProfile`)
+
+General parameters have no prefix (e.g., `internationalSplit`, `tdmReduction`)
+
+## Tab Switching (Spec 6.2d)
+
+`switchModel(model)` function:
+- Updates `state.activeModel` to 'nrg', 'fanfest', or 'airports'
+- Toggles `.active` class on model selector buttons
+- Shows/hides model sections via `display: block/none`
+- Initializes profile chart for active model
+- Values persist across tab switches (stored in state)
+
+## Event Listeners
+
+Three setup functions called from `setupEventListeners()`:
+- `setupNRGListeners()` - Lines 427-597
+- `setupFanFestListeners()` - Lines 599-682
+- `setupAirportsListeners()` - Lines 684-758
+
+Each handles model-specific sliders, selects, and interactions. General parameter listeners defined in main `setupEventListeners()` function.
+
+## NRG Spectator/FIFA Split (Spec 2d)
+
+Interdependent sliders that must sum to NRG attendance:
+- `adjustNRGSplitProportional()`: Scales both proportionally when attendance changes
+- Manual slider adjustment: Other slider auto-adjusts to maintain sum
+- Constraints: Spectator max 58k, FIFA max 17k, both >= 0
+- `updateNRGSplitUI()`: Updates both sliders and displays
+
+## Mode Share Auto-Calculation (Spec 2f/2g)
+
+Six helper functions (two per model):
+- `updateNRGIngressAuto()` / `updateNRGEgressAuto()`
+- `updateFanFestIngressAuto()` / `updateFanFestEgressAuto()`
+- `updateAirportsIngressAuto()` / `updateAirportsEgressAuto()`
+
+Formula: `Auto = 100 - Transit - TNC - WalkBike`
+Auto value is read-only, recalculated on slider input events.
+
+## Profile Generation
+
+Three generation functions create default bell curves:
+- `generateDefaultProfilesNRG()`: Ingress peaks 1hr before game start, egress peaks at game end
+- `generateDefaultProfilesFanFest()`: Centered around 3pm (15:00)
+- `generateDefaultProfilesAirports()`: Double peaks at 8am and 6pm (airport traffic pattern)
+
+All use Gaussian distribution (σ=1.5 or 2.5), normalize to 100%, round to 0.1%
+
+## Profile Chart Objects
+
+Three chart objects with identical APIs but different configurations:
+
+### `nrgProfileChart`
+- Time range: 6am-11pm (18 hours, indices 0-17)
+- Special features: Red line (game start), orange line (game end)
+- `updateGameLines()` called on game time/duration changes
+
+### `fanfestProfileChart`
+- Time range: 6am-11pm (18 hours, indices 0-17)
+- No game time indicator lines
+
+### `airportsProfileChart`
+- Time range: midnight-11pm (24 hours, indices 0-23)
+- Hours array: ['12am', '1am', ..., '11pm']
+- Different spacing calculation: `(xEnd - xStart) / 23`
+
+### Common Chart Methods
+- `init()`: Initialize chart, generate defaults if needed
+- `renderChart()`: Draw SVG polylines from profile arrays
+- `renderPoints()`: Create draggable circles
+- `addDragHandlers()`: Enable drag to update values
+- `renderInputTable()`: Generate editable text input table
+- `updateTotals()`: Calculate sums with ✓/✗ validation indicators
+- `getX(index)`, `getY(percentage)`: Coordinate mapping
+- `roundToTenth(value)`: Ensure 0.1% precision
+
+## CSV Schema (Spec 6.2b)
+
+~160 columns organized as:
+1. Basic info (2): `scenarioName`, `timestamp`
+2. General parameters (7): `dayType`, `selectedDate`, `international`, `domestic`, `outsideRegion`, `insideRegion`, `tdmReduction`
+3. NRG parameters (~50): `nrg_gameStartTime`, `nrg_gameDuration`, `nrg_attendance`, `nrg_spectator`, `nrg_fifaConstituent`, mode shares (6), `nrg_ingress_6` through `nrg_ingress_23` (18), `nrg_egress_6` through `nrg_egress_23` (18), `nrg_arrivalODPattern`, `nrg_departureODPattern`
+4. Fan Fest parameters (~45): `fanfest_attendance`, mode shares (6), `fanfest_ingress_6` through `fanfest_ingress_23` (18), `fanfest_egress_6` through `fanfest_egress_23` (18), OD patterns (2)
+5. Airports parameters (~54): Mode shares (6), `airports_ingress_0` through `airports_ingress_23` (24), `airports_egress_0` through `airports_egress_23` (24), OD patterns (2)
+
+**Critical:** NRG/FanFest profiles use hours 6-23, Airports uses hours 0-23
+
+## CSV Export (`exportScenarioToCSV`)
+
+Three-step flow (Spec 6.1c):
+1. Validate all three models with `validateScenario()`
+2. Show summary modal with `displaySummaryTable()`
+3. Prompt for scenario name, then download CSV
+
+CSV construction (lines 2297-2493):
+- Builds header array with all column names
+- Builds values array from state (general + nrg + fanfest + airports)
+- Profile values formatted to 1 decimal: `val.toFixed(1)`
+- Filename: `ScenarioName_YYYY-MM-DD-HH-MM-SS.csv`
+
+## CSV Import (`importScenarioFromCSV`)
+
+Parses CSV and updates all models (lines 1920-2294):
+1. Parse header row and data row
+2. Map columns to state values
+3. Update general parameters and UI
+4. Update NRG parameters and UI
+5. Load NRG profiles (18 values: hours 6-23)
+6. Update Fan Fest parameters and UI
+7. Load Fan Fest profiles (18 values: hours 6-23)
+8. Update Airports parameters and UI
+9. Load Airports profiles (24 values: hours 0-23)
+10. Refresh all three profile charts
+11. Display imported scenario name (Spec 6.1d)
+
+Profile loading loops:
+- NRG/FanFest: `for (let i = 6; i <= 23; i++)` → 18 values
+- Airports: `for (let i = 0; i <= 23; i++)` → 24 values
+
+## Validation (`validateScenario`)
+
+Checks all three models (lines 2496-2544):
+- NRG ingress/egress profiles sum to 100% (±0.1% tolerance)
+- NRG spectator + FIFA = attendance
+- Fan Fest ingress/egress profiles sum to 100%
+- Airports ingress/egress profiles sum to 100%
+
+Returns array of error messages or empty array if valid.
+
+## Summary Display (Spec 6.1c)
+
+`displaySummaryTable()` (lines 1801-1917):
+- Shows all parameters from all three models in styled table
+- Alternating row colors for readability
+- Profile totals with ✓ (valid) or ✗ (invalid) indicators
+- Modal buttons centered with 16px gap
+
+## Imported Scenario Name Display (Spec 6.1d)
+
+When CSV imported:
+- Extracts `scenarioName` from first column
+- Displays in `#importedScenarioName` div below import button
+- Styled with accent-colored left border, bold scenario name
+
+## Spec 6.1a Constraint
+
+Outside Region / Inside Region split enforces: **Outside Region >= International**
+- Implemented in `regionSplitSlider` event listener (lines 264-288)
+- Auto-adjusts International down if Outside Region decreases below it
+- Auto-adjusts Outside Region up if International increases above it
+- Explanatory note displayed above sliders
+
+## Spec 6.1b Profile Presets
+
+Dropdown "Select from Prior Events" added to each model's profile section:
+- Options: Default, Event 1/2/3 Placeholder
+- State: `selectedProfilePreset` tracked per model
+- Functionality: Preset loading to be implemented in future
+
+## Key Functions Reference
+
+**Initialization:**
+- `init()` - Called on DOMContentLoaded, sets up page
+- `initializeSliders()` - Applies gradient backgrounds to all sliders
+- `switchModel(model)` - Switches between model tabs
+
+**Helper Functions:**
+- `formatNumber(num)` - Adds commas to numbers (e.g., 75000 → "75,000")
+- `updateSliderBackground(slider)` - Applies blue-purple gradient based on value
+
+**NRG Specific:**
+- `adjustNRGSplitProportional()` - Scales spectator/FIFA when attendance changes
+- `updateNRGSplitUI()` - Updates sliders and displays
+- `updateNRGIngressAuto()` / `updateNRGEgressAuto()` - Recalculates auto values
+- `generateDefaultProfilesNRG()` - Creates game-time-based bell curves
+
+**Fan Fest Specific:**
+- `updateFanFestIngressAuto()` / `updateFanFestEgressAuto()`
+- `generateDefaultProfilesFanFest()` - Creates afternoon-centered profiles
+
+**Airports Specific:**
+- `updateAirportsIngressAuto()` / `updateAirportsEgressAuto()`
+- `generateDefaultProfilesAirports()` - Creates morning/evening double-peak profiles
+
+**Export/Import:**
+- `validateScenario()` - Validates all models before export
+- `displaySummaryTable()` - Shows summary modal with all parameters
+- `exportScenarioToCSV(scenarioName)` - Generates and downloads CSV
+- `importScenarioFromCSV(csvContent)` - Parses CSV and updates state/UI
+
+## CSS Classes
+
+Key classes used:
+- `.event-btn` - Model selector buttons
+- `.event-btn.active` - Selected model button
+- `.model-section` - Container for model-specific parameters
+- `.imported-scenario-name` - Imported name display (6.1d)
+- `.summary-table` - Export summary table (6.1c)
+- `.modal.show` - Display modal
+- `.control-row` - 2-column grid for side-by-side controls
+- `.section-divider` - Thin gray separator line
+- `.slider` - Range input with gradient background
+- `.mode-share-grid` - 2x2 grid for mode share controls
+- `.mode-item.readonly` - Auto value display (read-only)
+
+## Testing Notes
+
+To verify implementation:
+1. Tab switching works, values persist across tabs
+2. General parameters update for all models
+3. NRG spectator/FIFA split maintains sum to attendance
+4. All mode shares auto-calculate Auto values
+5. Profile charts render correctly (18hrs for NRG/FanFest, 24hrs for Airports)
+6. NRG game time lines update when start/duration changes
+7. Dragging profile points and text inputs both work
+8. Export validates all three models
+9. Summary shows all parameters
+10. Import populates all three models, displays scenario name
+11. 6.1a constraint: Outside Region >= International enforced
+12. CSV has ~160 columns with correct model prefixes
+
+## Future Work
+
+- Implement profile preset loading (currently dropdown tracked but not functional)
+- Add more preset options based on actual event data

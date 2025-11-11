@@ -1,0 +1,508 @@
+/**
+ * TMP Scenario Page JavaScript
+ * Handles placeholder maps and interactive components for the TMP Scenario (Supply) page
+ */
+
+// Global map instances
+let nrgClosuresMap = null;
+let fanfestClosuresMap = null;
+let priorityRoutesMap = null;
+let plannedConstructionMap = null;
+
+// Tab state
+let activeTab = 'roadNetwork'; // 'roadNetwork', 'transitService', or 'parkingRideshare'
+
+/**
+ * Switch between category tabs
+ * @param {string} tab - The tab to switch to
+ */
+function switchTab(tab) {
+  activeTab = tab;
+
+  // Get tab buttons
+  const btnRoadNetwork = document.getElementById('btnRoadNetwork');
+  const btnTransitService = document.getElementById('btnTransitService');
+  const btnParkingRideshare = document.getElementById('btnParkingRideshare');
+
+  // Get sections
+  const roadNetworkSection = document.getElementById('roadNetworkSection');
+  const transitServiceSection = document.getElementById('transitServiceSection');
+  const parkingRideshareSection = document.getElementById('parkingRideshareSection');
+
+  // Update button states
+  btnRoadNetwork.classList.toggle('active', tab === 'roadNetwork');
+  btnTransitService.classList.toggle('active', tab === 'transitService');
+  btnParkingRideshare.classList.toggle('active', tab === 'parkingRideshare');
+
+  // Show/hide sections
+  roadNetworkSection.style.display = tab === 'roadNetwork' ? 'block' : 'none';
+  transitServiceSection.style.display = tab === 'transitService' ? 'block' : 'none';
+  parkingRideshareSection.style.display = tab === 'parkingRideshare' ? 'block' : 'none';
+
+  // Re-invalidate maps when switching to Road Network tab to ensure proper rendering
+  if (tab === 'roadNetwork') {
+    setTimeout(() => {
+      if (nrgClosuresMap) nrgClosuresMap.invalidateSize();
+      if (fanfestClosuresMap) fanfestClosuresMap.invalidateSize();
+      if (priorityRoutesMap) priorityRoutesMap.invalidateSize();
+      if (plannedConstructionMap) plannedConstructionMap.invalidateSize();
+    }, 100);
+  }
+}
+
+/**
+ * Creates a placeholder Leaflet map centered on Houston
+ * @param {string} containerId - The ID of the HTML element to contain the map
+ * @param {string} label - Optional label to display on the map
+ * @returns {object} Leaflet map instance
+ */
+function createPlaceholderMap(containerId, label = 'Placeholder Map - Data Pending') {
+  // Houston coordinates
+  const houstonLat = 29.7604;
+  const houstonLng = -95.3698;
+  const zoomLevel = 10;
+
+  // Initialize the map
+  const map = L.map(containerId, {
+    center: [houstonLat, houstonLng],
+    zoom: zoomLevel,
+    scrollWheelZoom: false
+  });
+
+  // Add Esri satellite imagery tile layer
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  // Add a marker at Houston center with popup
+  const marker = L.marker([houstonLat, houstonLng]).addTo(map);
+  marker.bindPopup(`<b>${label}</b><br>Houston, TX`).openPopup();
+
+  return map;
+}
+
+/**
+ * Creates a road closure map with GeoJSON data
+ * @param {string} containerId - The ID of the HTML element to contain the map
+ * @param {string} geojsonPath - Path to the GeoJSON file
+ * @param {string} lineColor - Color for the road closure lines
+ * @returns {object} Leaflet map instance
+ */
+async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
+  // Initialize the map with basic settings
+  const map = L.map(containerId, {
+    scrollWheelZoom: true,
+    zoomControl: true
+  });
+
+  // Add Esri satellite imagery tile layer
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  try {
+    // Fetch the GeoJSON data
+    const response = await fetch(geojsonPath);
+    const geojsonData = await response.json();
+
+    // Add GeoJSON layer to the map
+    const geojsonLayer = L.geoJSON(geojsonData, {
+      style: function(feature) {
+        // Style for LineString features
+        if (feature.geometry.type === 'LineString') {
+          return {
+            color: lineColor,
+            weight: 6,
+            opacity: 0.8
+          };
+        }
+      },
+      pointToLayer: function(feature, latlng) {
+        // Style for Point features (like Gate 11)
+        return L.circleMarker(latlng, {
+          radius: 8,
+          fillColor: lineColor,
+          color: '#fff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.8
+        });
+      },
+      onEachFeature: function(feature, layer) {
+        // Add tooltip with description on mouseover
+        if (feature.properties && feature.properties.description) {
+          layer.bindTooltip(feature.properties.description, {
+            permanent: false,
+            sticky: true,
+            className: 'road-closure-tooltip',
+            maxWidth: 250
+          });
+        }
+      }
+    }).addTo(map);
+
+    // Fit the map to the bounds of the GeoJSON features
+    const bounds = geojsonLayer.getBounds();
+    map.fitBounds(bounds, { padding: [30, 30] });
+
+  } catch (error) {
+    console.error('Error loading GeoJSON:', error);
+    // Set a default view if GeoJSON loading fails
+    map.setView([29.7604, -95.3698], 12);
+  }
+
+  return map;
+}
+
+/**
+ * Initialize all maps on the page
+ */
+async function initializeMaps() {
+  // Road Closures Maps with GeoJSON data
+  nrgClosuresMap = await createRoadClosureMap(
+    'nrgClosuresMap',
+    'specs/road_closures/nrg_closures.geojson',
+    '#ff5733' // Orange-red for NRG
+  );
+
+  fanfestClosuresMap = await createRoadClosureMap(
+    'fanfestClosuresMap',
+    'specs/road_closures/fanfest_closures.geojson',
+    '#5b6cf8' // Blue-purple for Fan Fest
+  );
+
+  // Priority Routes Map (placeholder)
+  priorityRoutesMap = createPlaceholderMap('priorityRoutesMap', 'Priority Routes Map');
+
+  // Planned Construction Map (placeholder)
+  plannedConstructionMap = createPlaceholderMap('plannedConstructionMap', 'Planned Construction Map');
+}
+
+/**
+ * Update slider gradient background for WebKit browsers
+ * @param {HTMLElement} slider - The slider element
+ */
+function updateSliderGradient(slider) {
+  const min = slider.min || 0;
+  const max = slider.max || 100;
+  const value = slider.value;
+  const percentage = ((value - min) / (max - min)) * 100;
+
+  // Apply gradient background: gradient to the left of thumb, gray to the right
+  slider.style.background = `linear-gradient(to right, #5b6cf8 0%, #9333ea ${percentage}%, #e0e0e0 ${percentage}%, #e0e0e0 100%)`;
+}
+
+/**
+ * Initialize holistic transit outlook sliders and event listeners
+ */
+function initializeHolisticTransit() {
+  // List of all holistic transit categories
+  const categories = [
+    'firstlast',
+    'highvisitor',
+    'parkride',
+    'regional',
+    'private'
+  ];
+
+  // Function to calculate and update total holistic capacity
+  function updateTotalHolisticCapacity() {
+    let total = 0;
+    categories.forEach(category => {
+      const slider = document.getElementById(`holistic_${category}`);
+      if (slider) {
+        total += parseInt(slider.value);
+      }
+    });
+
+    // Update the display
+    const totalDisplay = document.getElementById('totalHolisticCapacity');
+    if (totalDisplay) {
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  // Set up event listeners for each category slider
+  categories.forEach(category => {
+    const slider = document.getElementById(`holistic_${category}`);
+    const valueDisplay = document.getElementById(`holistic_${category}Value`);
+
+    if (slider && valueDisplay) {
+      // Initialize gradient
+      updateSliderGradient(slider);
+
+      // Update display, gradient, and total when slider changes
+      slider.addEventListener('input', function() {
+        valueDisplay.textContent = parseInt(this.value).toLocaleString();
+        updateSliderGradient(this);
+        updateTotalHolisticCapacity();
+      });
+    }
+  });
+
+  // Initial calculation
+  updateTotalHolisticCapacity();
+}
+
+/**
+ * Initialize transit service sliders and event listeners
+ */
+function initializeTransitService() {
+  // List of all transit agencies
+  const agencies = [
+    'galveston',
+    'harris',
+    'metro',
+    'brazos',
+    'conroe',
+    'colorado',
+    'gulfcoast',
+    'fortbend',
+    'woodlands'
+  ];
+
+  // Function to calculate and update total transit capacity
+  function updateTotalTransitCapacity() {
+    let total = 0;
+    agencies.forEach(agency => {
+      const slider = document.getElementById(`transit_${agency}`);
+      if (slider) {
+        total += parseInt(slider.value);
+      }
+    });
+
+    // Update the display
+    const totalDisplay = document.getElementById('totalTransitCapacity');
+    if (totalDisplay) {
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  // Set up event listeners for each agency slider
+  agencies.forEach(agency => {
+    const slider = document.getElementById(`transit_${agency}`);
+    const valueDisplay = document.getElementById(`transit_${agency}Value`);
+
+    if (slider && valueDisplay) {
+      // Initialize gradient
+      updateSliderGradient(slider);
+
+      // Update display, gradient, and total when slider changes
+      slider.addEventListener('input', function() {
+        valueDisplay.textContent = parseInt(this.value).toLocaleString();
+        updateSliderGradient(this);
+        updateTotalTransitCapacity();
+      });
+    }
+  });
+
+  // Initial calculation
+  updateTotalTransitCapacity();
+}
+
+/**
+ * Initialize parking calculations for NRG Stadium
+ */
+function initializeParkingNRG() {
+  const spacesSlider = document.getElementById('parking_nrg_spaces');
+  const ppvSlider = document.getElementById('parking_nrg_ppv');
+  const spacesValue = document.getElementById('parking_nrg_spacesValue');
+  const ppvValue = document.getElementById('parking_nrg_ppvValue');
+  const totalDisplay = document.getElementById('parking_nrg_total');
+
+  function updateParkingTotal() {
+    if (spacesSlider && ppvSlider && totalDisplay) {
+      const spaces = parseInt(spacesSlider.value);
+      const ppv = parseFloat(ppvSlider.value);
+      const total = Math.round(spaces * ppv);
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  if (spacesSlider && spacesValue) {
+    updateSliderGradient(spacesSlider);
+    spacesSlider.addEventListener('input', function() {
+      spacesValue.textContent = parseInt(this.value).toLocaleString();
+      updateSliderGradient(this);
+      updateParkingTotal();
+    });
+  }
+
+  if (ppvSlider && ppvValue) {
+    updateSliderGradient(ppvSlider);
+    ppvSlider.addEventListener('input', function() {
+      ppvValue.textContent = parseFloat(this.value).toFixed(1);
+      updateSliderGradient(this);
+      updateParkingTotal();
+    });
+  }
+
+  // Initial calculation
+  updateParkingTotal();
+}
+
+/**
+ * Initialize parking calculations for Fan Fest
+ */
+function initializeParkingFanFest() {
+  const spacesSlider = document.getElementById('parking_fanfest_spaces');
+  const ppvSlider = document.getElementById('parking_fanfest_ppv');
+  const spacesValue = document.getElementById('parking_fanfest_spacesValue');
+  const ppvValue = document.getElementById('parking_fanfest_ppvValue');
+  const totalDisplay = document.getElementById('parking_fanfest_total');
+
+  function updateParkingTotal() {
+    if (spacesSlider && ppvSlider && totalDisplay) {
+      const spaces = parseInt(spacesSlider.value);
+      const ppv = parseFloat(ppvSlider.value);
+      const total = Math.round(spaces * ppv);
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  if (spacesSlider && spacesValue) {
+    updateSliderGradient(spacesSlider);
+    spacesSlider.addEventListener('input', function() {
+      spacesValue.textContent = parseInt(this.value).toLocaleString();
+      updateSliderGradient(this);
+      updateParkingTotal();
+    });
+  }
+
+  if (ppvSlider && ppvValue) {
+    updateSliderGradient(ppvSlider);
+    ppvSlider.addEventListener('input', function() {
+      ppvValue.textContent = parseFloat(this.value).toFixed(1);
+      updateSliderGradient(this);
+      updateParkingTotal();
+    });
+  }
+
+  // Initial calculation
+  updateParkingTotal();
+}
+
+/**
+ * Initialize rideshare calculations for NRG Stadium
+ */
+function initializeRideshareNRG() {
+  const pickupsSlider = document.getElementById('rideshare_nrg_pickups');
+  const ppvSlider = document.getElementById('rideshare_nrg_ppv');
+  const pickupsValue = document.getElementById('rideshare_nrg_pickupsValue');
+  const ppvValue = document.getElementById('rideshare_nrg_ppvValue');
+  const totalDisplay = document.getElementById('rideshare_nrg_total');
+
+  function updateRideshareTotal() {
+    if (pickupsSlider && ppvSlider && totalDisplay) {
+      const pickups = parseInt(pickupsSlider.value);
+      const ppv = parseFloat(ppvSlider.value);
+      const total = Math.round(pickups * ppv);
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  if (pickupsSlider && pickupsValue) {
+    updateSliderGradient(pickupsSlider);
+    pickupsSlider.addEventListener('input', function() {
+      pickupsValue.textContent = parseInt(this.value).toLocaleString();
+      updateSliderGradient(this);
+      updateRideshareTotal();
+    });
+  }
+
+  if (ppvSlider && ppvValue) {
+    updateSliderGradient(ppvSlider);
+    ppvSlider.addEventListener('input', function() {
+      ppvValue.textContent = parseFloat(this.value).toFixed(1);
+      updateSliderGradient(this);
+      updateRideshareTotal();
+    });
+  }
+
+  // Initial calculation
+  updateRideshareTotal();
+}
+
+/**
+ * Initialize rideshare calculations for Fan Fest
+ */
+function initializeRideshareFanFest() {
+  const pickupsSlider = document.getElementById('rideshare_fanfest_pickups');
+  const ppvSlider = document.getElementById('rideshare_fanfest_ppv');
+  const pickupsValue = document.getElementById('rideshare_fanfest_pickupsValue');
+  const ppvValue = document.getElementById('rideshare_fanfest_ppvValue');
+  const totalDisplay = document.getElementById('rideshare_fanfest_total');
+
+  function updateRideshareTotal() {
+    if (pickupsSlider && ppvSlider && totalDisplay) {
+      const pickups = parseInt(pickupsSlider.value);
+      const ppv = parseFloat(ppvSlider.value);
+      const total = Math.round(pickups * ppv);
+      totalDisplay.textContent = total.toLocaleString();
+    }
+  }
+
+  if (pickupsSlider && pickupsValue) {
+    updateSliderGradient(pickupsSlider);
+    pickupsSlider.addEventListener('input', function() {
+      pickupsValue.textContent = parseInt(this.value).toLocaleString();
+      updateSliderGradient(this);
+      updateRideshareTotal();
+    });
+  }
+
+  if (ppvSlider && ppvValue) {
+    updateSliderGradient(ppvSlider);
+    ppvSlider.addEventListener('input', function() {
+      ppvValue.textContent = parseFloat(this.value).toFixed(1);
+      updateSliderGradient(this);
+      updateRideshareTotal();
+    });
+  }
+
+  // Initial calculation
+  updateRideshareTotal();
+}
+
+/**
+ * Page initialization
+ */
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('TMP Scenario page loaded');
+
+  // Initialize all placeholder maps
+  initializeMaps();
+
+  // Initialize holistic transit functionality
+  initializeHolisticTransit();
+
+  // Initialize transit service functionality
+  initializeTransitService();
+
+  // Initialize parking functionality
+  initializeParkingNRG();
+  initializeParkingFanFest();
+
+  // Initialize rideshare functionality
+  initializeRideshareNRG();
+  initializeRideshareFanFest();
+
+  // Set up tab switching event listeners
+  const btnRoadNetwork = document.getElementById('btnRoadNetwork');
+  const btnTransitService = document.getElementById('btnTransitService');
+  const btnParkingRideshare = document.getElementById('btnParkingRideshare');
+
+  if (btnRoadNetwork) {
+    btnRoadNetwork.addEventListener('click', () => switchTab('roadNetwork'));
+  }
+
+  if (btnTransitService) {
+    btnTransitService.addEventListener('click', () => switchTab('transitService'));
+  }
+
+  if (btnParkingRideshare) {
+    btnParkingRideshare.addEventListener('click', () => switchTab('parkingRideshare'));
+  }
+});

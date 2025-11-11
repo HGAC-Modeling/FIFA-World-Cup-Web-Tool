@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H-GAC - Scenario Planning and Event Evaluation Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1501</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">e2e2fabf-458f-4b82-94fb-a00419ba0991</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-1501, NMHUSEVQPPWE-1272307384-1501</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+  <header>
+    <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
+    <div class="tabs">
+      <div class="tab active">Overview</div>
+      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Scenario</a></div>
+      <div class="tab"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Performance Measures</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+    </div>
+    <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Scenario Planning and Event Evaluation Dashboard</h1>
+        <h2 class="hero-subtitle">SPEED</h2>
+        <p class="hero-description">
+          A comprehensive tool for analyzing transportation patterns, planning demand scenarios, 
+          and evaluating event impacts for major sporting events and special occasions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Cards -->
+    <div class="navigation-grid">
+      <div class="nav-card" onclick="window.location.href='big-data-analysis.html'">
+        <div class="nav-icon">📊</div>
+        <h3>Prior Events Analysis</h3>
+        <p>Analyze historical data from previous events including College Football, Playoffs, Beyoncé Concert, and Football Games. View arrival/departure profiles, origin-destination flows, and ridership patterns.</p>
+        <div class="nav-features">
+          <span class="feature-tag">Historical Data</span>
+          <span class="feature-tag">Trip Analysis</span>
+          <span class="feature-tag">Flow Patterns</span>
+        </div>
+      </div>
+
+      
+
+      <div class="nav-card" onclick="window.location.href='demand-scenario.html'">
+        <div class="nav-icon">🎯</div>
+        <h3>Demand Scenario</h3>
+        <p>Create and model transportation demand scenarios for upcoming events. Configure arrival/departure profiles, mode shares, and event parameters for planning purposes.</p>
+        <div class="nav-features">
+          <span class="feature-tag">Scenario Planning</span>
+          <span class="feature-tag">Mode Share</span>
+          <span class="feature-tag">Custom Profiles</span>
+        </div>
+      </div>
+
+      <div class="nav-card" onclick="window.location.href='tmp-scenario.html'">
+        <div class="nav-icon">🚦</div>
+        <h3>Supply Scenario</h3>
+        <p>Transportation Management Plan scenario modeling with traffic flow analysis, route performance evaluation, and congestion impact assessment.</p>
+        <div class="nav-features">
+          <span class="feature-tag">Traffic Management</span>
+          <span class="feature-tag">Route Analysis</span>
+          <span class="feature-tag">Performance Metrics</span>
+        </div>
+      </div>
+
+      <div class="nav-card" onclick="window.location.href='traffic-analysis-summary.html'">
+        <div class="nav-icon">🛣️</div>
+        <h3>Performance Measures</h3>
+        <p>Comprehensive traffic analysis reports with performance summaries, delay analysis, and transportation system evaluation metrics.</p>
+        <div class="nav-features">
+          <span class="feature-tag">Performance Reports</span>
+          <span class="feature-tag">Delay Analysis</span>
+          <span class="feature-tag">System Metrics</span>
+        </div>
+      </div>
+
+      <div class="nav-card" onclick="window.location.href='post-event-analysis.html'">
+        <div class="nav-icon">📈</div>
+        <h3>Post Event Analysis</h3>
+        <p>Comprehensive post-event evaluation tools with interactive maps, arrival/departure analysis, and origin-destination chord diagrams for understanding event impacts.</p>
+        <div class="nav-features">
+          <span class="feature-tag">Interactive Maps</span>
+          <span class="feature-tag">Chord Diagrams</span>
+          <span class="feature-tag">Time Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start Guide -->
+    <div class="quick-start-section">
+      <h2>Quick Start Guide</h2>
+      <div class="guide-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Analyze Historical Data</h4>
+            <p>Start with the <strong>Prior Events Analysis</strong> to understand patterns from similar past events and establish baseline expectations.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Create Demand Scenarios</h4>
+            <p>Use the <strong>Demand Scenario</strong> tool to model transportation demand for your upcoming event with custom parameters.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Plan Transportation Management</h4>
+            <p>Develop TMP scenarios using the <strong>TMP Scenario</strong> tool to optimize traffic flow and minimize congestion.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Evaluate Performance</h4>
+            <p>After your event, use <strong>Post Event Analysis</strong> to evaluate actual performance against predictions and update future scenarios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Overview -->
+    <div class="features-section">
+      <h2>Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🗺️</div>
+          <h4>Interactive Mapping</h4>
+          <p>Visualize transportation patterns with interactive maps showing trip origins, destinations, and flow patterns.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <h4>Data Visualization</h4>
+          <p>Comprehensive charts, graphs, and chord diagrams to analyze complex transportation data relationships.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <h4>Real-time Analysis</h4>
+          <p>Dynamic analysis tools that update in real-time as you adjust parameters and scenarios.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎛️</div>
+          <h4>Scenario Modeling</h4>
+          <p>Create and compare multiple transportation scenarios to optimize planning decisions.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>Houston-Galveston Area Council • 3555 Timmons Ln, Houston, TX 77027</div>
+    <div class="socials">
+      <a href="#" class="soc">f</a>
+      <a href="#" class="soc">x</a>
+      <a href="#" class="soc">i</a>
+      <a href="#" class="soc">in</a>
+      <a href="#" class="soc">▶</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H-GAC - TMP Scenario</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1274</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">da027d94-4151-4d5f-b10f-57e7462fb709</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-1274, NMHUSEVQPPWE-1272307384-1274</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+  <header>
+    <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
+    <div class="tabs">
+      <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
+      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
+      
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
+      <div class="tab active">Supply Scenario</div>
+      <div class="tab"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Performance Measures</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+    </div>
+    <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
+  </header>
+
+  <main>
+    <div class="control-panel">
+      <!-- Page Introduction -->
+      <div class="section">
+        <h1 style="margin: 0 0 12px 0; font-size: 28px; color: var(--ink);">Supply Scenario</h1>
+        <p class="profile-note" style="font-size: 14px; margin-bottom: 0;">
+          This page displays predetermined supply information for the FIFA World Cup events, including road network conditions, transit service capacity, parking availability, and rideshare operations.
+        </p>
+      </div>
+
+      <!-- CATEGORY TABS -->
+      <div class="section">
+        <div class="event-selector">
+          <button class="event-btn active" id="btnRoadNetwork">Road Network</button>
+          <button class="event-btn" id="btnTransitService">Transit Service</button>
+          <button class="event-btn" id="btnParkingRideshare">Parking & Rideshare</button>
+        </div>
+      </div>
+
+      <!-- SECTION 1: ROAD NETWORK -->
+      <div class="section" id="roadNetworkSection">
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Road Network</h2>
+        <p class="profile-note" style="margin-bottom: 20px;">
+          View road closures, priority routes, and construction information affecting the FIFA World Cup events.
+        </p>
+
+        <!-- 1a: Road Closures -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Road Closures</div>
+          <div class="bd">
+            <p class="profile-note">Street closures implemented for event safety and operations.</p>
+
+            <!-- Maps and Text Side by Side -->
+            <div class="control-row">
+              <!-- Two Maps Stacked (Left) -->
+              <div>
+                <!-- NRG Stadium Closures Map -->
+                <div style="margin-bottom: 16px;">
+                  <label class="control-label" style="margin-bottom: 8px; display: block;">NRG Stadium Area</label>
+                  <div id="nrgClosuresMap" style="height: 350px; border-radius: var(--radius);"></div>
+                </div>
+
+                <!-- Fan Fest Closures Map -->
+                <div>
+                  <label class="control-label" style="margin-bottom: 8px; display: block;">Fan Fest Area (East Downtown)</label>
+                  <div id="fanfestClosuresMap" style="height: 350px; border-radius: var(--radius);"></div>
+                </div>
+              </div>
+
+              <!-- Road Closures Text List (Right) -->
+              <div style="line-height: 1.8;">
+                <div style="margin-bottom: 16px;">
+                  <strong style="color: var(--ink);">Road Closures near NRG Stadium:</strong>
+                  <ul style="margin: 8px 0; padding-left: 24px;">
+                    <li>Closure on McNee Rd. (potential)</li>
+                    <li>Closure on Lantern Point Dr</li>
+                    <li>Closure on Murworth Dr</li>
+                    <li>Closure on Kirby Dr. between Westridge St. and Gate 11 could be as early as 6 hours prior to the start of the game</li>
+                    <li>The section of Kirby Dr. south of Westridge St. will likely be closed during half-time to accomodate pedestrian movement.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <strong style="color: var(--ink);">Road Closures near Fan Fest:</strong>
+
+                  <div style="margin-top: 12px; margin-left: 16px;">
+                    <strong style="color: var(--accent); font-size: 14px;">Planned closures for FFF:</strong>
+                    <ul style="margin: 8px 0; padding-left: 24px;">
+                      <li>Polk St. from Hutchins St. to Emancipation Ave</li>
+                      <li>Dallas from Hutchins St. to Emancipation Ave</li>
+                      <li>Lamar from Hutchins St. to Emancipation Ave</li>
+                      <li>McKinney from Hutchins St. to Emancipation Ave</li>
+                      <li>Walker from Hutchins St. to Emancipation Ave</li>
+                      <li>Hutchins St. from Polk St. to Walker St.</li>
+                    </ul>
+                  </div>
+
+                  <div style="margin-top: 12px; margin-left: 16px;">
+                    <strong style="color: var(--accent); font-size: 14px;">Additional Potential Closures for Public Safety (in addition to above):</strong>
+                    <ul style="margin: 8px 0; padding-left: 24px;">
+                      <li>Polk St. to Chartres St. (Chartres remains open)</li>
+                      <li>Dallas to Chartres St. (Chartres remains open)</li>
+                      <li>Lamar to Chartres St. (Chartres remains open)</li>
+                      <li>McKinney to Chartres St. (Chartres remains open)</li>
+                      <li>Walker St. to Chartres St. (Chartres remains open)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1b & 1d: Priority Routes and Planned Construction Side by Side -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Priority Routes & Planned Construction</div>
+          <div class="bd">
+            <div class="control-row">
+              <!-- 1b: Priority Routes -->
+              <div class="control-group">
+                <label class="control-label">Priority Routes</label>
+                <p class="profile-note">Routes sectioned off by law enforcement for safety and emergency access.</p>
+                <div id="priorityRoutesMap" style="height: 500px; border-radius: var(--radius);"></div>
+                <p class="profile-note" style="margin-top: 12px; font-style: italic;">
+                  Data pending - will display priority route corridors.
+                </p>
+              </div>
+
+              <!-- 1d: Planned Construction -->
+              <div class="control-group">
+                <label class="control-label">Planned Construction During FIFA</label>
+                <p class="profile-note">Construction projects scheduled during the FIFA World Cup period.</p>
+                <div id="plannedConstructionMap" style="height: 500px; border-radius: var(--radius);"></div>
+                <p class="profile-note" style="margin-top: 12px; font-style: italic;">
+                  Shapefile data pending - will display planned construction zones.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1c: Houston TranStar -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Current Construction - Houston TranStar</div>
+          <div class="bd">
+            <p class="profile-note">Real-time construction and incident information from Houston TranStar.</p>
+            <iframe
+              src="https://traffic.houstontranstar.org/layers/layers_ve.aspx?&inc=true&rc=true&rfw=true&lc=true"
+              style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
+              title="Houston TranStar Traffic Map">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: TRANSIT SERVICE -->
+      <div class="section" id="transitServiceSection" style="display: none;">
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Transit Service</h2>
+
+        <!-- HOLISTIC TRANSIT OUTLOOK -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Holistic Transit Outlook</div>
+          <div class="bd">
+            <p class="profile-note">Set the utilization targets for each transit service category.</p>
+
+            <!-- Transit Categories - 2 columns -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 30px;">
+
+              <!-- Category 1: First / Last Mile -->
+              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">First / Last Mile</h3>
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Locations:</strong> Texas Medical Center, Rice University Stadium, Fannin South Station P&R (1,500 spaces)
+                </div>
+                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Service:</strong> Red Line for first & last mile. Direct shuttles to stadium from TMC & Rice Univ.
+                </div>
+                <label class="control-label">Utilization (Target: 8,000)</label>
+                <input type="range" id="holistic_firstlast" class="slider" min="0" max="8000" step="200" value="4000">
+                <div class="slider-value"><span id="holistic_firstlastValue">4,000</span> total trips</div>
+              </div>
+
+              <!-- Category 2: High Visitor Locations -->
+              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">High Visitor Locations</h3>
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Locations:</strong> Downtown, Galleria, Fan Fest
+                </div>
+                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus.
+                </div>
+                <label class="control-label">Utilization (Target: 6,000)</label>
+                <input type="range" id="holistic_highvisitor" class="slider" min="0" max="6000" step="200" value="3000">
+                <div class="slider-value"><span id="holistic_highvisitorValue">3,000</span> total trips</div>
+              </div>
+
+              <!-- Category 3: Park & Ride Locations -->
+              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Park & Ride Locations</h3>
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&R (922 spaces), West Bellfort P&R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&R (1,468 spaces), Butler Stadium, Barnett, Delmar
+                </div>
+                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Service:</strong> Direct bus service from key P&Rs (up to five)
+                </div>
+                <label class="control-label">Utilization (Target: 5,000)</label>
+                <input type="range" id="holistic_parkride" class="slider" min="0" max="5000" step="200" value="2500">
+                <div class="slider-value"><span id="holistic_parkrideValue">2,500</span> total trips</div>
+              </div>
+
+              <!-- Category 4: Regional Transit + ISD -->
+              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Regional Transit + ISD</h3>
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Agencies:</strong> Harris County Transit, Brazos Transit, Conroe Transit, Fort Bend Transit, Woodlands Township
+                </div>
+                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Service:</strong> Direct bus service from regional transit providers and select school district
+                </div>
+                <label class="control-label">Utilization (Target: 2,000)</label>
+                <input type="range" id="holistic_regional" class="slider" min="0" max="2000" step="100" value="1000">
+                <div class="slider-value"><span id="holistic_regionalValue">1,000</span> total trips</div>
+              </div>
+
+              <!-- Category 5: Private Shuttles -->
+              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
+                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Private Shuttles</h3>
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Providers:</strong> Uber Shuttle, Hotel, Private
+                </div>
+                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                  <strong>Service:</strong> Direct bus / shuttle service from private operators (pre-booked + on-demand)
+                </div>
+                <label class="control-label">Utilization (Target: 3,000)</label>
+                <input type="range" id="holistic_private" class="slider" min="0" max="3000" step="100" value="1500">
+                <div class="slider-value"><span id="holistic_privateValue">1,500</span> total trips</div>
+              </div>
+
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Total Holistic Utilization Display -->
+            <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
+              <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
+                Total Holistic Transit Utilization
+              </div>
+              <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
+                <span id="totalHolisticCapacity">12,000</span>
+              </div>
+              <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                total trips (Target: 24,000)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Regional Transit Agencies</div>
+          <div class="bd">
+            <p class="profile-note">Set the utilization for each transit agency.</p>
+
+            <!-- Side-by-side layout: Map on left, Sliders on right -->
+            <div style="display: flex; gap: 30px; margin-bottom: 30px;">
+              <!-- METRO Rail Map (Left) -->
+              <div style="flex: 0 0 50%;">
+                <iframe
+                  src="https://map.ridemetro.org/#sRail"
+                  style="width: 100%; height: 700px; border: 1px solid var(--border); border-radius: var(--radius);"
+                  title="Houston METRO Rail Map">
+                </iframe>
+              </div>
+
+              <!-- Transit Agency Sliders (Right) - Container for sliders and total -->
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
+                <!-- Sliders Grid -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                  <!-- Row 1 -->
+                  <div class="control-group">
+                    <label class="control-label">Galveston Island Transit</label>
+                    <input type="range" id="transit_galveston" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_galvestonValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Harris County Transit</label>
+                    <input type="range" id="transit_harris" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_harrisValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Houston METRO</label>
+                    <input type="range" id="transit_metro" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_metroValue">250</span> total trips</div>
+                  </div>
+
+                  <!-- Row 2 -->
+                  <div class="control-group">
+                    <label class="control-label">Brazos Transit</label>
+                    <input type="range" id="transit_brazos" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_brazosValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Conroe Transit</label>
+                    <input type="range" id="transit_conroe" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_conroeValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Colorado Valley Transit</label>
+                    <input type="range" id="transit_colorado" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_coloradoValue">250</span> total trips</div>
+                  </div>
+
+                  <!-- Row 3 -->
+                  <div class="control-group">
+                    <label class="control-label">Gulf Coast Transit District</label>
+                    <input type="range" id="transit_gulfcoast" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_gulfcoastValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Fort Bend Transit</label>
+                    <input type="range" id="transit_fortbend" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_fortbendValue">250</span> total trips</div>
+                  </div>
+
+                  <div class="control-group">
+                    <label class="control-label">Woodlands Township</label>
+                    <input type="range" id="transit_woodlands" class="slider" min="0" max="500" step="50" value="250">
+                    <div class="slider-value"><span id="transit_woodlandsValue">250</span> total trips</div>
+                  </div>
+                </div>
+
+                <!-- Total Utilization Display -->
+                <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
+                  <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
+                    Total Trips Using Regional Transit
+                  </div>
+                  <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
+                    <span id="totalTransitCapacity">2,250</span>
+                  </div>
+                  <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                    total trips
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: PARKING -->
+      <div class="section" id="parkingRideshareSection" style="display: none;">
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Parking</h2>
+        <p class="profile-note" style="margin-bottom: 20px;">
+          Parking capacity and people served at NRG Stadium and Fan Fest locations.
+        </p>
+
+        <!-- Combined Parking Card: NRG Stadium & Fan Fest -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">NRG Stadium & Fan Fest Parking</div>
+          <div class="bd">
+            <p class="profile-note">Adjust parking capacity and occupancy to calculate people served.</p>
+
+            <div class="control-row">
+              <!-- NRG Stadium Column -->
+              <div class="control-group">
+                <label class="control-label">NRG Stadium</label>
+
+                <!-- NRG Parking Map Image -->
+                <div style="margin-bottom: 16px;">
+                  <img src="assets/NRG Parking Map.png" alt="NRG Stadium Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius);">
+                </div>
+
+                <!-- NRG Controls -->
+                <div class="control-group">
+                  <label class="control-label">Number of Spaces</label>
+                  <input type="range" id="parking_nrg_spaces" class="slider" min="0" max="10000" step="100" value="5000">
+                  <div class="slider-value"><span id="parking_nrg_spacesValue">5,000</span> spaces</div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">People per Vehicle</label>
+                  <input type="range" id="parking_nrg_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
+                  <div class="slider-value"><span id="parking_nrg_ppvValue">2.5</span> people/vehicle</div>
+                </div>
+
+                <!-- NRG Total People Served Display -->
+                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
+                    Total People Served
+                  </div>
+                  <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
+                    <span id="parking_nrg_total">12,500</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+                    people
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fan Fest Column -->
+              <div class="control-group">
+                <label class="control-label">Fan Fest</label>
+
+                <!-- Fan Fest Parking Map Image -->
+                <div style="margin-bottom: 16px;">
+                  <img src="assets/NRG Parking Map.png" alt="Fan Fest Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius);">
+                </div>
+
+                <!-- Fan Fest Controls -->
+                <div class="control-group">
+                  <label class="control-label">Number of Spaces</label>
+                  <input type="range" id="parking_fanfest_spaces" class="slider" min="0" max="10000" step="100" value="5000">
+                  <div class="slider-value"><span id="parking_fanfest_spacesValue">5,000</span> spaces</div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">People per Vehicle</label>
+                  <input type="range" id="parking_fanfest_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
+                  <div class="slider-value"><span id="parking_fanfest_ppvValue">2.5</span> people/vehicle</div>
+                </div>
+
+                <!-- Fan Fest Total People Served Display -->
+                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
+                    Total People Served
+                  </div>
+                  <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
+                    <span id="parking_fanfest_total">12,500</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+                    people
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: RIDESHARE -->
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Rideshare</h2>
+        <p class="profile-note" style="margin-bottom: 20px;">
+          Rideshare capacity per hour at NRG Stadium and Fan Fest locations.
+        </p>
+
+        <!-- Combined Rideshare Card: NRG Stadium & Fan Fest -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">NRG Stadium & Fan Fest Rideshare</div>
+          <div class="bd">
+            <p class="profile-note">Adjust rideshare pickups/dropoffs and occupancy to calculate people served per hour.</p>
+
+            <div class="control-row">
+              <!-- NRG Stadium Column -->
+              <div class="control-group">
+                <label class="control-label">NRG Stadium</label>
+
+                <!-- NRG Controls -->
+                <div class="control-group">
+                  <label class="control-label">Pickups + Dropoffs per Hour</label>
+                  <input type="range" id="rideshare_nrg_pickups" class="slider" min="0" max="3000" step="50" value="1000">
+                  <div class="slider-value"><span id="rideshare_nrg_pickupsValue">1,000</span> pickups+dropoffs/hour</div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">People per Vehicle</label>
+                  <input type="range" id="rideshare_nrg_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
+                  <div class="slider-value"><span id="rideshare_nrg_ppvValue">2.5</span> people/vehicle</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- NRG Total People Served Display -->
+                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center;">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
+                    People Served per Hour
+                  </div>
+                  <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
+                    <span id="rideshare_nrg_total">2,500</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+                    people/hour
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fan Fest Column -->
+              <div class="control-group">
+                <label class="control-label">Fan Fest</label>
+
+                <!-- Fan Fest Controls -->
+                <div class="control-group">
+                  <label class="control-label">Pickups + Dropoffs per Hour</label>
+                  <input type="range" id="rideshare_fanfest_pickups" class="slider" min="0" max="3000" step="50" value="1000">
+                  <div class="slider-value"><span id="rideshare_fanfest_pickupsValue">1,000</span> pickups+dropoffs/hour</div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label">People per Vehicle</label>
+                  <input type="range" id="rideshare_fanfest_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
+                  <div class="slider-value"><span id="rideshare_fanfest_ppvValue">2.5</span> people/vehicle</div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Fan Fest Total People Served Display -->
+                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center;">
+                  <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
+                    People Served per Hour
+                  </div>
+                  <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
+                    <span id="rideshare_fanfest_total">2,500</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
+                    people/hour
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>Houston-Galveston Area Council • 3555 Timmons Ln, Houston, TX 77027</div>
+    <div class="socials">
+      <a href="#" class="soc">f</a>
+      <a href="#" class="soc">x</a>
+      <a href="#" class="soc">i</a>
+      <a href="#" class="soc">in</a>
+      <a href="#" class="soc">▶</a>
+    </div>
+  </footer>
+
+  <script src="js/tmp-scenario.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+tmp_scenario_implementation_notes.txt
+TMP SCENARIO IMPLEMENTATION NOTES
+
+=== COMPLETED FEATURES ===
+
+Step 0: Basics (COMPLETE)
+- Created tmp-scenario.html with header, tabs, footer matching demand-scenario.html
+- Created js/tmp-scenario.js with page initialization
+- Implemented createPlaceholderMap() function using Leaflet
+  - Centers on Houston (29.7604° N, 95.3698° W) at zoom level 10
+  - Uses OpenStreetMap tile layer
+  - Takes containerId and label parameters
+  - Reusable across all placeholder map instances
+- Set up main page layout with control-panel container
+- Added page title "TMP Scenario (Supply)" and introductory text
+
+Step 1: Road Network Section (COMPLETE)
+- Section header with title and description
+
+1a) Road Closures (UPDATED WITH GEOJSON MAPS)
+- Card with side-by-side layout using .control-row class
+- Left side: Two vertically stacked satellite maps (350px height each) showing actual road closures
+  - NRG Stadium Area map (top): Displays closures from specs/road_closures/nrg_closures.geojson
+    * Orange-red line segments (#ff5733) with 6px width, 0.8 opacity
+    * Includes 5 LineString features (road closures) and 1 Point feature (Gate 11)
+    * Auto-centered and zoomed to fit all features using Leaflet's fitBounds()
+  - Fan Fest Area map (bottom): Displays closures from specs/road_closures/fanfest_closures.geojson
+    * Blue-purple line segments (#5b6cf8) with 6px width, 0.8 opacity
+    * Includes 6 LineString features for planned street closures in East Downtown
+    * Auto-centered and zoomed to fit all features
+- Right side: Text list with detailed road closures
+  - NRG Stadium: 5 detailed closures (McNee Rd, Lantern Point Dr, Murworth Dr, Kirby Dr sections)
+  - Fan Fest: Planned closures (6 streets) + Additional potential closures (5 streets)
+- All closures formatted with proper indentation and hierarchy
+
+GeoJSON Map Implementation:
+- Created new async function createRoadClosureMap(containerId, geojsonPath, lineColor)
+  - Initializes Leaflet map with Esri World Imagery satellite tiles
+  - Fetches GeoJSON data via fetch() API
+  - Uses L.geoJSON() to add features with custom styling:
+    * LineString features: Colored polylines with specified color, weight, and opacity
+    * Point features: Circle markers with matching colors (8px radius, white border)
+  - Binds interactive tooltips to all features showing description property on mouseover
+  - Auto-fits map bounds to GeoJSON extent with 30px padding
+- Updated global variables from roadClosuresMap to nrgClosuresMap and fanfestClosuresMap
+- Updated switchTab() function to invalidate both new maps when returning to Road Network tab
+
+Satellite Imagery:
+- Changed all maps from OpenStreetMap to Esri World Imagery satellite tiles
+- Tile URL: https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}
+- Attribution updated to credit Esri and data sources
+
+Interactive Tooltips - Engineering Gotchas:
+- **CRITICAL**: Leaflet tooltips require BOTH JavaScript maxWidth AND CSS width properties to work correctly
+  - JavaScript (js/tmp-scenario.js): Set maxWidth: 250 in bindTooltip() options
+  - CSS (css/styles.css): Set width: 250px !important in .road-closure-tooltip class
+  - Without BOTH settings, tooltips either don't wrap or wrap too narrowly
+- CSS also requires white-space: normal !important to override Leaflet's default nowrap behavior
+- Added word-wrap: break-word and line-height: 1.4 for better readability
+- className: 'road-closure-tooltip' connects JS tooltip to CSS styling
+- Tooltip configuration:
+  * permanent: false (only show on hover)
+  * sticky: true (follows mouse cursor)
+  * className: 'road-closure-tooltip' (applies custom CSS)
+  * maxWidth: 250 (JavaScript width constraint)
+
+CSS Tooltip Styles Added:
+.road-closure-tooltip {
+  white-space: normal !important;
+  width: 250px !important;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+1b) Priority Routes
+- Combined with Planned Construction in single card titled "Priority Routes & Planned Construction"
+- Uses .control-row class with two .control-group columns
+- Left column: Priority Routes with placeholder map (500px height)
+- Note: "Data pending - will display priority route corridors."
+
+1c) Houston TranStar
+- Card with embedded iframe (700px height)
+- URL: https://traffic.houstontranstar.org/layers/layers_ve.aspx?&inc=true&rc=true&rfw=true&lc=true
+- Shows real-time construction and incident information
+
+1d) Planned Construction
+- Right column of Priority Routes & Planned Construction card
+- Placeholder map (500px height)
+- Note: "Shapefile data pending - will display planned construction zones."
+
+Step 2: Transit Service Section (UPDATED)
+- Section header with title (description removed)
+
+2a) Holistic Transit Outlook (NEW)
+- Source: specs/transit_targets.txt (markdown table)
+- 2-column grid with 5 category cards, each containing:
+  * Category name, locations, service description
+  * Slider (range: 0 to target value, steps: 100-200)
+  * Default values set to 50% of target
+- Categories: First/Last Mile (8k target), High Visitor (6k), Park & Ride (5k), Regional Transit+ISD (2k), Private Shuttles (3k)
+- Total display box: sums all 5 sliders (default: 12k, target: 24k)
+- JavaScript: initializeHolisticTransit() in tmp-scenario.js (must be called before initializeTransitService)
+- Slider IDs: holistic_{category} (firstlast, highvisitor, parkride, regional, private)
+
+Engineering Gotchas:
+- Add "spaces" after parking numbers in Park & Ride locations
+- JavaScript initialization order matters: holistic before regional transit
+- To add/remove categories: update categories array in initializeHolisticTransit() and add HTML block with holistic_{category} ID pattern
+- All terminology updated: "capacity" → "utilization", "trips/hour" and "trips per hour" → "total trips"
+
+2b) Regional Transit Agencies (UPDATED)
+- All 9 sliders standardized: min=0, max=500, step=50, default=250
+- Side-by-side layout: METRO Rail Map iframe (left 50%) + sliders (right 50%)
+- Right side uses flex column: 3-column slider grid + total box below
+- Total display: "Total Potential Trips Using Regional Transit" (default: 2,250)
+- Slider IDs: transit_{agency} (galveston, harris, metro, brazos, conroe, colorado, gulfcoast, fortbend, woodlands)
+
+Step 3: Parking Section (COMPLETE)
+- Section header with title and description
+- Combined card "NRG Stadium & Fan Fest Parking" with side-by-side layout
+
+3a) NRG Stadium Parking
+- Left column using .control-group
+- NRG Parking Map image (assets/NRG Parking Map.png)
+- Number of Spaces slider (0-10,000, default: 5,000)
+- People per Vehicle slider (1-5, default: 2.5)
+- Live calculation: Spaces × People/Vehicle = Total People Served
+- Default total: 12,500 people
+
+3b) Fan Fest Parking
+- Right column using .control-group
+- Uses same NRG Parking Map image as placeholder
+- Number of Spaces slider (0-10,000, default: 5,000)
+- People per Vehicle slider (1-5, default: 2.5)
+- Live calculation: Spaces × People/Vehicle = Total People Served
+- Default total: 12,500 people
+
+Step 4: Rideshare Section (COMPLETE)
+- Section header with title and description
+- Combined card "NRG Stadium & Fan Fest Rideshare" with side-by-side layout
+- No maps needed (per spec)
+
+4a) NRG Stadium Rideshare
+- Left column using .control-group
+- Pickups + Dropoffs per Hour slider (0-3,000, default: 1,000)
+- People per Vehicle slider (1-5, default: 2.5)
+- Live calculation: Pickups/Hour × People/Vehicle = People Served/Hour
+- Default total: 2,500 people/hour
+
+4b) Fan Fest Rideshare
+- Right column using .control-group
+- Pickups + Dropoffs per Hour slider (0-3,000, default: 1,000)
+- People per Vehicle slider (1-5, default: 2.5)
+- Live calculation: Pickups/Hour × People/Vehicle = People Served/Hour
+- Default total: 2,500 people/hour
+
+=== IMPLEMENTATION DETAILS ===
+
+File Structure:
+- tmp-scenario.html - Main HTML page
+- js/tmp-scenario.js - JavaScript for interactive functionality
+- Uses existing css/styles.css
+
+JavaScript Functions:
+- createPlaceholderMap(containerId, label) - Creates Leaflet map instances with satellite imagery
+- createRoadClosureMap(containerId, geojsonPath, lineColor) - Async function to create GeoJSON-based closure maps
+- initializeMaps() - Async function that initializes all maps on page load
+- Global map instances: nrgClosuresMap, fanfestClosuresMap, priorityRoutesMap, plannedConstructionMap
+- updateSliderGradient(slider) - Updates slider background with blue-purple gradient
+- initializeTransitService() - Sets up transit agency sliders and event listeners
+  - Updates individual slider values with thousand separators
+  - Calculates and displays total transit capacity in real-time
+  - Applies gradient styling to all transit sliders
+- initializeParkingNRG() - Sets up NRG parking sliders and live calculation
+- initializeParkingFanFest() - Sets up Fan Fest parking sliders and live calculation
+- initializeRideshareNRG() - Sets up NRG rideshare sliders and live calculation
+- initializeRideshareFanFest() - Sets up Fan Fest rideshare sliders and live calculation
+
+Styling Approach:
+- Follows demand-scenario.html patterns exactly
+- Uses .control-row class for side-by-side layouts (50/50 split with 16px gap)
+- Uses .control-group for labeled columns within .control-row
+- Uses .card, .hd, .bd classes for card structure
+- All cards have margin-bottom: 20px for consistent spacing
+- Rounded corners via --radius CSS variable
+- Blue-to-purple gradient on all sliders matching existing design
+- All descriptive text (profile-note class) includes periods for consistency
+
+Navigation:
+- Tab navigation updated in demand-scenario.html and big-data-analysis.html
+- TMP Scenario tab links to tmp-scenario.html from all pages
+
+All Features Complete:
+✓ Section 0: Basics
+✓ Section 1: Road Network (1a, 1b, 1c, 1d)
+✓ Section 2: Transit Service
+✓ Section 3: Parking (3a, 3b)
+✓ Section 4: Rideshare (4a, 4b)
+✓ Tab Navigation (Road Network, Transit Service, Parking & Rideshare)
+
+=== RECENT UPDATE: TAB NAVIGATION ===
+
+Added tabbed interface to organize TMP Scenario content into three categories:
+- Road Network (default/active)
+- Transit Service
+- Parking & Rideshare
+
+Implementation:
+1. HTML Changes (tmp-scenario.html):
+   - Added tab selector buttons after page introduction using .event-selector and .event-btn classes
+   - Wrapped Road Network section with id="roadNetworkSection"
+   - Wrapped Transit Service section with id="transitServiceSection" (initially hidden)
+   - Wrapped Parking section with id="parkingRideshareSection" (initially hidden)
+   - Moved Rideshare section inside parkingRideshareSection div (no longer a separate section)
+   - Both Parking and Rideshare now contained within single parkingRideshareSection
+
+2. JavaScript Changes (js/tmp-scenario.js):
+   - Added activeTab state variable ('roadNetwork', 'transitService', 'parkingRideshare')
+   - Created switchTab(tab) function:
+     * Updates button active states
+     * Shows/hides appropriate sections
+     * Invalidates Leaflet maps when switching to Road Network for proper rendering
+   - Added click event listeners for all three tab buttons
+
+Styling:
+- Reused existing .event-selector and .event-btn CSS from demand-scenario.html
+- Active tab has gradient background and white text
+- Inactive tabs have gray background
+- No new CSS required
+
+Behavior:
+- Road Network tab is active by default on page load
+- Only one category section visible at a time
+- Clicking a tab hides other sections and shows selected section
+- Maps re-render correctly when returning to Road Network tab

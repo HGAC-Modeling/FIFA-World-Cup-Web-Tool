@@ -1,0 +1,87 @@
+tmp_scenario_spec.txt
+TMP SCENARIO SPEC (SUPPLY)
+
+We're making the TMP Scenario page of the Web App.
+
+This is different from Demand Scenario Input. Instead of being entirely interactive, this is going to be a page where they can look at information which is predetermined (like road closures). Some parts may be a little interactive. But for the most part, this is a static webpage where we show people relevant information on Supply.
+
+Each section is going to have a title, a brief description of what it captures (in the same style as the small grey text next to certain components in Demand Scenario), and then the components detailed below.
+
+---
+
+### 0) Basics
+
+0a) We'll start by creating a new html and js page, both titled tmp-scenario.
+
+0b) For any placeholder maps, just use a Leaflet map of Houston for now. Setup a specific function just to create this placeholder Leaflet map which gets referenced all over, so when it comes time to get rid of it, it will be trivial to locate all the places it's used.
+
+0c) This should be in the same style as Demand Scenario, in terms of colors, components (things separated into small boxes), sliders, etc. Rounded corners on the boxes, blue -> purple gradients on sliders and such.
+
+### 1) Road Network:
+
+1a) Road Closures
+- There should be a static map which shows this, but we don't have that yet, so just put a placeholder.
+- I will just have a text list here of the road closures as well.
+	- Road Closures near NRG Stadium: Kirby Dr
+	- Road Closures near Fan Fest:
+		- Planned closures for FFF: ​
+			- Polk St. from Hutchins St. to Emancipation Ave​
+			- Dallas from Hutchins St. to Emancipation Ave​
+			- Lamar from Hutchins St. to Emancipation Ave​
+			- McKinney from Hutchins St. to Emancipation Ave​
+			- Walker from Hutchins St. to Emancipation Ave​
+			- Hutchins St. from Polk St. to Walker St. ​
+		- Additional Potential Closures for Public Safety (in addition to above): ​
+			- Polk St. to Chartres St. (Chartres remains open)​
+			- Dallas to Chartres St. (Chartres remains open)​
+			- Lamar to Chartres St. (Chartres remains open)​
+			- McKinney to Chartres St. (Chartres remains open)​
+			- Walker St. to Chartres St. (Chartres remains open)
+
+1b) Priority Routes
+- This is where law enforcement will have sectioned off for safety.
+- This can be shown on a Google Map or ArcGIS, but we don't have the data yet, so just put a placeholder map.
+
+1c) Houston TranStart link for current construction
+- Do an iframe of this: https://traffic.houstontranstar.org/layers/layers_ve.aspx?&inc=true&rc=true&rfw=true&lc=true
+
+1d) Shapefile for planned construction
+- This is for planned construction that will be happening during FIFA
+- Put on a map, but we don't have it yet, so just put a placeholder for now
+
+### 2) Transit Service:
+
+- Have a list of the regional transit agencies:
+	- Galveston Island Transit
+	- Harris County Transit
+	- Houston METRO
+	- Brazos Transit
+	- Conroe Transit
+	- Colorado Valley Transit
+	- Gulf Coast Transit District
+	- Fort Bend Transit
+	- Woodlands Township
+- For each one, have a slider where they can adjust the "Capacity per hour" for each agency. Use placeholder numbers for now.
+- At the bottom, have live-updating "Total Potential Trips Using Transit", which is just a sum of the above sliders.
+
+### 3) Parking:
+
+3a) NRG Stadium
+
+- We have a map of the stadium, we can just put this there for now. That can be found here: "C:\Users\hughest6174\ARCADIS\30293029 - H-GAC 2026 FIFA World Cup SP - 08 Digital Tool (SPEED)\development\git_dev\FIFA\assets\NRG Parking Map.png"
+- Additionally, have the stats on spaces, people per vehicle, and multiply those together to get the number of people who can be serviced.
+- Make it so you can adjust the number of spaces and people per vehicle, and it will multiply live to show you the number of people who can be serviced.
+- The starter numbers should be:
+	- 5,000 spaces​
+	- 2.5 per car​
+	- = 12,500 peop
+
+3b) Fan Fest
+
+Do the same, except in the box where you would put the map, use the Placeholder Map, and put a small note that says "Map Needed" so we know this needs to be replaced with a more parking-style map once we have that.
+
+### 4) Rideshare
+
+- Do the same as for parking, but do per-hour. So "pickups + dropoffs per hour" instead of "number of spaces".
+- The baseline should be (1,000 pickups + dropoffs per hour) x (2.5 people per vehicle) = 2500 people served per hour
+- No map needed, but do have it separated into NRG Stadium and Fan Fest.

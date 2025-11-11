@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H-GAC - Demand Scenario</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-971</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">43847da0-c73e-4d28-afbb-3a0c5b463d9b</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-971, NMHUSEVQPPWE-1272307384-971</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+  <header>
+    <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
+    <div class="tabs">
+      <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
+      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
+      <div class="tab active"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Scenario</a></div>
+      <div class="tab"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Traffic Analysis Summary</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+    </div>
+    <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
+  </header>
+
+  <main>
+    <div class="control-panel">
+      <!-- Import Section -->
+      <div class="section">
+        <div class="import-section">
+          <button class="import-btn" id="btnImportScenario">Import Scenario from CSV</button>
+          <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+          <div id="importedScenarioName" class="imported-scenario-name" style="display: none;">
+            <span class="scenario-label">Imported Scenario:</span>
+            <span id="scenarioNameDisplay" class="scenario-name"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 1: GENERAL PARAMETERS -->
+      <div class="section">
+        <div class="card">
+          <div class="hd">General Parameters</div>
+          <div class="bd">
+            <div class="control-group">
+              <label class="control-label">Day Type</label>
+              <div class="day-type-selector">
+                <div class="day-type-left">
+                  <div class="toggle-group">
+                    <button class="toggle-btn active" id="btnWeekday">Weekday</button>
+                    <button class="toggle-btn" id="btnWeekend">Weekend</button>
+                  </div>
+                </div>
+                <div class="day-type-or">Or</div>
+                <div class="day-type-right">
+                  <button class="calendar-btn" id="btnCalendar">📅 Select FIFA Game Date</button>
+                  <input type="text" id="selectedDate" class="date-display" readonly placeholder="No date selected">
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="profile-note" style="margin-bottom: 12px;">Values are automatically adjusted such that Outside Region percentage is at least equal to International percentage.</div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">International / Domestic Split</label>
+                <input type="range" id="internationalSplit" class="slider" min="0" max="100" step="1" value="75">
+                <div class="split-value">
+                  <span>International: <span id="internationalValue">75</span>%</span>
+                  <span>Domestic: <span id="domesticValue">25</span>%</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Outside Region / Inside Region Split</label>
+                <input type="range" id="regionSplit" class="slider" min="0" max="100" step="1" value="80">
+                <div class="split-value">
+                  <span>Outside Region: <span id="outsideRegionValue">80</span>%</span>
+                  <span>Inside Region: <span id="insideRegionValue">20</span>%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="control-group">
+              <label class="control-label">Travel Demand Management (TDM)</label>
+              <label class="control-label" style="font-size: 13px; font-weight: 500; margin-top: 6px;">Background Traffic Reduction</label>
+              <input type="range" id="tdmReduction" class="slider" min="0" max="30" step="1" value="0">
+              <div class="slider-value"><span id="tdmReductionValue">0</span>%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODEL SELECTORS -->
+      <div class="section">
+        <div class="event-selector">
+          <button class="event-btn active" id="btnNRG">NRG Stadium</button>
+          <button class="event-btn" id="btnFanFest">Fan Fest</button>
+          <button class="event-btn" id="btnAirports">Airports</button>
+        </div>
+      </div>
+
+      <!-- PART 2: MODEL-SPECIFIC PARAMETERS -->
+
+      <!-- NRG STADIUM SECTION -->
+      <div class="section" id="nrgSection">
+        <div class="card">
+          <div class="hd">Model-Specific Parameters - NRG Stadium</div>
+          <div class="bd">
+            <!-- Game Start Time & Duration -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Game Start Time</label>
+                <select id="nrg_gameStartTime" class="select-input">
+                  <option value="11:00">11:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="12:30">12:30 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="13:30">1:30 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="15:30">3:30 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="16:30">4:30 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="17:30">5:30 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Game Duration (minutes)</label>
+                <select id="nrg_gameDuration" class="select-input">
+                  <option value="90">90 minutes</option>
+                  <option value="120">120 minutes</option>
+                  <option value="150">150 minutes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- NRG Attendance -->
+            <div class="control-group">
+              <label class="control-label">Event Attendance - NRG Stadium</label>
+              <input type="range" id="nrg_attendance" class="slider" min="0" max="75000" step="5000" value="75000">
+              <div class="slider-value"><span id="nrg_attendanceValue">75,000</span></div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Spectator/FIFA Split -->
+            <div class="profile-note" style="margin-bottom: 12px;">Spectators and FIFA Constituent Groups automatically sum to NRG Stadium Event Attendance.</div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">NRG Stadium - Spectators</label>
+                <input type="range" id="nrg_spectator" class="slider" min="0" max="58000" step="1000" value="58000">
+                <div class="slider-value"><span id="nrg_spectatorValue">58,000</span></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">NRG Stadium - FIFA Constituent Groups</label>
+                <input type="range" id="nrg_fifaConstituent" class="slider" min="0" max="17000" step="1000" value="17000">
+                <div class="slider-value"><span id="nrg_fifaConstituentValue">17,000</span></div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Mode Share -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Ingress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="nrg_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="nrg_ingressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="nrg_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="nrg_ingressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="nrg_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="nrg_ingressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="nrg_ingressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Egress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="nrg_egressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="nrg_egressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="nrg_egressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="nrg_egressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="nrg_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="nrg_egressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="nrg_egressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Arrival/Departure Profiles -->
+            <div class="control-group">
+              <label class="control-label">Arrival & Departure Profiles</label>
+              <div class="control-group" style="margin-bottom: 12px;">
+                <label class="control-label" style="font-size: 13px; font-weight: 500;">Select from Prior Events</label>
+                <select id="nrg_profilePreset" class="select-input">
+                  <option value="default">Default (Based on Game Time)</option>
+                  <option value="event1">Placeholder Event 1</option>
+                  <option value="event2">Placeholder Event 2</option>
+                  <option value="event3">Placeholder Event 3</option>
+                </select>
+              </div>
+              <div class="profile-note">Adjust the hourly distribution for arrival (ingress) and departure (egress). Each line must sum to 100%. The red dotted line indicates game start time, and the orange dotted line indicates game end time.</div>
+
+              <div class="profile-layout">
+                <div class="profile-inputs">
+                  <table class="profile-table">
+                    <thead>
+                      <tr>
+                        <th>Hour</th>
+                        <th>Ingress %</th>
+                        <th>Egress %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="nrg_profileInputsBody">
+                      <!-- Generated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="profile-chart-container">
+                  <svg id="nrg_profileChart" class="profile-chart" viewBox="0 0 800 300">
+                    <!-- Grid lines -->
+                    <g class="grid-lines">
+                      <line x1="60" y1="250" x2="740" y2="250" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="187.5" x2="740" y2="187.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="125" x2="740" y2="125" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="62.5" x2="740" y2="62.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="0" x2="740" y2="0" stroke="#e0e0e0" stroke-width="1"/>
+                    </g>
+
+                    <!-- Y-axis labels -->
+                    <text x="45" y="254" font-size="11" fill="#6b7280" text-anchor="end">0%</text>
+                    <text x="45" y="191.5" font-size="11" fill="#6b7280" text-anchor="end">18.75%</text>
+                    <text x="45" y="129" font-size="11" fill="#6b7280" text-anchor="end">37.5%</text>
+                    <text x="45" y="66.5" font-size="11" fill="#6b7280" text-anchor="end">56.25%</text>
+                    <text x="45" y="4" font-size="11" fill="#6b7280" text-anchor="end">75%</text>
+
+                    <!-- Game time indicator lines -->
+                    <line id="nrg_gameStartLine" x1="0" y1="0" x2="0" y2="250" stroke="#ff0000" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+                    <line id="nrg_gameEndLine" x1="0" y1="0" x2="0" y2="250" stroke="#ff6600" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+
+                    <!-- X-axis labels (6am-11pm) -->
+                    <g class="x-axis-labels">
+                      <text x="60" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6am</text>
+                      <text x="100" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7am</text>
+                      <text x="140" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8am</text>
+                      <text x="180" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9am</text>
+                      <text x="220" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10am</text>
+                      <text x="260" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11am</text>
+                      <text x="300" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12pm</text>
+                      <text x="340" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1pm</text>
+                      <text x="380" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2pm</text>
+                      <text x="420" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3pm</text>
+                      <text x="460" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4pm</text>
+                      <text x="500" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5pm</text>
+                      <text x="540" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6pm</text>
+                      <text x="580" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7pm</text>
+                      <text x="620" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8pm</text>
+                      <text x="660" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9pm</text>
+                      <text x="700" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10pm</text>
+                      <text x="740" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11pm</text>
+                    </g>
+
+                    <polyline id="nrg_ingressLine" fill="none" stroke="url(#ingressGradient)" stroke-width="3"/>
+                    <polyline id="nrg_egressLine" fill="none" stroke="#f97316" stroke-width="3"/>
+                    <g id="nrg_ingressPoints"></g>
+                    <g id="nrg_egressPoints"></g>
+
+                    <defs>
+                      <linearGradient id="ingressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#5b6cf8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#9333ea;stop-opacity:1" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <div class="profile-totals">
+                    <div class="profile-total ingress-total">
+                      <span class="profile-total-label">Ingress Total:</span>
+                      <span class="profile-total-value" id="nrg_ingressTotal">0.0%</span>
+                      <span class="profile-status" id="nrg_ingressStatus"></span>
+                    </div>
+                    <div class="profile-total egress-total">
+                      <span class="profile-total-label">Egress Total:</span>
+                      <span class="profile-total-value" id="nrg_egressTotal">100.0%</span>
+                      <span class="profile-status" id="nrg_egressStatus">✓</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- OD Pattern -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Arrival OD Pattern</label>
+                <select id="nrg_arrivalODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Departure OD Pattern</label>
+                <select id="nrg_departureODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAN FEST SECTION -->
+      <div class="section" id="fanfestSection" style="display: none;">
+        <div class="card">
+          <div class="hd">Model-Specific Parameters - Fan Fest</div>
+          <div class="bd">
+            <!-- Fan Fest Attendance -->
+            <div class="control-group">
+              <label class="control-label">Event Attendance - Fan Fest</label>
+              <input type="range" id="fanfest_attendance" class="slider" min="0" max="50000" step="5000" value="50000">
+              <div class="slider-value"><span id="fanfest_attendanceValue">50,000</span></div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Mode Share -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Ingress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="fanfest_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="fanfest_ingressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="fanfest_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="fanfest_ingressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="fanfest_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="fanfest_ingressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="fanfest_ingressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Egress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="fanfest_egressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="fanfest_egressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="fanfest_egressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="fanfest_egressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="fanfest_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="fanfest_egressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="fanfest_egressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Arrival/Departure Profiles (6am-11pm) -->
+            <div class="control-group">
+              <label class="control-label">Arrival & Departure Profiles</label>
+              <div class="control-group" style="margin-bottom: 12px;">
+                <label class="control-label" style="font-size: 13px; font-weight: 500;">Select from Prior Events</label>
+                <select id="fanfest_profilePreset" class="select-input">
+                  <option value="default">Default</option>
+                  <option value="event1">Placeholder Event 1</option>
+                  <option value="event2">Placeholder Event 2</option>
+                  <option value="event3">Placeholder Event 3</option>
+                </select>
+              </div>
+              <div class="profile-note">Adjust the hourly distribution for arrival (ingress) and departure (egress). Each line must sum to 100%.</div>
+
+              <div class="profile-layout">
+                <div class="profile-inputs">
+                  <table class="profile-table">
+                    <thead>
+                      <tr>
+                        <th>Hour</th>
+                        <th>Ingress %</th>
+                        <th>Egress %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fanfest_profileInputsBody">
+                      <!-- Generated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="profile-chart-container">
+                  <svg id="fanfest_profileChart" class="profile-chart" viewBox="0 0 800 300">
+                    <g class="grid-lines">
+                      <line x1="60" y1="250" x2="740" y2="250" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="187.5" x2="740" y2="187.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="125" x2="740" y2="125" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="62.5" x2="740" y2="62.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="0" x2="740" y2="0" stroke="#e0e0e0" stroke-width="1"/>
+                    </g>
+
+                    <text x="45" y="254" font-size="11" fill="#6b7280" text-anchor="end">0%</text>
+                    <text x="45" y="191.5" font-size="11" fill="#6b7280" text-anchor="end">18.75%</text>
+                    <text x="45" y="129" font-size="11" fill="#6b7280" text-anchor="end">37.5%</text>
+                    <text x="45" y="66.5" font-size="11" fill="#6b7280" text-anchor="end">56.25%</text>
+                    <text x="45" y="4" font-size="11" fill="#6b7280" text-anchor="end">75%</text>
+
+                    <g class="x-axis-labels">
+                      <text x="60" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6am</text>
+                      <text x="100" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7am</text>
+                      <text x="140" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8am</text>
+                      <text x="180" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9am</text>
+                      <text x="220" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10am</text>
+                      <text x="260" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11am</text>
+                      <text x="300" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12pm</text>
+                      <text x="340" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1pm</text>
+                      <text x="380" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2pm</text>
+                      <text x="420" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3pm</text>
+                      <text x="460" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4pm</text>
+                      <text x="500" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5pm</text>
+                      <text x="540" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6pm</text>
+                      <text x="580" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7pm</text>
+                      <text x="620" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8pm</text>
+                      <text x="660" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9pm</text>
+                      <text x="700" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10pm</text>
+                      <text x="740" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11pm</text>
+                    </g>
+
+                    <polyline id="fanfest_ingressLine" fill="none" stroke="url(#fanfestIngressGradient)" stroke-width="3"/>
+                    <polyline id="fanfest_egressLine" fill="none" stroke="#f97316" stroke-width="3"/>
+                    <g id="fanfest_ingressPoints"></g>
+                    <g id="fanfest_egressPoints"></g>
+
+                    <defs>
+                      <linearGradient id="fanfestIngressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#5b6cf8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#9333ea;stop-opacity:1" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <div class="profile-totals">
+                    <div class="profile-total ingress-total">
+                      <span class="profile-total-label">Ingress Total:</span>
+                      <span class="profile-total-value" id="fanfest_ingressTotal">0.0%</span>
+                      <span class="profile-status" id="fanfest_ingressStatus"></span>
+                    </div>
+                    <div class="profile-total egress-total">
+                      <span class="profile-total-label">Egress Total:</span>
+                      <span class="profile-total-value" id="fanfest_egressTotal">100.0%</span>
+                      <span class="profile-status" id="fanfest_egressStatus">✓</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- OD Pattern -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Arrival OD Pattern</label>
+                <select id="fanfest_arrivalODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Departure OD Pattern</label>
+                <select id="fanfest_departureODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AIRPORTS SECTION (midnight-midnight profiles) -->
+      <div class="section" id="airportsSection" style="display: none;">
+        <div class="card">
+          <div class="hd">Model-Specific Parameters - Airports</div>
+          <div class="bd">
+            <!-- Mode Share -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Ingress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="airports_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="airports_ingressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="airports_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="airports_ingressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="airports_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="airports_ingressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="airports_ingressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Egress Mode Share</label>
+                <div class="mode-share-grid">
+                  <div class="mode-item">
+                    <span class="mode-label">Transit (0-50%)</span>
+                    <input type="range" id="airports_egressTransit" class="slider" min="0" max="50" step="1" value="20">
+                    <div class="slider-value"><span id="airports_egressTransitValue">20</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">TNC (0-30%)</span>
+                    <input type="range" id="airports_egressTNC" class="slider" min="0" max="30" step="1" value="9">
+                    <div class="slider-value"><span id="airports_egressTNCValue">9</span>%</div>
+                  </div>
+                  <div class="mode-item">
+                    <span class="mode-label">Walk/Bike (0-5%)</span>
+                    <input type="range" id="airports_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
+                    <div class="slider-value"><span id="airports_egressWalkBikeValue">1</span>%</div>
+                  </div>
+                  <div class="mode-item readonly">
+                    <span class="mode-label">Auto</span>
+                    <div class="auto-value"><span id="airports_egressAutoValue">70</span>%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Arrival/Departure Profiles (midnight-midnight, 24 hours) -->
+            <div class="control-group">
+              <label class="control-label">Arrival & Departure Profiles</label>
+              <div class="control-group" style="margin-bottom: 12px;">
+                <label class="control-label" style="font-size: 13px; font-weight: 500;">Select from Prior Events</label>
+                <select id="airports_profilePreset" class="select-input">
+                  <option value="default">Default</option>
+                  <option value="event1">Placeholder Event 1</option>
+                  <option value="event2">Placeholder Event 2</option>
+                  <option value="event3">Placeholder Event 3</option>
+                </select>
+              </div>
+              <div class="profile-note">Adjust the hourly distribution for arrival (ingress) and departure (egress). Each line must sum to 100%. Time range: midnight to midnight.</div>
+
+              <div class="profile-layout">
+                <div class="profile-inputs">
+                  <table class="profile-table">
+                    <thead>
+                      <tr>
+                        <th>Hour</th>
+                        <th>Ingress %</th>
+                        <th>Egress %</th>
+                      </tr>
+                    </thead>
+                    <tbody id="airports_profileInputsBody">
+                      <!-- Generated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="profile-chart-container">
+                  <svg id="airports_profileChart" class="profile-chart" viewBox="0 0 800 300">
+                    <g class="grid-lines">
+                      <line x1="60" y1="250" x2="740" y2="250" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="187.5" x2="740" y2="187.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="125" x2="740" y2="125" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="62.5" x2="740" y2="62.5" stroke="#e0e0e0" stroke-width="1"/>
+                      <line x1="60" y1="0" x2="740" y2="0" stroke="#e0e0e0" stroke-width="1"/>
+                    </g>
+
+                    <text x="45" y="254" font-size="11" fill="#6b7280" text-anchor="end">0%</text>
+                    <text x="45" y="191.5" font-size="11" fill="#6b7280" text-anchor="end">18.75%</text>
+                    <text x="45" y="129" font-size="11" fill="#6b7280" text-anchor="end">37.5%</text>
+                    <text x="45" y="66.5" font-size="11" fill="#6b7280" text-anchor="end">56.25%</text>
+                    <text x="45" y="4" font-size="11" fill="#6b7280" text-anchor="end">75%</text>
+
+                    <g class="x-axis-labels">
+                      <text x="60" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12am</text>
+                      <text x="90" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1am</text>
+                      <text x="120" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2am</text>
+                      <text x="150" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3am</text>
+                      <text x="180" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4am</text>
+                      <text x="210" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5am</text>
+                      <text x="240" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6am</text>
+                      <text x="270" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7am</text>
+                      <text x="300" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8am</text>
+                      <text x="330" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9am</text>
+                      <text x="360" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10am</text>
+                      <text x="390" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11am</text>
+                      <text x="420" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12pm</text>
+                      <text x="450" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1pm</text>
+                      <text x="480" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2pm</text>
+                      <text x="510" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3pm</text>
+                      <text x="540" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4pm</text>
+                      <text x="570" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5pm</text>
+                      <text x="600" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6pm</text>
+                      <text x="630" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7pm</text>
+                      <text x="660" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8pm</text>
+                      <text x="690" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9pm</text>
+                      <text x="720" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10pm</text>
+                      <text x="750" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11pm</text>
+                    </g>
+
+                    <polyline id="airports_ingressLine" fill="none" stroke="url(#airportsIngressGradient)" stroke-width="3"/>
+                    <polyline id="airports_egressLine" fill="none" stroke="#f97316" stroke-width="3"/>
+                    <g id="airports_ingressPoints"></g>
+                    <g id="airports_egressPoints"></g>
+
+                    <defs>
+                      <linearGradient id="airportsIngressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#5b6cf8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#9333ea;stop-opacity:1" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <div class="profile-totals">
+                    <div class="profile-total ingress-total">
+                      <span class="profile-total-label">Ingress Total:</span>
+                      <span class="profile-total-value" id="airports_ingressTotal">0.0%</span>
+                      <span class="profile-status" id="airports_ingressStatus"></span>
+                    </div>
+                    <div class="profile-total egress-total">
+                      <span class="profile-total-label">Egress Total:</span>
+                      <span class="profile-total-value" id="airports_egressTotal">100.0%</span>
+                      <span class="profile-status" id="airports_egressStatus">✓</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- OD Pattern -->
+            <div class="control-row">
+              <div class="control-group">
+                <label class="control-label">Arrival OD Pattern</label>
+                <select id="airports_arrivalODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Departure OD Pattern</label>
+                <select id="airports_departureODPattern" class="select-input">
+                  <option value="event1">Event 1 Placeholder</option>
+                  <option value="event2">Event 2 Placeholder</option>
+                  <option value="event3">Event 3 Placeholder</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <button class="save-scenario-btn" id="btnSaveScenario">Save Scenario</button>
+      </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal" id="calendarModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Select FIFA Game Date</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="calendar-dates">
+            <button class="fifa-date" data-date="2026-06-14" data-day="Saturday">June 14, 2026 (Saturday)</button>
+            <button class="fifa-date" data-date="2026-06-17" data-day="Tuesday">June 17, 2026 (Tuesday)</button>
+            <button class="fifa-date" data-date="2026-06-20" data-day="Saturday">June 20, 2026 (Saturday)</button>
+            <button class="fifa-date" data-date="2026-06-23" data-day="Tuesday">June 23, 2026 (Tuesday)</button>
+            <button class="fifa-date" data-date="2026-06-26" data-day="Friday">June 26, 2026 (Friday)</button>
+            <button class="fifa-date" data-date="2026-06-29" data-day="Monday">June 29, 2026 (Monday)</button>
+            <button class="fifa-date" data-date="2026-07-04" data-day="Saturday">July 4, 2026 (Saturday)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Modal (6.1c - Step 2) -->
+    <div class="modal" id="summaryModal">
+      <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+        <div class="modal-header">
+          <h3>Scenario Summary</h3>
+          <button class="modal-close" id="closeSummaryModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="summaryTableContainer"></div>
+          <div class="modal-actions">
+            <button class="btn-cancel" id="btnCancelSummary">Cancel</button>
+            <button class="btn-save" id="btnContinueToName">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Scenario Name Modal (Step 3) -->
+    <div class="modal" id="saveScenarioModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Scenario</h3>
+          <button class="modal-close" id="closeSaveModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="scenarioNameInput" class="input-label">Scenario Name:</label>
+          <input type="text" id="scenarioNameInput" class="text-input" placeholder="Enter scenario name...">
+          <div class="modal-actions">
+            <button class="btn-cancel" id="btnCancelSave">Cancel</button>
+            <button class="btn-save" id="btnConfirmSave">Save & Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>Houston-Galveston Area Council • 3555 Timmons Ln, Houston, TX 77027</div>
+    <div class="socials">
+      <a href="#" class="soc">f</a>
+      <a href="#" class="soc">x</a>
+      <a href="#" class="soc">i</a>
+      <a href="#" class="soc">in</a>
+      <a href="#" class="soc">▶</a>
+    </div>
+  </footer>
+
+  <script src="js/demand-scenario.js"></script>
+</body>
+</html>

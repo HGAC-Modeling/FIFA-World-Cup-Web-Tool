@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H-GAC - Prior Events Analysis (Mock)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    .sub-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 15px 20px 0 20px;
+      background: var(--panel);
+    }
+    
+    .sub-tab {
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      border: none;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+    }
+    
+    .sub-tab:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .sub-tab.active {
+      background: white;
+      color: var(--bg);
+      border-bottom: 3px solid var(--accent);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .powerbi-container {
+      width: 100%;
+      height: calc(100vh - 180px);
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .powerbi-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+  </style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1188</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">69451352-834b-4c22-a523-8a50260aa633</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-1188, NMHUSEVQPPWE-1272307384-1188</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+  <header>
+    <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
+    <div class="tabs">
+      <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
+      <div class="tab active"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Scenario</a></div>
+      <div class="tab"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Performance Measures</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+    </div>
+    <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
+  </header>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="switchSubTab('planning')">📋 Prior Events Analysis</button>
+      <!-- <button class="sub-tab" onclick="switchSubTab('post-event')">📊 Post-Event Analysis</button> -->
+    </div>
+
+  <main>
+    <!-- Tab 1: Planning Phase Content -->
+    <div id="planning-tab" class="tab-content active">
+    <div class="grid">
+      <div class="map-card">
+        <div class="map-toolbar">
+        <div>
+            <label for="eventSel">Prior Events:</label>
+            <select id="eventSel">
+            <option value="jan8_college_football">Jan 8 2024 College Football</option>
+            <option value="jan11_playoff">Jan 11 2024 Playoff</option>
+            <option value="jun28_beyonce">Jun 28 2024 Beyoncé Concert</option>
+            <option value="oct6_football">Oct 6 2024 Football Game</option>
+            </select>
+        </div>
+        <div>
+            <label for="bufferRange">Buffer</label>
+            <input id="bufferRange" type="range" min="1" max="15" value="5" />
+            <span id="bufferOut">5 mi</span>
+        </div>
+        </div>
+
+        <iframe id="mapFrame" class="map" src="https://felt.com/embed/map/Event-1-NRG-Jan-8-2024-College-Football-copy-M2aOwIdcQaat71xrbsuTbB?loc=29.685,-95.411,12.56z"></iframe>
+        
+        <!-- Analysis cards aligned with bottom of map -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px">
+          <div class="card">
+            <div class="hd">Under Development</div>
+            <div class="bd">
+              <!-- <table>
+                <tr><th>Location</th><th>Avg Delay</th><th>Frequency</th><th>Severity</th></tr>
+                <tr><td>I-45 @ Route 3</td><td>35 mins</td><td>17%</td><td><span class="sev high">HIGH</span></td></tr>
+                <tr><td>Lincoln Tunnel</td><td>28 mins</td><td>17%</td><td><span class="sev high">HIGH</span></td></tr>
+                <tr><td>GW Bridge</td><td>18 mins</td><td>11%</td><td><span class="sev medium">MED</span></td></tr>
+                <tr><td>Route 120 Stadium</td><td>15 mins</td><td>6%</td><td><span class="sev medium">MED</span></td></tr>
+                <tr><td>Harmon Cove</td><td>9 mins</td><td>12%</td><td><span class="sev low">LOW</span></td></tr>
+              </table> -->
+              <p>Under Development</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd">Arrival Profile Analysis</div>
+            <div class="bd" style="position: relative;"><svg id="arrivalChart" class="chart"></svg></div>
+          </div>
+          <div class="card">
+            <div class="hd">Departure Profile Analysis</div>
+            <div class="bd" style="position: relative;"><svg id="departureChart" class="chart"></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="hd">Origin-Destination Flow</div>
+          <div class="bd">
+            <div style="padding: 10px; display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap;">
+              <div style="display: flex; gap: 8px; align-items: center; padding: 5px 12px; background: #f5f5f5; border-radius: 6px;">
+                <label style="font-weight: bold; margin-right: 5px;">Display:</label>
+                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                  <input type="radio" name="dataType" value="trips" checked style="cursor: pointer;">
+                  <span>Trips</span>
+                </label>
+              </div>
+              <label for="timeSelector" style="font-weight: bold;">Time Period:</label>
+              <select id="timeSelector" style="padding: 5px 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 13px;">
+                <option value="all">All Day (Total)</option>
+                <option value="0">00:00 - 06:00</option>
+                <option value="1">06:00 - 07:00</option>
+                <option value="2">07:00 - 08:00</option>
+                <option value="3">08:00 - 09:00</option>
+                <option value="4">09:00 - 10:00</option>
+                <option value="5">10:00 - 11:00</option>
+                <option value="6">11:00 - 12:00</option>
+                <option value="7">12:00 - 13:00</option>
+                <option value="8">13:00 - 14:00</option>
+                <option value="9">14:00 - 15:00</option>
+                <option value="10">15:00 - 16:00</option>
+                <option value="11">16:00 - 17:00</option>
+                <option value="12">17:00 - 18:00</option>
+                <option value="13">18:00 - 19:00</option>
+                <option value="14">19:00 - 20:00</option>
+                <option value="15">20:00 - 21:00</option>
+                <option value="16">21:00 - 22:00</option>
+                <option value="17">22:00 - 23:00</option>
+                <option value="18">23:00 - 00:00</option>
+              </select>
+              <div style="display: flex; align-items: center; gap: 10px; flex: 1; max-width: 300px;">
+                <input type="range" id="timeSlider" min="0" max="18" value="0" style="flex: 1;" />
+                <button id="playButton" style="padding: 5px 15px; border-radius: 4px; border: 1px solid #ccc; background: #4A90E2; color: white; cursor: pointer; font-weight: bold; white-space: nowrap;">▶ Play</button>
+              </div>
+            </div>
+            <div id="chordDiagram" style="display: flex; justify-content: center; align-items: center; min-height: 550px; padding: 10px; box-sizing: border-box;"></div>
+          </div>
+        </div>
+        <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+          <div>
+            <div class="hd" style="border-right: 1px solid #eee;">RED LINE Ridership</div>
+            <div class="bd" style="border-right: 1px solid #eee;">
+              <div id="specialEventData">
+                <p style="text-align: center; color: #666; padding: 20px;">Loading special event data...</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="hd">Additional Metrics</div>
+            <div class="bd">
+              <!-- <p>Transit Share: 22%</p>
+              <p>Active Share: 7%</p>
+              <p>Walk Edge Time: 50 mins</p> -->
+              <p>Under Development</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Tab 2: Post-Event Analysis Content -->
+    <div id="post-event-tab" class="tab-content">
+    <div class="grid">
+      <div class="map-card">
+        <div class="map-toolbar">
+        <div>
+            <label for="postEventSel">Event Name:</label>
+            <select id="postEventSel">
+            <option value="jun28_beyonce">Jun 28 2024 Beyoncé Concert</option>
+            <option value="oct6_football">Oct 6 2024 Football Game</option>
+            <option value="jan8_college_football">Jan 8 2024 College Football</option>
+            <option value="jan11_playoff">Jan 11 2024 Playoff Hourly</option>
+            </select>
+        </div>
+        </div>
+
+        <iframe id="postMapFrame" class="map" src="https://felt.com/embed/map/Event-3-NRG-Jun-28-Beyonce-Concert-copy-9CS5Yjof2TcyzNbEgkbTF9BA?loc=29.685,-95.411,12.56z"></iframe>
+        
+        <!-- Analysis cards aligned with bottom of map -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px">
+          <div class="card">
+            <div class="hd">Post-Event Summary</div>
+            <div class="bd">
+              <p>Event performance metrics and analysis will be displayed here.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd">Arrival Profile Analysis</div>
+            <div class="bd" style="position: relative;"><svg id="postArrivalChart" class="chart"></svg></div>
+          </div>
+          <div class="card">
+            <div class="hd">Departure Profile Analysis</div>
+            <div class="bd" style="position: relative;"><svg id="postDepartureChart" class="chart"></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="hd">Post-Event Origin-Destination Flow</div>
+          <div class="bd">
+            <div style="display:grid; gap:12px; padding:10px; grid-template-columns: repeat(3, minmax(200px,1fr)); align-items:end;">
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <label for="postOriginSelect" style="font-weight:600;">Origin</label>
+                <select id="postOriginSelect" style="padding:6px 10px; border:1px solid #ccc; border-radius:6px;">
+                  <option value="">Select Origin</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <label for="postDestinationSelect" style="font-weight:600;">Destination</label>
+                <select id="postDestinationSelect" style="padding:6px 10px; border:1px solid #ccc; border-radius:6px;">
+                  <option value="">Select Destination</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <label for="postHourSelect" style="font-weight:600;">Hour</label>
+                <select id="postHourSelect" style="padding:6px 10px; border:1px solid #ccc; border-radius:6px;">
+                  <option value="">Select Hour</option>
+                </select>
+              </div>
+            </div>
+            <div id="postRouteResults" style="padding:10px; overflow:auto;">
+              <div style="text-align:center; color:#666; padding:20px;">Select origin, destination, and hour to view post-event performance.</div>
+            </div>
+            <div id="postRouteMap" style="margin-top:16px; height:300px; border:1px solid #ddd; border-radius:6px; display:none;">
+              <div style="padding:10px; background:#f5f5f5; border-bottom:1px solid #ddd; font-weight:600;">Post-Event Route Map</div>
+              <div id="postMapContainer" style="height:260px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; color:#666;">
+                Select a route to view map
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Tab 3: Anomaly Events - Power BI Dashboard -->
+    <div id="anomaly-tab" class="tab-content">
+      <div class="powerbi-container">
+        <iframe 
+          class="powerbi-iframe"
+          src="https://app.powerbi.com/reportEmbed?reportId=ba1447e3-50ce-4331-9d75-66a79f3673d8&autoAuth=true&ctid=7f90057d-3ea0-46fe-b07c-e0568627081b"
+          frameborder="0" 
+          allowFullScreen="true">
+        </iframe>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function switchSubTab(tabName) {
+      // Hide all tab contents
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Remove active class from all tabs
+      document.querySelectorAll('.sub-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Show selected tab content
+      if (tabName === 'planning') {
+        document.getElementById('planning-tab').classList.add('active');
+        document.querySelectorAll('.sub-tab')[0].classList.add('active');
+      } else if (tabName === 'post-event') {
+        document.getElementById('post-event-tab').classList.add('active');
+        document.querySelectorAll('.sub-tab')[1].classList.add('active');
+      } else if (tabName === 'anomaly') {
+        document.getElementById('anomaly-tab').classList.add('active');
+        document.querySelectorAll('.sub-tab')[2].classList.add('active');
+      }
+    }
+  </script>
+
+  <footer>
+    <div>Houston-Galveston Area Council • 3555 Timmons Ln, Houston, TX 77027</div>
+    <div class="socials">
+      <a href="#" class="soc">f</a>
+      <a href="#" class="soc">x</a>
+      <a href="#" class="soc">i</a>
+      <a href="#" class="soc">in</a>
+      <a href="#" class="soc">▶</a>
+    </div>
+  </footer>
+
+  <script src="js/big-data-analysis.js"></script>
+</body>
+</html>

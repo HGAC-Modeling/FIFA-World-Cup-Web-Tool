@@ -1,0 +1,195 @@
+demand_scenario_spec.txt
+DEMAND SCENARIO SPEC
+
+## Basics
+
+We're making the Demand Scenario page of the webapp.
+We're making a control panel, where you adjust a bunch of inputs and then your output is those inputs as a CSV which you can then use in a different piece of software.
+
+The styling should be similar to that of the Big Data Analysis page - rounded corners on the boxes, blue -> purple gradients on sliders and such.
+We've split things up into sections for readability. In the actual control panel, there's no need for this. The user shouldn't know that they're on item 2a, they should just know the title of that item, or the choice associated with it if the title isn't relevant.
+
+Below is the "Foundation List" section, which is from which we're building, and the "Specifics" section, where I explain what should be the UI for each item in the Foundation List, and what the data it eventually puts into the CSV should look like. 
+- Note: for the CSV, almost all values should just have their own column which says what its value is, with rows then forming scenarios. If this is not the case, only then will I specifically explain what the export value should look like.
+## Foundation List
+
+1. Events / sub-model
+    - a. NRG Stadium (Stadium)
+    - b. Fan Fest (in East Downtown – EaDo)
+    - c. Airports (IAH, Hobby, Elington, Sugarland, etc.)
+2. Scenario Demand Inputs – General
+    - a. Weekday or Weekend (or let users choose a date from calendar – highlight the seven FIFA game days on calendar)
+    - b. Game start time (dropdown list starting with 11 AM in 30 minute increments and going to 6pm) and duration (90, 120 or 150 minutes).
+    - c. Event Attendance – one for NRG (0 – 75,000) and one for Fan Fest (0 – 50,000) – sliders with 5,000 increments. Both of them should default to their maximum.
+    - d. For NRG Stadium only: Spectator (0-58,000) and FIFA Constituent Groups (0 – 17,000) – or this can be a percentage input. Must sum up to “Event Attendance”.
+    - e. International / Domestic split and Outside of Region and Inside-Region split. Set default to 75% - 25% and 80% and 20%.
+    - f. Ingress Mode share: Auto (0-100%), Transit (0-50%), TNC (0 – 30%), Walk / Bike (0-5%) – The total should always add up to 100%. By default – set transit at 20%, TNC at 9% and Walk/Bike at 1% - let users change these variables in a slider and Auto gets updated as (100 – transit – TNC – Bike/Ped).
+    - g. Egress Mode share: Auto (0-100%), Transit (0-50%), TNC (0 – 30%), Walk / Bike (0-5%) – The total should always add up to 100%. Same input format as ingress.
+    - h. Arrival profile: All three (Airport, Fan Fest and Stadium) will have their own arrival profile – it’s a distribution over time-of-day. Use default values from FIFA mobility concept.
+    - i. Departure profile: All three (Airport, Fan Fest and Stadium) will have their own arrival profile – it’s a distribution over time-of-day. Same as Arrival profile - Use default values from FIFA mobility concept.
+3. Travel Demand Management (TDM)
+    - a. 0-30% reduction in background traffic.
+4. Select Event Distribution Pattern (And any other model details)
+    - a. Select arrival OD pattern – this will be a dropdown list. Idea is to get define this from prior events or pick historical data from LOCUS.
+    - b. Select departure OD pattern – this will be a dropdown list. Idea is to get define this from prior events or pick historical data from LOCUS.
+    - c. Will have to define these separately for all three locations – Airport, Fan Fest, and Stadium.
+5. Scenario Management
+    - a. Let users save a scenario.
+    - b. Users can pull up a prior scenario.
+    - c. Be able to read/write and edit data for scenarios.
+
+## Specifics
+
+#### 1. Events / sub-model
+- This should be three buttons side by side at the top of the page, highlighting the one which is selected.
+- Do not include the parentheses in the button names.
+- For now, NRG Stadium should be selected and the other two should be unclickable.
+#### 2. Scenario Demand Inputs - General
+
+##### 2a
+
+The user can either choose between Weekday or Weekend, or they can click the calendar and it will allow them to choose only from the below dates. If they click the calendar and do this, then Weekday or Weekend will be selected for them based on what they chose.
+
+The FIFA game days:
+- June 14, 2026  
+- June 17, 2026  
+- June 20, 2026  
+- June 23, 2026  
+- June 26, 2026  
+- June 29, 2026  
+- July 4, 2026
+
+##### 2b
+Self explanatory.
+
+##### 2c
+Self explanatory.
+
+##### 2d
+
+This one is a little clever. Both of these should default to their maximum (58k and 17k). However, because they must sum to Event Attendance, they can only each be at their maximum so long as 2c Event Attendance for NRG is set to its maximum (75k) in 2d.
+
+If Event Attendance gets adjusted in 2d, live update both of these 2d sliders to [Event Attendance / 75k * current value of 2d slider]. If that causes either of these 2d sliders to reach their minimum or maximum, then adjust the other 2d slider to ensure they still sum up to Event Attendance.
+
+If either of these 2d sliders get adjusted, the other 2d slider should automatically adjust the opposite direction to maintain adding up to Event Attendance.
+- Note: if, once this has happened, Event Attendance gets adjusted, execute the percentage-based trick from the previous paragraph.
+
+Ignore the note from Foundation List that says this can be a percentage input. This, same as 2c, should deal in real numbers with a comma before the thousands place.
+
+##### 2e
+Self explanatory.
+
+##### 2f
+Almost self explanatory, but note this: Auto should not be adjustable. Auto's value is just the result of the formula given in the Foundation list.
+
+##### 2g
+Same as 2f.
+
+##### 2h/i
+
+We will do this with a draggable line chart.
+- 0-100% on the left and right y-axis. 9am to 10pm on the x-axis in 1 hour increments.
+- You have two colored lines on the chart, representing ingress and egress.
+	- Default values for egress should be at 5%, while ingress is all at 0%, so you can see the lines separately when you first look at it.
+	- There is a draggable point every hour for each line.
+- In total, for one line, it has to add up to 100%. So this will be percentage-based. So this is percentage of total event-attendance.
+- We'll have a live counter on the side of the chart which tells you the total percentage of all the values from each line. This way, you can adjust until they each add up to 100%.
+- You cannot submit your scenario until they each add up to 100%. (this should be noted in text, and verified when the user tries to export, with a pop-up telling them the issue if needed)
+
+Below the draggable line chart, there should be a set of text inputs, where you've got the hourly values and then the ingress and egress line on your chart at that moment. These are live updating as you adjust the chart, but if you manually change something in these text inputs, that live updates the chart. This is for when the user is in the home stretch of getting the lines to add up to 100% and they just need a little textual adjustment.
+
+Everything on the y-axis should be done to the tenth place (0.1). So you can be at 5.5%, but not 5.55%. All math should only go to the tenths place.
+
+For CSV export: each time-slot-egress-value gets a column, and same for ingress. So lots of columns getting added to the CSV here.
+
+#### 3. Travel Demand Management (TDM)
+Slider from 0 to 30%, defaults to 0%.
+
+#### 4. Select Event Distribution Pattern (and any other model details)
+
+##### 4a/b
+
+Both just drop down list, for now they should each have "Event 1 Placeholder", and three options like that with the number going up.
+
+#### 5. Scenario Management
+
+##### 5a
+
+- When the user goes to save their new scenario, we first ask them to give their scenario a name.
+- Then, when they hit save, we check that all controls which need to have a value have a value and that those values are valid. If not, we pop up a specific error message so the user knows exactly what they need to change.
+- Finally, we make a new single-row CSV, with the first column being the name of the scenario, and the second column being the timestamp of the scenario save, then the remaining columns being the values they filled in for the parameters.
+- We then download this CSV to user's computer. The name of the file should be the Scenario Name followed by the timestamp.
+
+##### 5b
+
+This is so the user can choose to modify a previously saved scenario instead of creating one from scratch.
+
+- At the top of the page (above "1. Events / sub-model" selector), there should be a simple choice between "Create New Scenario" (defaults to this) and "Import Scenario from CSV".
+- If the user selects the latter, a file selector pops up which lets them choose only CSV files. If they choose a CSV in the format in which we export Scenarios, then the values of all controls change to those saved values.
+- Then, the user can adjust those values as they please and export a new scenario, same as in 5a.
+
+##### 5c
+Ignore for now, will add this in the future.
+
+## Updates
+
+### 6.1) Quick Changes
+
+- 6.1a) "Outside region" should be (strictly) at least as much as "International". So if you slide "Outside region" to greater than "International", "International" must automatically update. If you slide "International" to less than "Outside region", "Outside region" must automatically update.
+- 6.1b) For Arrival & Departure Profiles: We should preload a couple that exist, and provide them in a Dropdown "Select from prior events". Also, make the x-axis go from 6am to 11pm.
+- 6.1c) Before Export, show a summary of the values you put in as a table.
+- 6.1d) If they import a scenario from the CSV, it should put the name of the imported Scenario at the top of the page.
+
+### 6.2) Re-sorting
+
+We're going to reorder the page a little bit. The "NRG Stadium", "Fan Fests", and "Airports" selectors are no longer going to be at the top, because some settings are generalizable to all of those, while some are specific. So this is how it will look:
+
+The page will be split into two parts, separated by the selectors. ("Part 1: General Parameters" and "Part 2: Model-Specific Parameters" will not be written anywhere, this is just for internal understanding)
+
+6.2a) At the bottom of the page, the "Export Scenario" button will always be there in case you want to keep the defaults for most of the values and just export.
+
+6.2b) The CSV output should be updated to reflect the change. The columns should be
+1) scenario name,
+2) timestamp,
+3) general parameters, and
+4) model-specific parameters, with the model name being at the start of each column name that is associated with it
+Be sure to update the schema to reflect this.
+
+#### 6.2c) Part 1: General Parameters
+
+At the top (still have "import from CSV" of course), we have the following selectors:
+- Weekday / Date
+- International / Domestic, Outside region / Inside region splits
+- Travel Demand Management (TDM)
+
+#### 6.2d) Selectors
+
+Then, we'll have the three selectors. They will change what's shown in Part 2 of the page, which is the model-specific parameters.
+The selectors are: "NRG Stadium", "Fan Fests", and "Airports". The same buttons we have right now.
+If you click between the selectors, whatever parameters you've input for each will still be there when you click back. At the end, in the CSV, all of the parameters you input across all of them (or the defaults if you left them unchanged) will be present.
+
+#### 6.2e) Part 2: Model-Specific Parameters
+
+The defaults should, for now, be the same across all of these. (same as they currently are for NRG). All the functionality and adjustment mechanisms are the same as well.
+
+##### 6.2e.i) NRG Stadium
+NRG Stadium defaults to selected, and you can adjust the following values:
+- Game start time
+- Event attendance - NRG Stadium
+- Spectators vs. FIFA Constituent Groups
+- Ingress / Egress Mode Share
+- Arrival / Departure Profiles
+- Select Event Distribution Pattern
+
+##### 6.2e.ii) Fan Fest
+You can adjust the following values:
+- Event attendance - Fan Fest
+- Ingress / Egress Mode Share
+- Arrival / Departure Profiles
+- Select Event Distribution Pattern
+
+##### 6.2e.iii) Airports
+You can adjust the following values:
+- Ingress / Egress Mode Share
+- Arrival / Departure Profiles, but: x-axis must be changed to midnight to midnight
+- Select Event Distribution Pattern
