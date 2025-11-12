@@ -233,3 +233,21 @@ Behavior:
 - Only one category section visible at a time
 - Clicking a tab hides other sections and shows selected section
 - Maps re-render correctly when returning to Road Network tab
+
+=== TRANSIT SERVICE UPDATES (2025-11-12) ===
+
+Holistic Transit Outlook Changes:
+- Updated description: "Set the utilization targets for each transit service location."
+- Removed "Regional Transit + ISD" category card
+- Removed "Private Shuttles" category card
+- Updated remaining 3 categories to max=10,000, default=5,000:
+  * First / Last Mile (unchanged service description)
+  * High Visitor Locations: Updated service to "Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles."
+  * Park & Ride Locations: Updated service to "Houston METRO. Regional Transit + ISD."
+- Total display: default 15,000, target remains 24,000
+- JavaScript: categories array reduced to ['firstlast', 'highvisitor', 'parkride']
+
+Regional Transit Agencies Changes:
+- Removed Houston METRO slider (8 agencies remaining)
+- Updated total display: default 2,000 (8 × 250)
+- JavaScript: agencies array updated to exclude 'metro'

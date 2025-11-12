@@ -10,9 +10,9 @@
 
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
-<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1274</mso:_dlc_DocId>
-<mso:_dlc_DocIdItemGuid msdt:dt="string">da027d94-4151-4d5f-b10f-57e7462fb709</mso:_dlc_DocIdItemGuid>
-<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-1274, NMHUSEVQPPWE-1272307384-1274</mso:_dlc_DocIdUrl>
+<mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1916</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">09893f5f-240d-41a9-9cd4-b7876dfedd60</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://arcadiso365.sharepoint.com/teams/ch-103076646/_layouts/15/DocIdRedir.aspx?ID=NMHUSEVQPPWE-1272307384-1916, NMHUSEVQPPWE-1272307384-1916</mso:_dlc_DocIdUrl>
 </mso:CustomDocumentProperties>
 </xml><![endif]-->
 </head>
@@ -174,7 +174,7 @@
         <div class="card" style="margin-bottom: 20px;">
           <div class="hd">Holistic Transit Outlook</div>
           <div class="bd">
-            <p class="profile-note">Set the utilization targets for each transit service category.</p>
+            <p class="profile-note">Set the utilization targets for each transit service location.</p>
 
             <!-- Transit Categories - 2 columns -->
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 30px;">
@@ -189,8 +189,8 @@
                   <strong>Service:</strong> Red Line for first & last mile. Direct shuttles to stadium from TMC & Rice Univ.
                 </div>
                 <label class="control-label">Utilization (Target: 8,000)</label>
-                <input type="range" id="holistic_firstlast" class="slider" min="0" max="8000" step="200" value="4000">
-                <div class="slider-value"><span id="holistic_firstlastValue">4,000</span> total trips</div>
+                <input type="range" id="holistic_firstlast" class="slider" min="0" max="10000" step="200" value="5000">
+                <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
               </div>
 
               <!-- Category 2: High Visitor Locations -->
@@ -200,11 +200,11 @@
                   <strong>Locations:</strong> Downtown, Galleria, Fan Fest
                 </div>
                 <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus.
+                  <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles.
                 </div>
                 <label class="control-label">Utilization (Target: 6,000)</label>
-                <input type="range" id="holistic_highvisitor" class="slider" min="0" max="6000" step="200" value="3000">
-                <div class="slider-value"><span id="holistic_highvisitorValue">3,000</span> total trips</div>
+                <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200" value="5000">
+                <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
               </div>
 
               <!-- Category 3: Park & Ride Locations -->
@@ -214,40 +214,13 @@
                   <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&R (922 spaces), West Bellfort P&R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&R (1,468 spaces), Butler Stadium, Barnett, Delmar
                 </div>
                 <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Direct bus service from key P&Rs (up to five)
+                  <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
                 </div>
                 <label class="control-label">Utilization (Target: 5,000)</label>
-                <input type="range" id="holistic_parkride" class="slider" min="0" max="5000" step="200" value="2500">
-                <div class="slider-value"><span id="holistic_parkrideValue">2,500</span> total trips</div>
+                <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200" value="5000">
+                <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
               </div>
 
-              <!-- Category 4: Regional Transit + ISD -->
-              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Regional Transit + ISD</h3>
-                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Agencies:</strong> Harris County Transit, Brazos Transit, Conroe Transit, Fort Bend Transit, Woodlands Township
-                </div>
-                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Direct bus service from regional transit providers and select school district
-                </div>
-                <label class="control-label">Utilization (Target: 2,000)</label>
-                <input type="range" id="holistic_regional" class="slider" min="0" max="2000" step="100" value="1000">
-                <div class="slider-value"><span id="holistic_regionalValue">1,000</span> total trips</div>
-              </div>
-
-              <!-- Category 5: Private Shuttles -->
-              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Private Shuttles</h3>
-                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Providers:</strong> Uber Shuttle, Hotel, Private
-                </div>
-                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Direct bus / shuttle service from private operators (pre-booked + on-demand)
-                </div>
-                <label class="control-label">Utilization (Target: 3,000)</label>
-                <input type="range" id="holistic_private" class="slider" min="0" max="3000" step="100" value="1500">
-                <div class="slider-value"><span id="holistic_privateValue">1,500</span> total trips</div>
-              </div>
 
             </div>
 
@@ -259,7 +232,7 @@
                 Total Holistic Transit Utilization
               </div>
               <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
-                <span id="totalHolisticCapacity">12,000</span>
+                <span id="totalHolisticCapacity">15,000</span>
               </div>
               <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
                 total trips (Target: 24,000)
@@ -299,12 +272,6 @@
                     <label class="control-label">Harris County Transit</label>
                     <input type="range" id="transit_harris" class="slider" min="0" max="500" step="50" value="250">
                     <div class="slider-value"><span id="transit_harrisValue">250</span> total trips</div>
-                  </div>
-
-                  <div class="control-group">
-                    <label class="control-label">Houston METRO</label>
-                    <input type="range" id="transit_metro" class="slider" min="0" max="500" step="50" value="250">
-                    <div class="slider-value"><span id="transit_metroValue">250</span> total trips</div>
                   </div>
 
                   <!-- Row 2 -->
@@ -352,7 +319,7 @@
                     Total Trips Using Regional Transit
                   </div>
                   <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
-                    <span id="totalTransitCapacity">2,250</span>
+                    <span id="totalTransitCapacity">2,000</span>
                   </div>
                   <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
                     total trips

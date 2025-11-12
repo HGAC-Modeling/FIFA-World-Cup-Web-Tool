@@ -202,9 +202,7 @@ function initializeHolisticTransit() {
   const categories = [
     'firstlast',
     'highvisitor',
-    'parkride',
-    'regional',
-    'private'
+    'parkride'
   ];
 
   // Function to calculate and update total holistic capacity
@@ -254,7 +252,6 @@ function initializeTransitService() {
   const agencies = [
     'galveston',
     'harris',
-    'metro',
     'brazos',
     'conroe',
     'colorado',
