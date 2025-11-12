@@ -262,8 +262,12 @@ async function initializeMaps() {
     '#5b6cf8' // Blue-purple for Fan Fest
   );
 
-  // Priority Routes Map (placeholder)
-  priorityRoutesMap = createPlaceholderMap('priorityRoutesMap', 'Priority Routes Map');
+  // Priority Routes Map with GeoJSON data
+  priorityRoutesMap = await createRoadClosureMap(
+    'priorityRoutesMap',
+    'data/Priority Routes/priority_routes.geojson',
+    '#00cc88' // Teal/green color for priority routes
+  );
 
   // Planned Construction Map (placeholder)
   plannedConstructionMap = createPlaceholderMap('plannedConstructionMap', 'Planned Construction Map');

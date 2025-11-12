@@ -72,11 +72,18 @@ CSS Tooltip Styles Added:
   line-height: 1.4;
 }
 
-1b) Priority Routes
+1b) Priority Routes (UPDATED WITH GEOJSON MAP)
 - Combined with Planned Construction in single card titled "Priority Routes & Planned Construction"
 - Uses .control-row class with two .control-group columns
-- Left column: Priority Routes with placeholder map (500px height)
-- Note: "Data pending - will display priority route corridors."
+- Left column: Priority Routes with interactive GeoJSON map (500px height)
+  - Data source: data/Priority Routes/priority_routes.geojson (converted from Polylines.shp)
+  - 138 priority route corridors displayed as LineString features
+  - Teal/green line color (#00cc88) with 6px width, 0.8 opacity
+  - Auto-centered and zoomed to fit all routes using Leaflet's fitBounds()
+  - Interactive tooltips display route origin/destination and road names on hover (format: "Route: [origin to destination]. Road Used: [road names].")
+  - Uses createRoadClosureMap() function (same as road closures implementation)
+  - Original shapefile: Polylines.shp (5.4 MB, WGS 1984 coordinate system)
+  - Converted using geopandas via uv: `uv run --with pyogrio --with geopandas python -c "import geopandas as gpd; gdf = gpd.read_file('Polylines.shp'); gdf.to_file('priority_routes.geojson', driver='GeoJSON')"`
 
 1c) Houston TranStar
 - Card with embedded iframe (700px height)
@@ -163,9 +170,9 @@ File Structure:
 
 JavaScript Functions:
 - createPlaceholderMap(containerId, label) - Creates Leaflet map instances with satellite imagery
-- createRoadClosureMap(containerId, geojsonPath, lineColor) - Async function to create GeoJSON-based closure maps
+- createRoadClosureMap(containerId, geojsonPath, lineColor) - Async function to create GeoJSON-based maps (used for road closures and priority routes)
 - initializeMaps() - Async function that initializes all maps on page load
-- Global map instances: nrgClosuresMap, fanfestClosuresMap, priorityRoutesMap, plannedConstructionMap
+- Global map instances: nrgClosuresMap, fanfestClosuresMap, priorityRoutesMap (GeoJSON), plannedConstructionMap (placeholder)
 - updateSliderGradient(slider) - Updates slider background with blue-purple gradient
 - initializeTransitService() - Sets up transit agency sliders and event listeners
   - Updates individual slider values with thousand separators
