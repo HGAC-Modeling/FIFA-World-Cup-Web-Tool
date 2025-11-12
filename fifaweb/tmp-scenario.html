@@ -174,54 +174,68 @@
         <div class="card" style="margin-bottom: 20px;">
           <div class="hd">Holistic Transit Outlook</div>
           <div class="bd">
-            <p class="profile-note">Set the utilization targets for each transit service location.</p>
+            <p class="profile-note">Set the utilization for each transit service location.</p>
 
-            <!-- Transit Categories - 2 columns -->
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-bottom: 30px;">
-
-              <!-- Category 1: First / Last Mile -->
-              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">First / Last Mile</h3>
-                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Locations:</strong> Texas Medical Center, Rice University Stadium, Fannin South Station P&R (1,500 spaces)
-                </div>
-                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Red Line for first & last mile. Direct shuttles to stadium from TMC & Rice Univ.
-                </div>
-                <label class="control-label">Utilization (Target: 8,000)</label>
-                <input type="range" id="holistic_firstlast" class="slider" min="0" max="10000" step="200" value="5000">
-                <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
+            <!-- Map and Transit Categories Side by Side -->
+            <div class="control-row" style="margin-bottom: 30px;">
+              <!-- Transit Supply Map (Left) -->
+              <div style="flex: 0 0 50%;">
+                <div id="transitSupplyMap" style="height: 700px; border-radius: var(--radius);"></div>
               </div>
 
-              <!-- Category 2: High Visitor Locations -->
-              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">High Visitor Locations</h3>
-                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Locations:</strong> Downtown, Galleria, Fan Fest
+              <!-- Transit Categories Stacked (Right) -->
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+                <!-- Category 1: First / Last Mile -->
+                <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                  <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                    <span style="display: inline-block; width: 12px; height: 12px; background-color: #f59e0b; border-radius: 2px;"></span>
+                    First / Last Mile
+                  </h3>
+                  <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Locations:</strong> Texas Medical Center, Rice University Stadium, Fannin South Station P&R (1,500 spaces)
+                  </div>
+                  <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Service:</strong> Red Line for first & last mile. Direct shuttles to stadium from TMC & Rice Univ.
+                  </div>
+                  <label class="control-label">Utilization (Target: 8,000)</label>
+                  <input type="range" id="holistic_firstlast" class="slider" min="0" max="10000" step="200" value="5000">
+                  <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
                 </div>
-                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles.
+
+                <!-- Category 2: High Visitor Locations -->
+                <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                  <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                    <span style="display: inline-block; width: 12px; height: 12px; background-color: #ef4444; border-radius: 2px;"></span>
+                    High Visitor Locations
+                  </h3>
+                  <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Locations:</strong> Downtown, Galleria, Fan Fest
+                  </div>
+                  <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles.
+                  </div>
+                  <label class="control-label">Utilization (Target: 6,000)</label>
+                  <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200" value="5000">
+                  <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
                 </div>
-                <label class="control-label">Utilization (Target: 6,000)</label>
-                <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200" value="5000">
-                <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
+
+                <!-- Category 3: Park & Ride Locations -->
+                <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                  <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                    <span style="display: inline-block; width: 12px; height: 12px; background-color: #22c55e; border-radius: 2px;"></span>
+                    Park & Ride Locations
+                  </h3>
+                  <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&R (922 spaces), West Bellfort P&R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&R (1,468 spaces), Butler Stadium, Barnett, Delmar
+                  </div>
+                  <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                    <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
+                  </div>
+                  <label class="control-label">Utilization (Target: 5,000)</label>
+                  <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200" value="5000">
+                  <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
+                </div>
               </div>
-
-              <!-- Category 3: Park & Ride Locations -->
-              <div class="control-group" style="background: var(--panel); padding: 20px; border-radius: var(--radius);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink);">Park & Ride Locations</h3>
-                <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&R (922 spaces), West Bellfort P&R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&R (1,468 spaces), Butler Stadium, Barnett, Delmar
-                </div>
-                <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                  <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
-                </div>
-                <label class="control-label">Utilization (Target: 5,000)</label>
-                <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200" value="5000">
-                <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
-              </div>
-
-
             </div>
 
             <div class="section-divider"></div>
@@ -386,8 +400,11 @@
                 <label class="control-label">Fan Fest</label>
 
                 <!-- Fan Fest Parking Map Image -->
-                <div style="margin-bottom: 16px;">
-                  <img src="assets/NRG Parking Map.png" alt="Fan Fest Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius);">
+                <div style="margin-bottom: 16px; position: relative;">
+                  <img src="assets/NRG Parking Map.png" alt="Fan Fest Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius); opacity: 0.3; filter: grayscale(50%);">
+                  <p class="profile-note" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; font-style: italic; text-align: center; width: 80%;">
+                    Data pending - will display Fan Fest parking.
+                  </p>
                 </div>
 
                 <!-- Fan Fest Controls -->

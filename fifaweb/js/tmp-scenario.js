@@ -8,6 +8,7 @@ let nrgClosuresMap = null;
 let fanfestClosuresMap = null;
 let priorityRoutesMap = null;
 let plannedConstructionMap = null;
+let transitSupplyMap = null;
 
 // Tab state
 let activeTab = 'roadNetwork'; // 'roadNetwork', 'transitService', or 'parkingRideshare'
@@ -39,13 +40,17 @@ function switchTab(tab) {
   transitServiceSection.style.display = tab === 'transitService' ? 'block' : 'none';
   parkingRideshareSection.style.display = tab === 'parkingRideshare' ? 'block' : 'none';
 
-  // Re-invalidate maps when switching to Road Network tab to ensure proper rendering
+  // Re-invalidate maps when switching tabs to ensure proper rendering
   if (tab === 'roadNetwork') {
     setTimeout(() => {
       if (nrgClosuresMap) nrgClosuresMap.invalidateSize();
       if (fanfestClosuresMap) fanfestClosuresMap.invalidateSize();
       if (priorityRoutesMap) priorityRoutesMap.invalidateSize();
       if (plannedConstructionMap) plannedConstructionMap.invalidateSize();
+    }, 100);
+  } else if (tab === 'transitService') {
+    setTimeout(() => {
+      if (transitSupplyMap) transitSupplyMap.invalidateSize();
     }, 100);
   }
 }
@@ -157,6 +162,90 @@ async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
 }
 
 /**
+ * Creates a transit supply map with GeoJSON circle polygons
+ * @param {string} containerId - The ID of the HTML element to contain the map
+ * @param {string} geojsonPath - Path to the GeoJSON file
+ * @returns {object} Leaflet map instance
+ */
+async function createTransitSupplyMap(containerId, geojsonPath) {
+  // Initialize the map with basic settings
+  const map = L.map(containerId, {
+    scrollWheelZoom: true,
+    zoomControl: true
+  });
+
+  // Add Esri satellite imagery tile layer
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  try {
+    // Fetch the GeoJSON data
+    const response = await fetch(geojsonPath);
+    const geojsonData = await response.json();
+
+    // Color mapping for each category
+    const colorMap = {
+      'High Visitor Locations': '#ef4444',      // Red
+      'Park & Ride Locations': '#22c55e',       // Green
+      'First / Last Mile': '#f59e0b'            // Orange
+    };
+
+    // Find the Park & Ride feature to center on it
+    let parkRideFeature = null;
+    geojsonData.features.forEach(feature => {
+      if (feature.properties.description === 'Park & Ride Locations') {
+        parkRideFeature = feature;
+      }
+    });
+
+    // Add GeoJSON layer to the map
+    const geojsonLayer = L.geoJSON(geojsonData, {
+      style: function(feature) {
+        const description = feature.properties.description;
+        const color = colorMap[description] || '#666666';
+
+        return {
+          color: color,
+          weight: 5,
+          opacity: 1,
+          fillOpacity: 0
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        // Add tooltip with description on mouseover
+        if (feature.properties && feature.properties.description) {
+          layer.bindTooltip(feature.properties.description, {
+            permanent: false,
+            sticky: true,
+            className: 'transit-supply-tooltip'
+          });
+        }
+      }
+    }).addTo(map);
+
+    // Center on Park & Ride feature and fit to its bounds with zoom limit
+    if (parkRideFeature) {
+      const parkRideLayer = L.geoJSON(parkRideFeature);
+      const bounds = parkRideLayer.getBounds();
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 11 });
+    } else {
+      // Fallback: fit all features
+      const bounds = geojsonLayer.getBounds();
+      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
+    }
+
+  } catch (error) {
+    console.error('Error loading GeoJSON:', error);
+    // Set a default view if GeoJSON loading fails
+    map.setView([29.7604, -95.3698], 10);
+  }
+
+  return map;
+}
+
+/**
  * Initialize all maps on the page
  */
 async function initializeMaps() {
@@ -178,6 +267,12 @@ async function initializeMaps() {
 
   // Planned Construction Map (placeholder)
   plannedConstructionMap = createPlaceholderMap('plannedConstructionMap', 'Planned Construction Map');
+
+  // Transit Supply Map with GeoJSON circle polygons
+  transitSupplyMap = await createTransitSupplyMap(
+    'transitSupplyMap',
+    'data/transit_supply_map_circles.geojson'
+  );
 }
 
 /**

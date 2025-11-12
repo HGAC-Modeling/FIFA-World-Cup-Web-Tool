@@ -251,3 +251,17 @@ Regional Transit Agencies Changes:
 - Removed Houston METRO slider (8 agencies remaining)
 - Updated total display: default 2,000 (8 × 250)
 - JavaScript: agencies array updated to exclude 'metro'
+
+Parking & Rideshare Updates:
+- Fan Fest parking map grayed out (opacity: 0.3, grayscale: 50%) with "Data pending - will display Fan Fest parking." overlay
+
+=== HOLISTIC TRANSIT OUTLOOK MAP (2025-11-12) ===
+
+Transit Supply Map:
+- Added interactive map on left side (50%) showing 3 transit service areas from data/transit_supply_map_circles.geojson
+- Map centered on Park & Ride Locations (green circle), maxZoom: 11
+- Circle outlines (no fill): Red (#ef4444) for High Visitor, Green (#22c55e) for Park & Ride, Orange (#f59e0b) for First/Last Mile
+- Tooltips appear on hover over circle borders only (LineString features, not Polygons)
+- Color-coded legend indicators: 12px squares next to each category title matching map circle colors
+- Right side: 3 category sliders stacked vertically with reduced padding (10px internal, 12px gap)
+- JavaScript: createTransitSupplyMap() function, invalidates on Transit Service tab switch
