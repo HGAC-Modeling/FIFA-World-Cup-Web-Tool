@@ -188,6 +188,16 @@ let dataLoaded = false;
 let stadiumAttendanceData = null;
 let stadiumAttendancePromise = null;
 
+// CSP-safe CSV loader (replaces d3.csv which uses eval)
+async function loadCSV(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to load CSV: ${response.statusText}`);
+  }
+  const text = await response.text();
+  return d3.csvParse(text);
+}
+
 // Function to parse CSV data into OD structure
 function parseCSVtoOD(csvData) {
   const odData = {};
@@ -408,15 +418,15 @@ async function loadEventData(eventId) {
       throw new Error(`Missing trip data configuration for event ${eventId}`);
     }
 
-    const tripsPromise = d3.csv(files.trips);
+    const tripsPromise = loadCSV(files.trips);
     const percentPromise = files.percent
-      ? d3.csv(files.percent).catch(error => {
+      ? loadCSV(files.percent).catch(error => {
           console.warn(`Percent data not found for ${eventId}:`, error);
           return null;
         })
       : Promise.resolve(null);
     const profilesPromise = files.profiles
-      ? d3.csv(files.profiles).catch(error => {
+      ? loadCSV(files.profiles).catch(error => {
           console.warn(`Profile data not found for ${eventId}:`, error);
           return null;
         })
@@ -480,7 +490,7 @@ async function loadEventData(eventId) {
               }
               return parsed;
             } else {
-              return d3.csv(files.specialEvent);
+              return loadCSV(files.specialEvent);
             }
           } catch (error) {
             console.warn(`Special event data not found for ${eventId}:`, error);

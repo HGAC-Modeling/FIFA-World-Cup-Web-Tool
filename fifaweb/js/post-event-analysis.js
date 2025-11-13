@@ -2,6 +2,16 @@
 // This file handles data loading and chart rendering for Post Event Analysis
 // Can be easily updated to use different CSV files for post-event data
 
+// CSP-safe CSV loader (replaces d3.csv which uses eval)
+async function loadCSV(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to load CSV: ${response.statusText}`);
+  }
+  const text = await response.text();
+  return d3.csvParse(text);
+}
+
 const POST_EVENT_MAPS = {
   jan8_college_football: "https://felt.com/embed/map/Event-1-NRG-Jan-8-2024-College-Football-copy-M2aOwIdcQaat71xrbsuTbB?loc=29.685,-95.411,12.56z",
   jan11_playoff: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
@@ -158,10 +168,10 @@ async function loadPostEventData(eventName) {
     const specialEventFile = POST_EVENT_DATA_CONFIG.specialEventFiles[eventName];
     
     const [tripData, percentData, profileData, specialEventData] = await Promise.all([
-      d3.csv(tripFile),
-      d3.csv(percentFile),
-      d3.csv(profileFile),
-      d3.csv(specialEventFile)
+      loadCSV(tripFile),
+      loadCSV(percentFile),
+      loadCSV(profileFile),
+      loadCSV(specialEventFile)
     ]);
     
     // Process the data (same structure as Prior Events Analysis)

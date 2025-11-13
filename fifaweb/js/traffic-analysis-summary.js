@@ -1,3 +1,13 @@
+// CSP-safe CSV loader (replaces d3.csv which uses eval)
+async function loadCSV(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to load CSV: ${response.statusText}`);
+  }
+  const text = await response.text();
+  return d3.csvParse(text);
+}
+
 const MAPS = {
   model_scenario_1: "https://felt.com/embed/map/Model-Scenario-q4haGh4iRIepMrDl8hUKJA?loc=29.685,-95.411,12.56z",
   baseline_scenario: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
@@ -133,10 +143,10 @@ async function loadEventData(eventId) {
     
     // Load trip, percent, profile, and special event data
     const [tripsData, percentData, profilesData, specialEventData] = await Promise.all([
-      d3.csv(files.trips),
-      d3.csv(files.percent),
-      d3.csv(files.profiles),
-      d3.csv(files.specialEvent)
+      loadCSV(files.trips),
+      loadCSV(files.percent),
+      loadCSV(files.profiles),
+      loadCSV(files.specialEvent)
     ]);
     
     eventDataCache[eventId] = {
@@ -162,7 +172,7 @@ async function initializeData() {
   try {
     await loadEventData(currentEvent);
     // Load scenario performance CSV for the new UI
-    const scenarioPerf = await d3.csv('data/scenario_route_performance.csv');
+    const scenarioPerf = await loadCSV('data/scenario_route_performance.csv');
     // Keep scenario performance rows for filtering
     scenarioPerformanceRows = scenarioPerf || [];
     // Debug logs to help diagnose empty dropdowns
