@@ -2,7 +2,13 @@ const MAPS = {
   jan8_college_football: "https://felt.com/embed/map/Event-1-NRG-Jan-8-2024-College-Football-copy-M2aOwIdcQaat71xrbsuTbB?loc=29.685,-95.411,12.56z",
   jan11_playoff: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
   jun28_beyonce: "https://felt.com/embed/map/Event-3-NRG-Jun-28-Beyonce-Concert-copy-9CS5Yjof2TcyzNbEgkbTF9BA?loc=29.685,-95.411,12.56z",
-  oct6_football: "https://felt.com/embed/map/Event4-NRG-Oct-6-2024-Football-Game-copy-MG79CIP7sTmS7yntvbbBYeC?loc=29.685,-95.411,12.56z"
+  oct6_football: "https://felt.com/embed/map/Event4-NRG-Oct-6-2024-Football-Game-copy-MG79CIP7sTmS7yntvbbBYeC?loc=29.685,-95.411,12.56z",
+  Sept_15_Chicago_Bears: "https://felt.com/embed/map/Event-5-Sept-15-2024-NRG-Stadium-Chicago-Bears-vs-Houston-Texans-start-time-5-20pm-XPdrKzcnT4WBVVLYfl1OSC?loc=29.7476,-95.5893,8.93z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1",
+  Dec_27_Texas_Bowl : "https://felt.com/embed/map/Event-6-Dec-27-2023-NRG-Stadium-Texas-Bowl-Oklahoma-State-vs-Texas-A-M-start-time-7-00pm-faph9CryqSVuaW1VnAj9BmSA?loc=29.7476,-95.5893,8.93z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1",
+  Mar_8_2025_Houston_Rodeo: "https://felt.com/embed/map/Event-7-Mar-8-2025-NRG-Stadium-Houston-Rodeo-start-time-2-45-p-m-concert-at-5-00pm-A9CbY1kh9AQIGgHPJKs9C2hzB?loc=29.7476,-95.5893,8.93z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1",
+  Oct_2_2024_Houston_Astros: "https://felt.com/embed/map/Event-8-Oct-2-2024-Daikin-Park-Houston-Astros-vs-Detroit-Tiger-Playoffs-start-time-3-00pm-V9CxplgFVSyiIIYNrlt0fuD?loc=29.8085,-95.4161,10.86z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1",
+  Mar_30_2025_Toyota_Center: "https://felt.com/embed/map/Event-9-Mar-30-2025-Toyota-Center-Millennium-Tour-Houston-2025-O8VwmCGJRRO9CO9AiwHBW1WA?loc=29.7476,-95.5893,8.93z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1",
+  Oct_25_2024_Shell_Energy: "https://felt.com/embed/map/Event-10-Oct-25-2024-Shell-Energy-Stadium-Kamala-Harris-Rally-EQCZ0HzZQl6LPeR4q9BTp1D?loc=29.7476,-95.5893,8.93z&legend=1&cooperativeGestures=1&link=1&geolocation=0&zoomControls=1&scaleBar=1"
 };
 
 // Initialize DOM elements
@@ -10,6 +16,7 @@ const sel = document.getElementById('eventSel');
 const mapFrame = document.getElementById('mapFrame');
 const buffer = document.getElementById('bufferRange');
 const bufferOut = document.getElementById('bufferOut');
+const additionalMetricsContainer = document.getElementById('additionalMetricsData');
 
 // Post-Event Analysis DOM elements
 const postEventSel = document.getElementById('postEventSel');
@@ -32,6 +39,7 @@ sel.addEventListener('change', async () => {
   
   try {
     await loadEventData(currentEvent);
+    await loadStadiumAttendanceData();
     const timeValue = document.getElementById('timeSelector').value;
     drawChordDiagram(timeValue, currentDataType);
     
@@ -41,16 +49,24 @@ sel.addEventListener('change', async () => {
     
     // Update special event data
     displaySpecialEventData();
+    
+    // Update additional metrics panel
+    updateAdditionalMetrics(currentEvent);
   } catch (error) {
     console.error('Error loading event data:', error);
     container.innerHTML = '<div style="padding: 50px; text-align: center; color: red;">Error loading data</div>';
+    if (additionalMetricsContainer) {
+      additionalMetricsContainer.innerHTML = '<p style="text-align: center; color: #b00020; padding: 20px;">Unable to load additional metrics.</p>';
+    }
   }
 });
 
-buffer.addEventListener('input', () => { 
-  bufferOut.textContent = buffer.value + " mi"; 
-  update(); 
-});
+if (buffer && bufferOut) {
+  buffer.addEventListener('input', () => { 
+    bufferOut.textContent = buffer.value + " mi"; 
+    update(); 
+  });
+}
 
 // Post-Event Analysis event listeners
 if (postEventSel) {
@@ -79,7 +95,7 @@ if (postDestinationSelect) postDestinationSelect.addEventListener('change', rend
 if (postHourSelect) postHourSelect.addEventListener('change', renderPostEventFilteredResults);
 
 // OD data from CSV with time periods
-const locations = ['Parklot', 'Rideshare', 'Region 3', 'Region 4'];
+const locations = ['Other', 'Parklot', 'Downtown', 'Galleria', 'hou_airport','iah_airport'];
 const timeLabels = [
   '00:00 - 06:00', '06:00 - 07:00', '07:00 - 08:00', '08:00 - 09:00', '09:00 - 10:00',
   '10:00 - 11:00', '11:00 - 12:00', '12:00 - 13:00', '13:00 - 14:00', '14:00 - 15:00',
@@ -90,29 +106,78 @@ const timeLabels = [
 // Event to CSV file mapping
 const EVENT_DATA_FILES = {
   jan8_college_football: {
-    trips: 'data/Jan 8 2024 College Football_Trip.csv',
+    trips: 'data/OD_Hourly_Flows/NRG Jan 8 2024 College Football v4_grouped.csv',
     percent: 'data/Jan 8 2024 College Football_percent.csv',
-    profiles: 'data/Jan 8 2024_Arrival_Departure Profile.csv',
+    profiles: 'data/arrivalDeparture/NRG Jan 8 2024 College Football v4_grouped.csv',
     specialEvent: 'data/Jan 8 2024_Special Event.csv'
   },
   jan11_playoff: {
-    trips: 'data/Jan 11 Playoff Hourly_Trip.csv',
+    trips: 'data/OD_Hourly_Flows/NRG Jan 11 Playoff v4_grouped.csv',
     percent: 'data/Jan 11 Playoff Hourly_percent.csv',
-    profiles: 'data/Jan 11 2024_Arrival_Departure Profile.csv',
+    profiles: 'data/arrivalDeparture/NRG Jan 11 Playoff v4_grouped.csv',
     specialEvent: 'data/Jan 11 2024_Special Event.csv'
   },
   jun28_beyonce: {
-    trips: 'data/Jun 28 Beyonce_Trip.csv',
+    trips: 'data/OD_Hourly_Flows/NRG Jun 28 Beyonce Concert v4_grouped.csv',
     percent: 'data/Jun 28 Beyonce_percent.csv',
-    profiles: 'data/June 28 2024_Arrival_Departure Profile.csv',
+    profiles: 'data/arrivalDeparture/NRG Jun 28 Beyonce Concert v4_grouped.csv',
     specialEvent: 'data/Jun 28 2024_Special Event.csv'
   },
   oct6_football: {
-    trips: 'data/Oct 6 2024_Trip.csv',
+    trips: 'data/OD_Hourly_Flows/NRG Oct 6 2024 Football Game v4_grouped.csv',
     percent: 'data/Oct 6 2024_percent.csv',
-    profiles: 'data/Oct 6 2024_Arrival_Departure Profile.csv',
+    profiles: 'data/arrivalDeparture/NRG Oct 6 2024 Football Game v4_grouped.csv',
     specialEvent: 'data/Oct 6 2024_Special Event.csv'
+  },
+  Sept_15_Chicago_Bears: {
+    trips: 'data/OD_Hourly_Flows/NRG Sep 15 2024 Football Game v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/NRG Sep 15 2024 Football Game v4_grouped.csv',
+    specialEvent: 'data/Sept15_Special Event.csv'
+  },
+  Dec_27_Texas_Bowl: {
+    trips: 'data/OD_Hourly_Flows/NRG Dec 27 2023 College Bowl v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/NRG Dec 27 2023 College Bowl v4_grouped.csv',
+    specialEvent: 'data/Dec27_Special Event.csv'
+  },
+  Mar_8_2025_Houston_Rodeo: {
+    trips: 'data/OD_Hourly_Flows/NRG Mar 8 2025 Rodeo v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/NRG Mar 8 2025 Rodeo v4_grouped.csv',
+    specialEvent: 'data/mar8_Special Event.csv'
+  },
+  Oct_2_2024_Houston_Astros: {
+    trips: 'data/OD_Hourly_Flows/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
+    specialEvent: 'data/Oct2_Special Event.csv'
+  },
+  Mar_30_2025_Toyota_Center: {
+    trips: 'data/OD_Hourly_Flows/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
+    specialEvent: 'null'
+  },
+  Oct_25_2024_Shell_Energy: {
+    trips: 'data/OD_Hourly_Flows/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
+    percent: null,
+    profiles: 'data/arrivalDeparture/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
+    specialEvent: 'data/Oct25_Special Event.csv'
   }
+};
+
+const PRIOR_EVENT_LABELS = {
+  jan8_college_football: 'Jan 8 2024 College Football',
+  jan11_playoff: 'Jan 11 2024 Playoff',
+  jun28_beyonce: 'Jun 28 2024 Beyonc\uFFFD Concert',
+  oct6_football: 'Oct 6 2024 Football Game',
+  Sept_15_Chicago_Bears: 'Sept 15 2024 Chicago Bears',
+  Dec_27_Texas_Bowl: 'Dec 27 2024 Texas Bowl',
+  Mar_8_2025_Houston_Rodeo: 'Mar 8 2025 Houston Rodeo',
+  Oct_2_2024_Houston_Astros: 'Oct 2 2024 Houston Astros',
+  Mar_30_2025_Toyota_Center: 'Mar 30 2025 Toyota Center',
+  Oct_25_2024_Shell_Energy: 'Oct 25 2024 Shell Energy'
 };
 
 // Store loaded data for each event
@@ -120,6 +185,18 @@ let eventDataCache = {};
 let currentEvent = 'jan8_college_football';
 let currentDataType = 'trips';
 let dataLoaded = false;
+let stadiumAttendanceData = null;
+let stadiumAttendancePromise = null;
+
+// CSP-safe CSV loader (replaces d3.csv which uses eval)
+async function loadCSV(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to load CSV: ${response.statusText}`);
+  }
+  const text = await response.text();
+  return d3.csvParse(text);
+}
 
 // Function to parse CSV data into OD structure
 function parseCSVtoOD(csvData) {
@@ -148,6 +225,186 @@ function parseCSVtoOD(csvData) {
   return odData;
 }
 
+function normalizeEventName(name) {
+  if (!name) {
+    return '';
+  }
+  
+  return name
+    .toString()
+    .normalize('NFD')
+    .replace(/\uFFFD/g, 'e')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+async function loadStadiumAttendanceData() {
+  if (stadiumAttendanceData) {
+    return stadiumAttendanceData;
+  }
+  
+  if (stadiumAttendancePromise) {
+    return stadiumAttendancePromise;
+  }
+  
+  stadiumAttendancePromise = (async () => {
+    try {
+      const csvText = await d3.text('data/stadiumAttendance.csv');
+      const lines = csvText
+        .split(/\r?\n/)
+        .filter(line => line.trim().length > 0);
+      
+      if (lines.length <= 1) {
+        stadiumAttendanceData = {};
+        return stadiumAttendanceData;
+      }
+      
+      const cleanCsv = lines.slice(1).join('\n');
+      const rows = d3.csvParseRows(cleanCsv);
+      
+      if (!rows.length) {
+        stadiumAttendanceData = {};
+        return stadiumAttendanceData;
+      }
+      
+      const dataRows = rows.slice(1);
+      
+      stadiumAttendanceData = dataRows.reduce((acc, row) => {
+        if (!row || !row.length) {
+          return acc;
+        }
+        
+        const valueAt = (index) => (row[index] || '').trim();
+        
+        const record = {
+          event: valueAt(0),
+          location: valueAt(1),
+          time: valueAt(2),
+          attendance: valueAt(3),
+          availableParking: valueAt(4),
+          autoVehicles: valueAt(5),
+          autoPersons: valueAt(6),
+          autoPercent: valueAt(7),
+          tncVehicles: valueAt(8),
+          tncPersons: valueAt(9),
+          tncPercent: valueAt(10),
+          redLine: valueAt(11),
+          transitPercent: valueAt(12),
+          totalShare: valueAt(13)
+        };
+        
+        const key = normalizeEventName(record.event);
+        if (key) {
+          acc[key] = record;
+        }
+        
+        return acc;
+      }, {});
+      
+      return stadiumAttendanceData;
+    } catch (error) {
+      console.error('Error loading stadium attendance data:', error);
+      stadiumAttendanceData = {};
+      throw error;
+    } finally {
+      stadiumAttendancePromise = null;
+    }
+  })();
+  
+  return stadiumAttendancePromise;
+}
+
+function parseMetricNumber(value) {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  
+  const cleaned = value.toString().replace(/[^0-9\-.]/g, '');
+  if (!cleaned) {
+    return null;
+  }
+  
+  const parsed = Number(cleaned);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+function formatMetricNumber(value) {
+  const parsed = parseMetricNumber(value);
+  if (parsed === null) {
+    return 'N/A';
+  }
+  
+  return parsed.toLocaleString();
+}
+
+function formatMetricPercent(value) {
+  const parsed = parseMetricNumber(value);
+  if (parsed === null) {
+    return 'N/A';
+  }
+  
+  return `${parsed}%`;
+}
+
+function updateAdditionalMetrics(eventId) {
+  if (!additionalMetricsContainer) {
+    return;
+  }
+  
+  if (!stadiumAttendanceData) {
+    loadStadiumAttendanceData()
+      .then(() => updateAdditionalMetrics(eventId))
+      .catch(() => {
+        additionalMetricsContainer.innerHTML = '<p style="text-align: center; color: #b00020; padding: 20px;">Unable to load additional metrics.</p>';
+      });
+    
+    additionalMetricsContainer.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Loading additional metrics...</p>';
+    return;
+  }
+  
+  const eventLabel = PRIOR_EVENT_LABELS[eventId] || '';
+  const normalizedKey = normalizeEventName(eventLabel || eventId || '');
+  const record = stadiumAttendanceData[normalizedKey];
+  
+  if (!record) {
+    const fallbackName = eventLabel || eventId || 'the selected event';
+    additionalMetricsContainer.innerHTML = `<p style="text-align: center; color: #666; padding: 20px;">No additional metrics available for ${fallbackName}.</p>`;
+    return;
+  }
+  
+  const metrics = [
+    { label: 'Attendance', value: formatMetricNumber(record.attendance) },
+    { label: 'Available Parking', value: formatMetricNumber(record.availableParking) },
+    { label: 'Auto Vehicles Parked', value: formatMetricNumber(record.autoVehicles) },
+    { label: 'Auto Total Persons', value: formatMetricNumber(record.autoPersons) },
+    { label: 'Auto Mode Share', value: formatMetricPercent(record.autoPercent) },
+    { label: 'TNC Vehicles Parked', value: formatMetricNumber(record.tncVehicles) },
+    { label: 'TNC Total Persons', value: formatMetricNumber(record.tncPersons) },
+    { label: 'TNC Mode Share', value: formatMetricPercent(record.tncPercent) },
+    { label: 'Transit Ridership (RED LINE)', value: formatMetricNumber(record.redLine) },
+    { label: 'Transit Share', value: formatMetricPercent(record.transitPercent) },
+    { label: 'Combined Modal Share', value: formatMetricPercent(record.totalShare) }
+  ];
+  
+  const metricList = metrics.map(metric => `
+    <p style="margin:4px 0; font-size:13px; color:#333;">
+      <span style="font-weight:600;">${metric.label}:</span>
+      <span style="margin-left:6px;">${metric.value}</span>
+    </p>
+  `).join('');
+  
+  additionalMetricsContainer.innerHTML = `
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <span style="font-size:13px; color:#666;">${record.location || 'Location N/A'} • ${record.time || 'Time N/A'}</span>
+      <span style="font-size:15px; font-weight:600; color:#222;">${eventLabel || record.event}</span>
+      <div style="border-top:1px solid #e0e0e0; padding-top:8px;">
+        ${metricList}
+      </div>
+    </div>
+  `;
+}
+
 // Load data for a specific event
 async function loadEventData(eventId) {
   if (eventDataCache[eventId]) {
@@ -156,24 +413,117 @@ async function loadEventData(eventId) {
   
   try {
     const files = EVENT_DATA_FILES[eventId];
+
+    if (!files || !files.trips) {
+      throw new Error(`Missing trip data configuration for event ${eventId}`);
+    }
+
+    const tripsPromise = loadCSV(files.trips);
+    const percentPromise = files.percent
+      ? loadCSV(files.percent).catch(error => {
+          console.warn(`Percent data not found for ${eventId}:`, error);
+          return null;
+        })
+      : Promise.resolve(null);
+    const profilesPromise = files.profiles
+      ? loadCSV(files.profiles).catch(error => {
+          console.warn(`Profile data not found for ${eventId}:`, error);
+          return null;
+        })
+      : Promise.resolve(null);
+    // Special handling for multi-line format CSVs (Oct2 and Oct25) that have an extra header row
+    const specialEventPromise = files.specialEvent && files.specialEvent !== 'null'
+      ? (async () => {
+          try {
+            // For Oct2 and Oct25, skip the first row which contains "GREEN LINE" and "PURPLE LINE" labels
+            if (eventId === 'Oct_2_2024_Houston_Astros' || eventId === 'Oct_25_2024_Shell_Energy') {
+              const csvText = await d3.text(files.specialEvent);
+              const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
+              // Skip first line (GREEN LINE/PURPLE LINE labels) and parse from second line (actual headers)
+              const csvWithoutFirstRow = lines.slice(1).join('\n');
+              const parsed = d3.csvParse(csvWithoutFirstRow);
+              
+              // Manually parse the CSV to ensure correct column mapping
+              // D3 might not handle duplicate column names correctly, so we'll parse by position
+              if (lines.length >= 3) {
+                // Line 1: GREEN LINE/PURPLE LINE labels (skip)
+                // Line 2: Headers
+                // Line 3: Data
+                const headerLine = lines[1];
+                const dataLine = lines[2];
+                
+                // Parse headers
+                const headers = d3.csvParseRows(headerLine)[0];
+                // Parse data row (handle quoted values)
+                const dataRow = d3.csvParseRows(dataLine)[0];
+                
+                console.log('Headers:', headers);
+                console.log('Data row:', dataRow);
+                
+                // Map data by position:
+                // 0: DATE, 1: EVENT, 2: TIME OF EVENT, 3: TIMEFRAME
+                // 4: GREEN EVENT BOARDINGS, 5: GREEN DAY RIDERSHIP, 6: GREEN AVG RIDERSHIP
+                // 7: PURPLE EVENT BOARDINGS, 8: PURPLE DAY RIDERSHIP, 9: PURPLE AVG RIDERSHIP
+                const fixedRow = {
+                  'DATE': dataRow[0] || '',
+                  'EVENT': dataRow[1] || '',
+                  'TIME OF EVENT': dataRow[2] || '',
+                  'TIMEFRAME': dataRow[3] || '',
+                  // GREEN LINE columns (positions 4, 5, 6)
+                  'EVENT BOARDINGS': dataRow[4] || '',
+                  'DAY OF EVENT RIDERSHIP': dataRow[5] || '',
+                  'AVERAGE MONTHLY DAILY RIDERSHIP': dataRow[6] || '',
+                  // PURPLE LINE columns (positions 7, 8, 9) - use .1 suffix
+                  'EVENT BOARDINGS.1': dataRow[7] || '',
+                  'DAY OF EVENT RIDERSHIP.1': dataRow[8] || '',
+                  'AVERAGE MONTHLY DAILY RIDERSHIP.1': dataRow[9] || ''
+                };
+                
+                console.log('Fixed row for', eventId, ':', fixedRow);
+                return [fixedRow];
+              }
+              
+              // Fallback to D3 parsing if manual parsing fails
+              if (parsed && parsed.length > 0) {
+                console.log('Using D3 parsed data:', parsed[0]);
+                return parsed;
+              }
+              return parsed;
+            } else {
+              return loadCSV(files.specialEvent);
+            }
+          } catch (error) {
+            console.warn(`Special event data not found for ${eventId}:`, error);
+            return null;
+          }
+        })()
+      : Promise.resolve(null);
     
-    // Load trip, percent, profile, and special event data
+    // Load trip, percent, profile, and special event data (with optional fallbacks)
     const [tripsData, percentData, profilesData, specialEventData] = await Promise.all([
-      d3.csv(files.trips),
-      d3.csv(files.percent),
-      d3.csv(files.profiles),
-      d3.csv(files.specialEvent)
+      tripsPromise,
+      percentPromise,
+      profilesPromise,
+      specialEventPromise
     ]);
+
+    if (!tripsData || !tripsData.length) {
+      throw new Error(`Trip data missing or empty for event ${eventId}`);
+    }
+
+    const profiles = profilesData
+      ? {
+          arrival: profilesData.map(d => parseFloat(d['Arrival Profile']) || 0),
+          departure: profilesData.map(d => parseFloat(d['Departure Profile']) || 0),
+          timeRanges: profilesData.map(d => d['Time Range'])
+        }
+      : null;
     
     eventDataCache[eventId] = {
       trips: parseCSVtoOD(tripsData),
-      percent: parseCSVtoOD(percentData),
-      profiles: {
-        arrival: profilesData.map(d => parseFloat(d['Arrival Profile']) || 0),
-        departure: profilesData.map(d => parseFloat(d['Departure Profile']) || 0),
-        timeRanges: profilesData.map(d => d['Time Range'])
-      },
-      specialEvent: specialEventData[0] // Get first (and only) row
+      percent: percentData ? parseCSVtoOD(percentData) : null,
+      profiles,
+      specialEvent: specialEventData && specialEventData.length ? specialEventData[0] : null
     };
     
     return eventDataCache[eventId];
@@ -186,7 +536,10 @@ async function loadEventData(eventId) {
 // Initialize with first event
 async function initializeData() {
   try {
-    await loadEventData(currentEvent);
+    await Promise.all([
+      loadEventData(currentEvent),
+      loadStadiumAttendanceData()
+    ]);
     dataLoaded = true;
     update();
   } catch (error) {
@@ -203,8 +556,12 @@ function buildMatrix(timeIndex, dataType = 'trips') {
   if (!eventDataCache[currentEvent]) {
     return [];
   }
-  
-  const odData = eventDataCache[currentEvent][dataType];
+
+  const odData = eventDataCache[currentEvent][dataType] || eventDataCache[currentEvent].trips;
+
+  if (!odData) {
+    return [];
+  }
   const matrix = [];
   
   locations.forEach(origin => {
@@ -436,7 +793,17 @@ function drawProfileChart(svgId, profileType, color) {
   
   // Check if data is loaded
   if (!dataLoaded || !eventDataCache[currentEvent] || !eventDataCache[currentEvent].profiles) {
-    console.warn(`Profile data not loaded for ${currentEvent}`);
+    svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 400 200');
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x', '50%');
+    text.setAttribute('y', '50%');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('dominant-baseline', 'middle');
+    text.setAttribute('fill', '#666');
+    text.setAttribute('font-size', '14');
+    text.textContent = 'Profile data unavailable';
+    svg.appendChild(text);
     return;
   }
   
@@ -656,41 +1023,156 @@ function displaySpecialEventData() {
     return;
   }
   
-  if (!dataLoaded || !eventDataCache[currentEvent] || !eventDataCache[currentEvent].specialEvent) {
+  if (!dataLoaded || !eventDataCache[currentEvent]) {
     container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Loading special event data...</p>';
     return;
   }
   
   const specialEvent = eventDataCache[currentEvent].specialEvent;
-  
-  // Format the data for display
-  const eventBoardings = specialEvent['EVENT BOARDINGS']?.replace(/,/g, '') || '0';
-  const dayRidership = specialEvent['DAY OF EVENT RIDERSHIP']?.replace(/,/g, '') || '0';
-  const avgRidership = specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']?.replace(/,/g, '') || '0';
-  
-  // Calculate increase/decrease percentage if avg ridership is available
-  let ridershipChange = '';
-  if (avgRidership !== '0' && avgRidership !== ' -') {
-    const increase = ((parseInt(dayRidership) - parseInt(avgRidership)) / parseInt(avgRidership) * 100).toFixed(1);
-    const changeColor = increase > 0 ? '#E24A4A' : '#50C878';
-    const changeIcon = increase > 0 ? '↗️' : '↘️';
-    ridershipChange = `<p style="color: ${changeColor}; font-weight: bold; margin: 8px 0;">${changeIcon} ${Math.abs(increase)}% vs average</p>`;
+
+  if (!specialEvent) {
+    container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Special event data unavailable for this event.</p>';
+    return;
   }
   
-  container.innerHTML = `
-    <div style="padding: 15px;">
-      <h4 style="margin: 0 0 10px 0; color: #333; font-size: 16px;">${specialEvent.EVENT || 'Special Event'}</h4>
-      <div style="font-size: 13px; line-height: 1.4;">
-        <p style="margin: 5px 0;"><strong>Date:</strong> ${specialEvent.DATE || 'N/A'}</p>
-        <p style="margin: 5px 0;"><strong>Time:</strong> ${specialEvent['TIME OF EVENT'] || 'N/A'}</p>
-        <p style="margin: 5px 0;"><strong>Event Boardings:</strong> ${parseInt(eventBoardings).toLocaleString()}</p>
-        <p style="margin: 5px 0;"><strong>Day Ridership:</strong> ${parseInt(dayRidership).toLocaleString()}</p>
-        ${avgRidership !== '0' && avgRidership !== ' -' ? `<p style="margin: 5px 0;"><strong>Avg Daily:</strong> ${parseInt(avgRidership).toLocaleString()}</p>` : ''}
-        ${ridershipChange}
-        <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><strong>Timeframe:</strong> ${specialEvent.TIMEFRAME || 'N/A'}</p>
+  // Check if this event uses the multi-line format (Oct2 and Oct25)
+  // These events have GREEN LINE and PURPLE LINE data instead of just RED LINE
+  const isMultiLineFormat = currentEvent === 'Oct_2_2024_Houston_Astros' || currentEvent === 'Oct_25_2024_Shell_Energy';
+  
+  if (isMultiLineFormat) {
+    // Handle GREEN LINE and PURPLE LINE format
+    // The CSV columns are: DATE, EVENT, TIME OF EVENT, TIMEFRAME, 
+    // GREEN LINE: EVENT BOARDINGS, DAY OF EVENT RIDERSHIP, AVERAGE MONTHLY DAILY RIDERSHIP,
+    // PURPLE LINE: EVENT BOARDINGS, DAY OF EVENT RIDERSHIP, AVERAGE MONTHLY DAILY RIDERSHIP
+    // D3 CSV parser will name duplicate columns with .1 suffix
+    
+    // Debug: log the special event object to see what we're working with
+    console.log('Special Event Data for', currentEvent, ':', specialEvent);
+    console.log('Available keys:', Object.keys(specialEvent));
+    
+    // Helper function to safely parse and clean numeric values
+    const parseValue = (value) => {
+      if (value === undefined || value === null || value === '') return '0';
+      const cleaned = value.toString().replace(/,/g, '').trim();
+      return cleaned || '0';
+    };
+    
+    // Check all possible column name variations that D3 might create
+    // D3.csvParse should create .1 suffixes for duplicate columns, but let's verify
+    const allKeys = Object.keys(specialEvent);
+    console.log('All column keys:', allKeys);
+    
+    // Try to find the correct columns - D3 should create:
+    // EVENT BOARDINGS (GREEN), EVENT BOARDINGS.1 (PURPLE)
+    // DAY OF EVENT RIDERSHIP (GREEN), DAY OF EVENT RIDERSHIP.1 (PURPLE)
+    // AVERAGE MONTHLY DAILY RIDERSHIP (GREEN), AVERAGE MONTHLY DAILY RIDERSHIP.1 (PURPLE)
+    
+    // Parse GREEN LINE data (first set of columns - no suffix)
+    let greenEventBoardings = parseValue(specialEvent['EVENT BOARDINGS']);
+    let greenDayRidership = parseValue(specialEvent['DAY OF EVENT RIDERSHIP']);
+    let greenAvgRidership = parseValue(specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']);
+    
+    // Parse PURPLE LINE data (second set of columns - with .1 suffix from D3 CSV parser)
+    let purpleEventBoardings = parseValue(specialEvent['EVENT BOARDINGS.1']);
+    let purpleDayRidership = parseValue(specialEvent['DAY OF EVENT RIDERSHIP.1']);
+    let purpleAvgRidership = parseValue(specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP.1']);
+    
+    // Debug: log raw values to see what we're getting
+    console.log('Raw GREEN values:', {
+      boardings: specialEvent['EVENT BOARDINGS'],
+      ridership: specialEvent['DAY OF EVENT RIDERSHIP'],
+      avg: specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']
+    });
+    console.log('Raw PURPLE values:', {
+      boardings: specialEvent['EVENT BOARDINGS.1'],
+      ridership: specialEvent['DAY OF EVENT RIDERSHIP.1'],
+      avg: specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP.1']
+    });
+    
+    console.log('Parsed GREEN LINE - Boardings:', greenEventBoardings, 'Day Ridership:', greenDayRidership, 'Avg:', greenAvgRidership);
+    console.log('Parsed PURPLE LINE - Boardings:', purpleEventBoardings, 'Day Ridership:', purpleDayRidership, 'Avg:', purpleAvgRidership);
+    
+    // Calculate changes for GREEN LINE
+    let greenRidershipChange = '';
+    if (greenAvgRidership !== '0' && greenAvgRidership !== ' -' && greenAvgRidership !== '') {
+      const greenIncrease = ((parseInt(greenDayRidership) - parseInt(greenAvgRidership)) / parseInt(greenAvgRidership) * 100).toFixed(1);
+      const greenChangeColor = greenIncrease > 0 ? '#E24A4A' : '#50C878';
+      const greenChangeIcon = greenIncrease > 0 ? '↗️' : '↘️';
+      greenRidershipChange = `<p style="color: ${greenChangeColor}; font-weight: bold; margin: 4px 0; font-size: 11px;">${greenChangeIcon} ${Math.abs(greenIncrease)}% vs average</p>`;
+    }
+    
+    // Calculate changes for PURPLE LINE
+    let purpleRidershipChange = '';
+    if (purpleAvgRidership !== '0' && purpleAvgRidership !== ' -' && purpleAvgRidership !== '') {
+      const purpleIncrease = ((parseInt(purpleDayRidership) - parseInt(purpleAvgRidership)) / parseInt(purpleAvgRidership) * 100).toFixed(1);
+      const purpleChangeColor = purpleIncrease > 0 ? '#E24A4A' : '#50C878';
+      const purpleChangeIcon = purpleIncrease > 0 ? '↗️' : '↘️';
+      purpleRidershipChange = `<p style="color: ${purpleChangeColor}; font-weight: bold; margin: 4px 0; font-size: 11px;">${purpleChangeIcon} ${Math.abs(purpleIncrease)}% vs average</p>`;
+    }
+    
+    // Clean DATE and EVENT values (remove quotes if present)
+    const eventName = (specialEvent.EVENT || 'Special Event').toString().replace(/^["']|["']$/g, '');
+    const eventDate = (specialEvent.DATE || 'N/A').toString().replace(/^["']|["']$/g, '');
+    const eventTime = (specialEvent['TIME OF EVENT'] || 'N/A').toString().replace(/^["']|["']$/g, '');
+    const eventTimeframe = (specialEvent.TIMEFRAME || 'N/A').toString().replace(/^["']|["']$/g, '');
+    
+    container.innerHTML = `
+      <div style="padding: 15px;">
+        <h4 style="margin: 0 0 10px 0; color: #333; font-size: 16px;">${eventName}</h4>
+        <div style="font-size: 13px; line-height: 1.4;">
+          <p style="margin: 5px 0;"><strong>Date:</strong> ${eventDate}</p>
+          <p style="margin: 5px 0;"><strong>Time:</strong> ${eventTime}</p>
+          
+          <div style="margin: 12px 0; padding: 10px; background: #f0f7ff; border-left: 3px solid #28a745; border-radius: 4px;">
+            <h5 style="margin: 0 0 8px 0; color: #28a745; font-size: 14px; font-weight: 600;">GREEN LINE</h5>
+            <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(greenEventBoardings || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(greenDayRidership || '0').toLocaleString()}</p>
+            ${greenAvgRidership !== '0' && greenAvgRidership !== ' -' && greenAvgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(greenAvgRidership).toLocaleString()}</p>` : ''}
+            ${greenRidershipChange}
+          </div>
+          
+          <div style="margin: 12px 0; padding: 10px; background: #fff5f5; border-left: 3px solid #9c27b0; border-radius: 4px;">
+            <h5 style="margin: 0 0 8px 0; color: #9c27b0; font-size: 14px; font-weight: 600;">PURPLE LINE</h5>
+            <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(purpleEventBoardings || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(purpleDayRidership || '0').toLocaleString()}</p>
+            ${purpleAvgRidership !== '0' && purpleAvgRidership !== ' -' && purpleAvgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(purpleAvgRidership).toLocaleString()}</p>` : ''}
+            ${purpleRidershipChange}
+          </div>
+          
+          <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><strong>Timeframe:</strong> ${eventTimeframe}</p>
+        </div>
       </div>
-    </div>
-  `;
+    `;
+  } else {
+    // Handle standard RED LINE format
+    const eventBoardings = specialEvent['EVENT BOARDINGS']?.replace(/,/g, '') || '0';
+    const dayRidership = specialEvent['DAY OF EVENT RIDERSHIP']?.replace(/,/g, '') || '0';
+    const avgRidership = specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']?.replace(/,/g, '') || '0';
+    
+    // Calculate increase/decrease percentage if avg ridership is available
+    let ridershipChange = '';
+    if (avgRidership !== '0' && avgRidership !== ' -') {
+      const increase = ((parseInt(dayRidership) - parseInt(avgRidership)) / parseInt(avgRidership) * 100).toFixed(1);
+      const changeColor = increase > 0 ? '#E24A4A' : '#50C878';
+      const changeIcon = increase > 0 ? '↗️' : '↘️';
+      ridershipChange = `<p style="color: ${changeColor}; font-weight: bold; margin: 8px 0;">${changeIcon} ${Math.abs(increase)}% vs average</p>`;
+    }
+    
+    container.innerHTML = `
+      <div style="padding: 15px;">
+        <h4 style="margin: 0 0 10px 0; color: #333; font-size: 16px;">${specialEvent.EVENT || 'Special Event'}</h4>
+        <div style="font-size: 13px; line-height: 1.4;">
+          <p style="margin: 5px 0;"><strong>Date:</strong> ${specialEvent.DATE || 'N/A'}</p>
+          <p style="margin: 5px 0;"><strong>Time:</strong> ${specialEvent['TIME OF EVENT'] || 'N/A'}</p>
+          <p style="margin: 5px 0;"><strong>Event Boardings:</strong> ${parseInt(eventBoardings).toLocaleString()}</p>
+          <p style="margin: 5px 0;"><strong>Day Ridership:</strong> ${parseInt(dayRidership).toLocaleString()}</p>
+          ${avgRidership !== '0' && avgRidership !== ' -' ? `<p style="margin: 5px 0;"><strong>Avg Daily:</strong> ${parseInt(avgRidership).toLocaleString()}</p>` : ''}
+          ${ridershipChange}
+          <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><strong>Timeframe:</strong> ${specialEvent.TIMEFRAME || 'N/A'}</p>
+        </div>
+      </div>
+    `;
+  }
 }
 
 // Update all charts and data
@@ -700,6 +1182,7 @@ function update(){
     drawProfileChart('arrivalChart', 'arrival', 'var(--good)');
     drawProfileChart('departureChart', 'departure', 'var(--med)');
     displaySpecialEventData();
+    updateAdditionalMetrics(currentEvent);
   }
   drawChart('snapshotChart', 'var(--avg)');
 }

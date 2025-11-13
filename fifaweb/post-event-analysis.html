@@ -5,7 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>H-GAC - Post Event Analysis (Mock)</title>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/d3.v7.min.js"></script>
+  <style>
+    .page-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.4rem;
+      pointer-events: none;
+      z-index: 100;
+      user-select: none;
+      white-space: nowrap;
+    }
+  </style>
 
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
@@ -16,6 +33,7 @@
 </xml><![endif]-->
 </head>
 <body>
+  <div class="page-watermark">Under Development</div>
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
