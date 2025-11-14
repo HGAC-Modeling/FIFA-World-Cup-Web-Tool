@@ -96,6 +96,17 @@ if (postHourSelect) postHourSelect.addEventListener('change', renderPostEventFil
 
 // OD data from CSV with time periods
 const locations = ['Other', 'Parklot', 'Downtown', 'Galleria', 'hou_airport','iah_airport'];
+
+// Function to format location names for display
+function formatLocationName(location) {
+  if (location === 'hou_airport') {
+    return 'HOU Airport';
+  } else if (location === 'iah_airport') {
+    return 'IAH Airport';
+  }
+  return location;
+}
+
 const timeLabels = [
   '00:00 - 06:00', '06:00 - 07:00', '07:00 - 08:00', '08:00 - 09:00', '09:00 - 10:00',
   '10:00 - 11:00', '11:00 - 12:00', '12:00 - 13:00', '13:00 - 14:00', '14:00 - 15:00',
@@ -382,7 +393,7 @@ function updateAdditionalMetrics(eventId) {
     { label: 'TNC Vehicles Parked', value: formatMetricNumber(record.tncVehicles) },
     { label: 'TNC Total Persons', value: formatMetricNumber(record.tncPersons) },
     { label: 'TNC Mode Share', value: formatMetricPercent(record.tncPercent) },
-    { label: 'Transit Ridership (RED LINE)', value: formatMetricNumber(record.redLine) },
+    { label: 'Transit Ridership (Ingress)', value: formatMetricNumber(record.redLine) },
     { label: 'Transit Share', value: formatMetricPercent(record.transitPercent) },
     { label: 'Combined Modal Share', value: formatMetricPercent(record.totalShare) }
   ];
@@ -631,6 +642,12 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
   
   const chords = chord(matrix);
   
+  // Calculate total flows for percentage calculations
+  // Sum all ribbon values to get actual total flow
+  const totalRibbonFlow = chords.reduce((sum, c) => sum + c.source.value, 0);
+  // Sum all group values for arc percentages (represents total node activity)
+  const totalGroupFlow = chords.groups.reduce((sum, g) => sum + g.value, 0);
+  
   // Add groups (arcs)
   const group = svg.append('g')
     .selectAll('g')
@@ -666,7 +683,7 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
     .style('font-weight', 'bold')
     .style('fill', '#000')
     .style('pointer-events', 'none')
-    .text(d => locations[d.index]);
+    .text(d => formatLocationName(locations[d.index]));
   
   // Add ribbons (connections)
   svg.append('g')
@@ -681,9 +698,12 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
     .style('cursor', 'pointer')
     .on('mouseover', function(event, d) {
       d3.select(this).style('opacity', 1);
-      // Show tooltip with flow information
+      // Show tooltip with flow information and percentage
       const valueLabel = dataType === 'trips' ? 'Trips' : 'Percentage';
       const valueFormatted = dataType === 'trips' ? d.source.value.toLocaleString() : d.source.value.toFixed(3) + '%';
+      
+      // Calculate percentage of this flow relative to total ribbon flow
+      const flowPercentage = totalRibbonFlow > 0 ? ((d.source.value / totalRibbonFlow) * 100).toFixed(1) : '0.0';
       
       const tooltip = d3.select('body').append('div')
         .attr('class', 'chord-tooltip')
@@ -697,7 +717,7 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
         .style('z-index', '10000')
         .style('left', (event.pageX + 10) + 'px')
         .style('top', (event.pageY - 10) + 'px')
-        .html(`<strong>${locations[d.source.index]} → ${locations[d.target.index]}</strong><br/>${valueLabel}: ${valueFormatted}`);
+        .html(`<strong>${formatLocationName(locations[d.source.index])} → ${formatLocationName(locations[d.target.index])}</strong><br/>${valueLabel}: ${valueFormatted}<br/>Percentage: ${flowPercentage}%`);
     })
     .on('mousemove', function(event) {
       d3.select('.chord-tooltip')
