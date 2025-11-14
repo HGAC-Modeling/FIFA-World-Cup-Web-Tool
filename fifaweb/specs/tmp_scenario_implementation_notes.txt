@@ -281,3 +281,14 @@ Transit Supply Map:
 - Color-coded legend indicators: 12px squares next to each category title matching map circle colors
 - Right side: 3 category sliders stacked vertically with reduced padding (10px internal, 12px gap)
 - JavaScript: createTransitSupplyMap() function, invalidates on Transit Service tab switch
+
+=== SUPPLY SCENARIO UPDATES (2025-11-14) ===
+
+Holistic Transit Outlook Target Updates:
+- First/Last Mile: Target changed from 8,000 to 10,000, slider max from 10,000 to 12,000
+- High Visitor Locations: Target changed from 6,000 to 8,000
+- Park & Ride Locations: Target changed from 5,000 to 6,000
+- Total target remains 24,000 (10k + 8k + 6k)
+
+Regional Transit Agencies:
+- Updated description to "Set the utilization for each transit agency, excluding Houston Metro."
