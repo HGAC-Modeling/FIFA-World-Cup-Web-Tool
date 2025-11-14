@@ -166,7 +166,16 @@ Step 4: Rideshare Section (COMPLETE)
 File Structure:
 - tmp-scenario.html - Main HTML page
 - js/tmp-scenario.js - JavaScript for interactive functionality
-- Uses existing css/styles.css
+- css/styles.css - Main stylesheet
+- css/leaflet.css - Leaflet library stylesheet (local, v1.9.4)
+- js/leaflet.js - Leaflet library JavaScript (local, v1.9.4)
+- css/images/ - Leaflet marker and control icons (5 PNG files)
+
+Dependencies:
+- Leaflet 1.9.4: Replaced CDN links with local files (2025-11-14)
+  - Downloaded from unpkg.com/leaflet@1.9.4/dist/
+  - Required for all interactive maps (road closures, priority routes, transit supply)
+  - Image assets in css/images/ (marker-icon.png, marker-icon-2x.png, marker-shadow.png, layers.png, layers-2x.png)
 
 JavaScript Functions:
 - createPlaceholderMap(containerId, label) - Creates Leaflet map instances with satellite imagery
