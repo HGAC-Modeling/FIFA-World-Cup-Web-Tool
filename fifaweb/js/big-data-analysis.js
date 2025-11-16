@@ -627,7 +627,14 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
     .append('g')
     .attr('transform', `translate(${width / 2},${height / 2})`);
   
-  const colors = ['#4A90E2', '#E24A4A', '#50C878', '#FFB347'];
+  const colors = [
+    '#4A90E2', // Other - blue
+    '#C971A4', // Parklot - red
+    '#E2A14C', // Downtown - green
+    '#689FCC', // Galleria - orange
+    '#9F74B0', // hou_airport - purple
+    '#B1D46F'  // iah_airport - cyan
+  ];
   
   const chord = d3.chord()
     .padAngle(0.05)
@@ -870,7 +877,7 @@ function drawProfileChart(svgId, profileType, color) {
   // Y-axis label
   const yLabel = document.createElementNS('http://www.w3.org/2000/svg','text');
   yLabel.setAttribute('x', -h/2);
-  yLabel.setAttribute('y', 12);
+  yLabel.setAttribute('y', -h/24);
   yLabel.setAttribute('transform', 'rotate(-90)');
   yLabel.setAttribute('text-anchor', 'middle');
   yLabel.setAttribute('fill', '#333');
