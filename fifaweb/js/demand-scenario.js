@@ -111,6 +111,7 @@ const airportsSection = document.getElementById('airportsSection');
 
 // Import/Export
 const btnImportScenario = document.getElementById('btnImportScenario');
+const importMethodSelect = document.getElementById('importMethodSelect');
 const csvFileInput = document.getElementById('csvFileInput');
 const btnSaveScenario = document.getElementById('btnSaveScenario');
 const summaryModal = document.getElementById('summaryModal');
@@ -342,9 +343,31 @@ function setupEventListeners() {
   setupAirportsListeners();
 
   // ========== IMPORT/EXPORT BUTTONS ==========
-  // Import scenario button
+  // Import scenario button - toggle dropdown
   btnImportScenario.addEventListener('click', () => {
-    csvFileInput.click();
+    if (importMethodSelect.style.display === 'none') {
+      importMethodSelect.style.display = 'block';
+      importMethodSelect.value = ''; // Reset selection
+    } else {
+      importMethodSelect.style.display = 'none';
+    }
+  });
+
+  // Import method selector handler
+  importMethodSelect.addEventListener('change', (e) => {
+    const selectedMethod = e.target.value;
+
+    if (selectedMethod === 'csv') {
+      // User selected "Import from CSV" - open file picker
+      csvFileInput.click();
+      importMethodSelect.style.display = 'none';
+      importMethodSelect.value = ''; // Reset selection
+    } else if (selectedMethod === 'baseline_weekday' || selectedMethod === 'baseline_weekend') {
+      // User selected a prebuilt scenario - load it
+      loadPrebuiltScenario(selectedMethod);
+      importMethodSelect.style.display = 'none';
+      importMethodSelect.value = ''; // Reset selection
+    }
   });
 
   // CSV file input handler
@@ -1914,6 +1937,36 @@ function displaySummaryTable() {
 
   tableHTML += '</tbody></table>';
   summaryTableContainer.innerHTML = tableHTML;
+}
+
+// Load prebuilt scenario from data folder
+function loadPrebuiltScenario(scenarioType) {
+  const scenarioFiles = {
+    'baseline_weekday': 'data/Preloaded Demand Scenarios/baseline_weekday.csv',
+    'baseline_weekend': 'data/Preloaded Demand Scenarios/baseline_weekend.csv'
+  };
+
+  const filePath = scenarioFiles[scenarioType];
+  if (!filePath) {
+    alert('Unknown scenario type: ' + scenarioType);
+    return;
+  }
+
+  // Fetch the CSV file from the data folder
+  fetch(filePath)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to load prebuilt scenario: ' + response.statusText);
+      }
+      return response.text();
+    })
+    .then(csvContent => {
+      importScenarioFromCSV(csvContent);
+    })
+    .catch(error => {
+      alert('Error loading prebuilt scenario: ' + error.message);
+      console.error('Error loading prebuilt scenario:', error);
+    });
 }
 
 // Import scenario from CSV

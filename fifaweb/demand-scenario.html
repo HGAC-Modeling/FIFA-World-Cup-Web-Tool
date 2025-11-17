@@ -33,7 +33,15 @@
       <!-- Import Section -->
       <div class="section">
         <div class="import-section">
-          <button class="import-btn" id="btnImportScenario">Import Scenario from CSV</button>
+          <button class="import-btn" id="btnImportScenario">Import Scenario</button>
+          <select class="select-input" id="importMethodSelect" style="display: none; margin-top: 10px;">
+            <option value="">-- Select Import Method --</option>
+            <optgroup label="Select Prebuilt Scenario">
+              <option value="baseline_weekday">Baseline Weekday</option>
+              <option value="baseline_weekend">Baseline Weekend</option>
+            </optgroup>
+            <option value="csv">Import from CSV</option>
+          </select>
           <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
           <div id="importedScenarioName" class="imported-scenario-name" style="display: none;">
             <span class="scenario-label">Imported Scenario:</span>

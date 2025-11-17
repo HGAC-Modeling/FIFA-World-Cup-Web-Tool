@@ -176,6 +176,20 @@ Profile loading loops:
 - NRG/FanFest: `for (let i = 6; i <= 23; i++)` → 18 values
 - Airports: `for (let i = 0; i <= 23; i++)` → 24 values
 
+### Import UI Enhancement (Nov 2025)
+
+Modified import button to support prebuilt scenarios:
+- Button text: "Import Scenario" (was "Import Scenario from CSV")
+- Click shows dropdown with 3 options: Baseline Weekday, Baseline Weekend, Import from CSV
+- Prebuilt scenarios loaded via `loadPrebuiltScenario()` using fetch API
+- Files: `data/Preloaded Demand Scenarios/baseline_weekday.csv`, `baseline_weekend.csv`
+- All import paths use same `importScenarioFromCSV()` backend function
+
+**Implementation:**
+- HTML: Added `#importMethodSelect` dropdown (demand-scenario.html:37-44)
+- JS: Button click toggles dropdown, selection triggers file picker or fetch (demand-scenario.js:347-371)
+- JS: New `loadPrebuiltScenario()` function fetches CSV and calls import (demand-scenario.js:1943-1970)
+
 ## Validation (`validateScenario`)
 
 Checks all three models (lines 2496-2544):
