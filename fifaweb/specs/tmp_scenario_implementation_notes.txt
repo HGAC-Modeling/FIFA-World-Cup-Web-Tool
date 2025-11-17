@@ -292,3 +292,25 @@ Holistic Transit Outlook Target Updates:
 
 Regional Transit Agencies:
 - Updated description to "Set the utilization for each transit agency, excluding Houston Metro."
+
+=== PRIORITY ROUTES COLORED TABLE (2025-11-17) ===
+
+Enhanced GeoJSON:
+- Created priority_routes_enhanced.geojson with unique colors for each of 138 routes
+- Added properties: Route_Category, Origin, Destination, RouteName, routeColor
+- Colors generated via HSL (evenly distributed hues across 360°)
+- Matched Excel data (Priority Routes List.xlsx) to GeoJSON via route names
+
+Map Updates:
+- New createPriorityRoutesMap() function replaces createRoadClosureMap() for priority routes
+- Each route displays in unique color from routeColor property
+- Tooltips include color bar matching route
+- Returns map instance + routes data for table population
+
+Expandable Table:
+- Toggle button below map (collapsed by default)
+- Sticky header, 600px max height with scroll
+- Columns: Color swatch | Route Name | Category | Origin | Destination
+- Row colors match map route colors
+- Hover effect on rows
+- populatePriorityRoutesTable() called after map loads

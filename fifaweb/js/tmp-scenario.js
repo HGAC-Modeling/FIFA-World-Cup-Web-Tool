@@ -10,6 +10,9 @@ let priorityRoutesMap = null;
 let plannedConstructionMap = null;
 let transitSupplyMap = null;
 
+// Priority routes data for table
+let priorityRoutesData = [];
+
 // Tab state
 let activeTab = 'roadNetwork'; // 'roadNetwork', 'transitService', or 'parkingRideshare'
 
@@ -162,6 +165,88 @@ async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
 }
 
 /**
+ * Creates a priority routes map with unique colors for each route
+ * @param {string} containerId - The ID of the HTML element to contain the map
+ * @param {string} geojsonPath - Path to the enhanced GeoJSON file with color properties
+ * @returns {object} Leaflet map instance with routes data
+ */
+async function createPriorityRoutesMap(containerId, geojsonPath) {
+  // Initialize the map with basic settings
+  const map = L.map(containerId, {
+    scrollWheelZoom: true,
+    zoomControl: true
+  });
+
+  // Add Esri satellite imagery tile layer
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  const routesData = [];
+
+  try {
+    // Fetch the enhanced GeoJSON data
+    const response = await fetch(geojsonPath);
+    const geojsonData = await response.json();
+
+    // Add GeoJSON layer to the map with unique colors
+    const geojsonLayer = L.geoJSON(geojsonData, {
+      style: function(feature) {
+        // Use the routeColor property from enhanced GeoJSON
+        const color = feature.properties.routeColor || '#00cc88';
+
+        return {
+          color: color,
+          weight: 6,
+          opacity: 0.8
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        // Collect route data for table
+        if (feature.properties.RouteName) {
+          routesData.push({
+            name: feature.properties.RouteName,
+            category: feature.properties.Route_Category || 'N/A',
+            origin: feature.properties.Origin || 'N/A',
+            destination: feature.properties.Destination || 'N/A',
+            color: feature.properties.routeColor || '#00cc88'
+          });
+        }
+
+        // Add tooltip with description on mouseover
+        if (feature.properties && feature.properties.description) {
+          const color = feature.properties.routeColor || '#00cc88';
+          layer.bindTooltip(
+            `<div style="border-left: 4px solid ${color}; padding-left: 8px;">
+              ${feature.properties.description}
+            </div>`,
+            {
+              permanent: false,
+              sticky: true,
+              className: 'road-closure-tooltip',
+              maxWidth: 300
+            }
+          );
+        }
+      }
+    }).addTo(map);
+
+    // Fit the map to the bounds of the GeoJSON features
+    const bounds = geojsonLayer.getBounds();
+    map.fitBounds(bounds, { padding: [30, 30] });
+
+  } catch (error) {
+    console.error('Error loading priority routes GeoJSON:', error);
+    // Set a default view if GeoJSON loading fails
+    map.setView([29.7604, -95.3698], 12);
+  }
+
+  // Return map and routes data
+  return { map, routesData };
+}
+
+/**
  * Creates a transit supply map with GeoJSON circle polygons
  * @param {string} containerId - The ID of the HTML element to contain the map
  * @param {string} geojsonPath - Path to the GeoJSON file
@@ -262,12 +347,16 @@ async function initializeMaps() {
     '#5b6cf8' // Blue-purple for Fan Fest
   );
 
-  // Priority Routes Map with GeoJSON data
-  priorityRoutesMap = await createRoadClosureMap(
+  // Priority Routes Map with enhanced GeoJSON data (unique colors)
+  const priorityRoutesResult = await createPriorityRoutesMap(
     'priorityRoutesMap',
-    'data/Priority Routes/priority_routes.geojson',
-    '#00cc88' // Teal/green color for priority routes
+    'data/Priority Routes/priority_routes_enhanced.geojson'
   );
+  priorityRoutesMap = priorityRoutesResult.map;
+  priorityRoutesData = priorityRoutesResult.routesData;
+
+  // Populate the priority routes table
+  populatePriorityRoutesTable();
 
   // Planned Construction Map (placeholder)
   plannedConstructionMap = createPlaceholderMap('plannedConstructionMap', 'Planned Construction Map');
@@ -602,3 +691,102 @@ document.addEventListener('DOMContentLoaded', function() {
     btnParkingRideshare.addEventListener('click', () => switchTab('parkingRideshare'));
   }
 });
+
+/**
+ * Toggle the priority routes table visibility
+ */
+function toggleRoutesTable() {
+  const container = document.getElementById('routesTableContainer');
+  const button = document.getElementById('toggleRoutesTable');
+  const icon = document.getElementById('toggleIcon');
+
+  if (container && button && icon) {
+    if (container.style.display === 'none') {
+      container.style.display = 'block';
+      button.innerHTML = '<span id="toggleIcon">▲</span> Hide Routes Table';
+    } else {
+      container.style.display = 'none';
+      button.innerHTML = '<span id="toggleIcon">▼</span> Show Routes Table';
+    }
+  }
+}
+
+/**
+ * Populate the priority routes table with data
+ */
+function populatePriorityRoutesTable() {
+  const tableBody = document.getElementById('routesTableBody');
+
+  if (!tableBody || !priorityRoutesData || priorityRoutesData.length === 0) {
+    console.log('No routes data available for table');
+    return;
+  }
+
+  // Clear existing rows
+  tableBody.innerHTML = '';
+
+  // Create a row for each route
+  priorityRoutesData.forEach((route, index) => {
+    const row = document.createElement('tr');
+    row.style.borderBottom = '1px solid #f0f0f0';
+    row.style.transition = 'background 0.2s';
+
+    // Add hover effect
+    row.addEventListener('mouseenter', function() {
+      this.style.background = 'var(--panel)';
+    });
+    row.addEventListener('mouseleave', function() {
+      this.style.background = 'white';
+    });
+
+    // Color swatch cell
+    const colorCell = document.createElement('td');
+    colorCell.style.padding = '10px 12px';
+    const colorSwatch = document.createElement('div');
+    colorSwatch.style.width = '30px';
+    colorSwatch.style.height = '20px';
+    colorSwatch.style.background = route.color;
+    colorSwatch.style.borderRadius = '4px';
+    colorSwatch.style.border = '1px solid #ddd';
+    colorCell.appendChild(colorSwatch);
+    row.appendChild(colorCell);
+
+    // Route name cell (shortened display)
+    const nameCell = document.createElement('td');
+    nameCell.style.padding = '10px 12px';
+    nameCell.style.fontSize = '13px';
+    nameCell.style.color = 'var(--ink)';
+    const shortName = route.name.split('/').slice(-1)[0] || route.name;
+    nameCell.textContent = shortName;
+    nameCell.title = route.name; // Full name on hover
+    row.appendChild(nameCell);
+
+    // Category cell
+    const categoryCell = document.createElement('td');
+    categoryCell.style.padding = '10px 12px';
+    categoryCell.style.fontSize = '13px';
+    categoryCell.style.color = 'var(--muted)';
+    categoryCell.textContent = route.category;
+    row.appendChild(categoryCell);
+
+    // Origin cell
+    const originCell = document.createElement('td');
+    originCell.style.padding = '10px 12px';
+    originCell.style.fontSize = '13px';
+    originCell.style.color = 'var(--muted)';
+    originCell.textContent = route.origin;
+    row.appendChild(originCell);
+
+    // Destination cell
+    const destCell = document.createElement('td');
+    destCell.style.padding = '10px 12px';
+    destCell.style.fontSize = '13px';
+    destCell.style.color = 'var(--muted)';
+    destCell.textContent = route.destination;
+    row.appendChild(destCell);
+
+    tableBody.appendChild(row);
+  });
+
+  console.log(`Populated routes table with ${priorityRoutesData.length} routes`);
+}

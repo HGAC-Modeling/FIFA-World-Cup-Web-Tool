@@ -134,6 +134,31 @@
                 <label class="control-label">Priority Routes</label>
                 <p class="profile-note">Routes sectioned off by law enforcement for safety and emergency access.</p>
                 <div id="priorityRoutesMap" style="height: 500px; border-radius: var(--radius);"></div>
+
+                <!-- Expandable Routes Table -->
+                <div style="margin-top: 20px;">
+                  <button id="toggleRoutesTable" onclick="toggleRoutesTable()" style="padding: 10px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--muted); border-radius: var(--radius); background: white; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;">
+                    <span id="toggleIcon">▼</span> Show Routes Table
+                  </button>
+
+                  <!-- Collapsible table container -->
+                  <div id="routesTableContainer" style="display: none; margin-top: 12px; max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: var(--radius); background: white;">
+                    <table id="routesTable" style="width: 100%; border-collapse: collapse;">
+                      <thead style="position: sticky; top: 0; background: var(--panel); z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <tr>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Color</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Route Name</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Category</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Origin</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Destination</th>
+                        </tr>
+                      </thead>
+                      <tbody id="routesTableBody">
+                        <!-- Rows populated dynamically via JavaScript -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
 
               <!-- 1d: Planned Construction -->
