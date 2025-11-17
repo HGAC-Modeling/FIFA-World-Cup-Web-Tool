@@ -95,7 +95,7 @@ if (postDestinationSelect) postDestinationSelect.addEventListener('change', rend
 if (postHourSelect) postHourSelect.addEventListener('change', renderPostEventFilteredResults);
 
 // OD data from CSV with time periods
-const locations = ['Other', 'Parklot', 'Downtown', 'Galleria', 'hou_airport','iah_airport'];
+const locations = ['Other', 'Parklot', 'Rideshare', 'around_NRG', 'downtown', 'galleria', 'hou_airport', 'iah_airport'];
 
 // Function to format location names for display
 function formatLocationName(location) {
@@ -103,6 +103,12 @@ function formatLocationName(location) {
     return 'HOU Airport';
   } else if (location === 'iah_airport') {
     return 'IAH Airport';
+  } else if (location === 'around_NRG') {
+    return 'Around NRG';
+  } else if (location === 'downtown') {
+    return 'Downtown';
+  } else if (location === 'galleria') {
+    return 'Galleria';
   }
   return location;
 }
@@ -629,11 +635,13 @@ function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
   
   const colors = [
     '#4A90E2', // Other - blue
-    '#C971A4', // Parklot - red
-    '#E2A14C', // Downtown - green
-    '#689FCC', // Galleria - orange
+    '#70BCAC', // Parklot - pink
+    '#F3978F', // Rideshare - red
+    '#C971A4', // around_NRG - green
+    '#E2A14C', // downtown - orange
+    '#689FCC', // galleria - light blue
     '#9F74B0', // hou_airport - purple
-    '#B1D46F'  // iah_airport - cyan
+    '#B0D36E'  // iah_airport - light green
   ];
   
   const chord = d3.chord()
