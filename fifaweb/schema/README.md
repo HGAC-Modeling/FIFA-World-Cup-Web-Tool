@@ -43,10 +43,6 @@ Note: Auto mode share is calculated automatically as 100 - (Transit + TNC + Walk
 - `nrg_ingress_6` through `nrg_ingress_23`: Hourly ingress percentages (must sum to 100.0%)
 - `nrg_egress_6` through `nrg_egress_23`: Hourly egress percentages (must sum to 100.0%)
 
-**Event Distribution Pattern:**
-- `nrg_arrivalODPattern`: Arrival OD pattern (e.g., "event1", "event2", "event3")
-- `nrg_departureODPattern`: Departure OD pattern (e.g., "event1", "event2", "event3")
-
 ### Fan Fest Parameters
 **Basic Parameters:**
 - `fanfest_attendance`: Fan Fest attendance (0-50000)
@@ -63,10 +59,6 @@ Note: Auto mode share is calculated automatically as 100 - (Transit + TNC + Walk
 - `fanfest_ingress_6` through `fanfest_ingress_23`: Hourly ingress percentages (must sum to 100.0%)
 - `fanfest_egress_6` through `fanfest_egress_23`: Hourly egress percentages (must sum to 100.0%)
 
-**Event Distribution Pattern:**
-- `fanfest_arrivalODPattern`: Arrival OD pattern (e.g., "event1", "event2", "event3")
-- `fanfest_departureODPattern`: Departure OD pattern (e.g., "event1", "event2", "event3")
-
 ### Airports Parameters
 **Mode Share:**
 - `airports_ingressTransit`: Ingress transit percentage (0-50)
@@ -76,26 +68,12 @@ Note: Auto mode share is calculated automatically as 100 - (Transit + TNC + Walk
 - `airports_egressTNC`: Egress TNC percentage (0-30)
 - `airports_egressWalkBike`: Egress walk/bike percentage (0-5)
 
-**Arrival/Departure Profiles (midnight to 11pm - 24 hours):**
-- `airports_ingress_0` through `airports_ingress_23`: Hourly ingress percentages (must sum to 100.0%)
-- `airports_egress_0` through `airports_egress_23`: Hourly egress percentages (must sum to 100.0%)
-
-**Event Distribution Pattern:**
-- `airports_arrivalODPattern`: Arrival OD pattern (e.g., "event1", "event2", "event3")
-- `airports_departureODPattern`: Departure OD pattern (e.g., "event1", "event2", "event3")
-
 ## Notes
 
 - All percentage values should be integers except for ingress/egress profile values (which use one decimal place)
 - The CSV must have a header row followed by data rows
 - All ingress and egress profiles must each sum to 100.0%
 - selectedDate can be empty if using weekday/weekend toggle instead
-- Total column count: ~160 columns
-  - 2 basic info columns
-  - 7 general parameter columns
-  - ~50 NRG Stadium columns (including 36 profile columns)
-  - ~40 Fan Fest columns (including 36 profile columns)
-  - ~50 Airports columns (including 48 profile columns)
 
 ## Profile Column Naming Convention
 
@@ -111,4 +89,3 @@ Where:
 Examples:
 - `nrg_ingress_6` = NRG Stadium ingress at 6am
 - `fanfest_egress_23` = Fan Fest egress at 11pm
-- `airports_ingress_0` = Airports ingress at midnight

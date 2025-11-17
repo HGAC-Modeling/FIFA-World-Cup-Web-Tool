@@ -166,7 +166,16 @@ Step 4: Rideshare Section (COMPLETE)
 File Structure:
 - tmp-scenario.html - Main HTML page
 - js/tmp-scenario.js - JavaScript for interactive functionality
-- Uses existing css/styles.css
+- css/styles.css - Main stylesheet
+- css/leaflet.css - Leaflet library stylesheet (local, v1.9.4)
+- js/leaflet.js - Leaflet library JavaScript (local, v1.9.4)
+- css/images/ - Leaflet marker and control icons (5 PNG files)
+
+Dependencies:
+- Leaflet 1.9.4: Replaced CDN links with local files (2025-11-14)
+  - Downloaded from unpkg.com/leaflet@1.9.4/dist/
+  - Required for all interactive maps (road closures, priority routes, transit supply)
+  - Image assets in css/images/ (marker-icon.png, marker-icon-2x.png, marker-shadow.png, layers.png, layers-2x.png)
 
 JavaScript Functions:
 - createPlaceholderMap(containerId, label) - Creates Leaflet map instances with satellite imagery
@@ -272,3 +281,37 @@ Transit Supply Map:
 - Color-coded legend indicators: 12px squares next to each category title matching map circle colors
 - Right side: 3 category sliders stacked vertically with reduced padding (10px internal, 12px gap)
 - JavaScript: createTransitSupplyMap() function, invalidates on Transit Service tab switch
+
+=== SUPPLY SCENARIO UPDATES (2025-11-14) ===
+
+Holistic Transit Outlook Target Updates:
+- First/Last Mile: Target changed from 8,000 to 10,000, slider max from 10,000 to 12,000
+- High Visitor Locations: Target changed from 6,000 to 8,000
+- Park & Ride Locations: Target changed from 5,000 to 6,000
+- Total target remains 24,000 (10k + 8k + 6k)
+
+Regional Transit Agencies:
+- Updated description to "Set the utilization for each transit agency, excluding Houston Metro."
+
+=== PRIORITY ROUTES COLORED TABLE (2025-11-17) ===
+
+Enhanced GeoJSON:
+- Created priority_routes_enhanced.geojson with unique colors for each of 138 routes
+- Added properties: Route_Category, Origin, Destination, RouteName, routeColor
+- Colors generated via HSL (evenly distributed hues across 360°)
+- Matched Excel data (Priority Routes List.xlsx) to GeoJSON via route names
+
+Map Updates:
+- New createPriorityRoutesMap() function replaces createRoadClosureMap() for priority routes
+- Each route displays in unique color from routeColor property
+- Tooltips include color bar matching route
+- Returns map instance + routes data for table population
+
+Expandable Table:
+- Toggle button below map (collapsed by default)
+- Sticky header, 600px max height with scroll
+- Columns: No. | Color swatch | Route Name | Category | Origin | Destination
+- Route numbers (1-138) match tooltips for easy correlation
+- Row colors match map route colors
+- Hover effect on rows
+- populatePriorityRoutesTable() called after map loads

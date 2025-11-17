@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>H-GAC - TMP Scenario</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="css/leaflet.css" />
+  <script src="js/leaflet.js"></script>
 
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
@@ -134,6 +134,32 @@
                 <label class="control-label">Priority Routes</label>
                 <p class="profile-note">Routes sectioned off by law enforcement for safety and emergency access.</p>
                 <div id="priorityRoutesMap" style="height: 500px; border-radius: var(--radius);"></div>
+
+                <!-- Expandable Routes Table -->
+                <div style="margin-top: 20px;">
+                  <button id="toggleRoutesTable" onclick="toggleRoutesTable()" style="padding: 10px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--muted); border-radius: var(--radius); background: white; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;">
+                    <span id="toggleIcon">▼</span> Show Routes Table
+                  </button>
+
+                  <!-- Collapsible table container -->
+                  <div id="routesTableContainer" style="display: none; margin-top: 12px; max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: var(--radius); background: white;">
+                    <table id="routesTable" style="width: 100%; border-collapse: collapse;">
+                      <thead style="position: sticky; top: 0; background: var(--panel); z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <tr>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">No.</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Color</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Route Name</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Category</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Origin</th>
+                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Destination</th>
+                        </tr>
+                      </thead>
+                      <tbody id="routesTableBody">
+                        <!-- Rows populated dynamically via JavaScript -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
 
               <!-- 1d: Planned Construction -->
@@ -194,8 +220,8 @@
                   <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
                     <strong>Service:</strong> Red Line for first & last mile. Direct shuttles to stadium from TMC & Rice Univ.
                   </div>
-                  <label class="control-label">Utilization (Target: 8,000)</label>
-                  <input type="range" id="holistic_firstlast" class="slider" min="0" max="10000" step="200" value="5000">
+                  <label class="control-label">Utilization (Target: 10,000)</label>
+                  <input type="range" id="holistic_firstlast" class="slider" min="0" max="12000" step="200" value="5000">
                   <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
                 </div>
 
@@ -211,7 +237,7 @@
                   <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
                     <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles.
                   </div>
-                  <label class="control-label">Utilization (Target: 6,000)</label>
+                  <label class="control-label">Utilization (Target: 8,000)</label>
                   <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200" value="5000">
                   <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
                 </div>
@@ -228,7 +254,7 @@
                   <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
                     <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
                   </div>
-                  <label class="control-label">Utilization (Target: 5,000)</label>
+                  <label class="control-label">Utilization (Target: 6,000)</label>
                   <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200" value="5000">
                   <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
                 </div>
@@ -255,7 +281,7 @@
         <div class="card" style="margin-bottom: 20px;">
           <div class="hd">Regional Transit Agencies</div>
           <div class="bd">
-            <p class="profile-note">Set the utilization for each transit agency.</p>
+            <p class="profile-note">Set the utilization for each transit agency, excluding Houston Metro.</p>
 
             <!-- Side-by-side layout: Map on left, Sliders on right -->
             <div style="display: flex; gap: 30px; margin-bottom: 30px;">
