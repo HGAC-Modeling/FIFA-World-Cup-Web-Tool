@@ -40,7 +40,7 @@ sel.addEventListener('change', async () => {
   try {
     await loadEventData(currentEvent);
     await loadStadiumAttendanceData();
-    const timeValue = document.getElementById('timeSelector').value;
+    const timeValue = parseInt(document.getElementById('timeSelector').value) || 0;
     drawChordDiagram(timeValue, currentDataType);
     
     // Update arrival and departure charts
@@ -601,7 +601,7 @@ function buildMatrix(timeIndex, dataType = 'trips') {
 }
 
 // Draw interactive chord diagram
-function drawChordDiagram(timeIndex = 'all', dataType = 'trips') {
+function drawChordDiagram(timeIndex = 0, dataType = 'trips') {
   const container = document.getElementById('chordDiagram');
   
   if (!container) {
@@ -757,7 +757,7 @@ let isPlaying = false;
 dataTypeRadios.forEach(radio => {
   radio.addEventListener('change', (e) => {
     currentDataType = e.target.value;
-    const timeValue = timeSelector.value;
+    const timeValue = parseInt(timeSelector.value) || 0;
     drawChordDiagram(timeValue, currentDataType);
   });
 });
@@ -765,10 +765,8 @@ dataTypeRadios.forEach(radio => {
 // Event listeners for time controls
 timeSelector.addEventListener('change', () => {
   const value = timeSelector.value;
-  if (value !== 'all') {
-    timeSlider.value = value;
-  }
-  drawChordDiagram(value, currentDataType);
+  timeSlider.value = value;
+  drawChordDiagram(parseInt(value), currentDataType);
   stopPlayback();
 });
 
@@ -1213,7 +1211,8 @@ function displaySpecialEventData() {
 // Update all charts and data
 function update(){
   if (dataLoaded) {
-    drawChordDiagram('all', 'trips');
+    const timeValue = parseInt(timeSelector?.value) || 0;
+    drawChordDiagram(timeValue, currentDataType);
     drawProfileChart('arrivalChart', 'arrival', 'var(--good)');
     drawProfileChart('departureChart', 'departure', 'var(--med)');
     displaySpecialEventData();
