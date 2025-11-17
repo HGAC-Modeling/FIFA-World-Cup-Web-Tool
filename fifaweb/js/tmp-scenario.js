@@ -184,6 +184,7 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
   }).addTo(map);
 
   const routesData = [];
+  let routeNumber = 0;
 
   try {
     // Fetch the enhanced GeoJSON data
@@ -205,7 +206,9 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
       onEachFeature: function(feature, layer) {
         // Collect route data for table
         if (feature.properties.RouteName) {
+          routeNumber++;
           routesData.push({
+            number: routeNumber,
             name: feature.properties.RouteName,
             category: feature.properties.Route_Category || 'N/A',
             origin: feature.properties.Origin || 'N/A',
@@ -219,6 +222,7 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
           const color = feature.properties.routeColor || '#00cc88';
           layer.bindTooltip(
             `<div style="border-left: 4px solid ${color}; padding-left: 8px;">
+              <strong>Route #${routeNumber}</strong><br>
               ${feature.properties.description}
             </div>`,
             {
@@ -738,6 +742,15 @@ function populatePriorityRoutesTable() {
     row.addEventListener('mouseleave', function() {
       this.style.background = 'white';
     });
+
+    // Route number cell
+    const numberCell = document.createElement('td');
+    numberCell.style.padding = '10px 12px';
+    numberCell.style.fontSize = '13px';
+    numberCell.style.fontWeight = '600';
+    numberCell.style.color = 'var(--ink)';
+    numberCell.textContent = route.number;
+    row.appendChild(numberCell);
 
     // Color swatch cell
     const colorCell = document.createElement('td');

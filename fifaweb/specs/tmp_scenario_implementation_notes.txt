@@ -310,7 +310,8 @@ Map Updates:
 Expandable Table:
 - Toggle button below map (collapsed by default)
 - Sticky header, 600px max height with scroll
-- Columns: Color swatch | Route Name | Category | Origin | Destination
+- Columns: No. | Color swatch | Route Name | Category | Origin | Destination
+- Route numbers (1-138) match tooltips for easy correlation
 - Row colors match map route colors
 - Hover effect on rows
 - populatePriorityRoutesTable() called after map loads
