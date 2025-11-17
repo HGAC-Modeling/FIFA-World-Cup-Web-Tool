@@ -32,8 +32,8 @@ const state = {
     ingressProfile: null, // 18 hours: 6am-11pm
     egressProfile: null,
     selectedProfilePreset: 'default',
-    arrivalODPattern: 'event1',
-    departureODPattern: 'event1'
+    arrivalODPattern: 'event1', // 12345
+    departureODPattern: 'event1' // 12345
   },
 
   fanfest: {
@@ -48,9 +48,9 @@ const state = {
     egressAuto: 70,
     ingressProfile: null, // 18 hours: 6am-11pm
     egressProfile: null,
-    selectedProfilePreset: 'default',
-    arrivalODPattern: 'event1',
-    departureODPattern: 'event1'
+    selectedProfilePreset: 'default', // 12345
+    arrivalODPattern: 'event1', // 12345
+    departureODPattern: 'event1' // 12345
   },
 
   airports: {
@@ -62,11 +62,11 @@ const state = {
     egressTNC: 9,
     egressWalkBike: 1,
     egressAuto: 70,
-    ingressProfile: null, // 24 hours: midnight-midnight
-    egressProfile: null,
-    selectedProfilePreset: 'default',
-    arrivalODPattern: 'event1',
-    departureODPattern: 'event1'
+    ingressProfile: null, // 24 hours: midnight-midnight // 12345
+    egressProfile: null, // 12345
+    selectedProfilePreset: 'default', // 12345
+    arrivalODPattern: 'event1', // 12345
+    departureODPattern: 'event1' // 12345
   }
 };
 
@@ -144,8 +144,8 @@ function switchModel(model) {
     nrgProfileChart.init();
   } else if (model === 'fanfest') {
     fanfestProfileChart.init();
-  } else if (model === 'airports') {
-    airportsProfileChart.init();
+  } else if (model === 'airports') { // 12345
+    airportsProfileChart.init(); // 12345
   }
 }
 
@@ -157,7 +157,7 @@ function init() {
   // Initialize all model profiles with defaults
   generateDefaultProfilesNRG();
   generateDefaultProfilesFanFest();
-  generateDefaultProfilesAirports();
+  generateDefaultProfilesAirports(); // 12345
 
   switchModel('nrg'); // Start with NRG Stadium
 }
@@ -455,7 +455,7 @@ function setupEventListeners() {
   });
 }
 
-// ========== MODEL-SPECIFIC SETUP FUNCTIONS (STUB - TO BE COMPLETED) ==========
+// ========== MODEL-SPECIFIC SETUP FUNCTIONS ==========
 
 function setupNRGListeners() {
   // 1. Game Start Time
@@ -607,6 +607,7 @@ function setupNRGListeners() {
     // Future: Load preset profile data when implemented
   });
 
+  // 12345 start
   // 9. OD Pattern Dropdowns
   const nrgArrivalODPattern = document.getElementById('nrg_arrivalODPattern');
   nrgArrivalODPattern.addEventListener('change', (e) => {
@@ -617,6 +618,7 @@ function setupNRGListeners() {
   nrgDepartureODPattern.addEventListener('change', (e) => {
     state.nrg.departureODPattern = e.target.value;
   });
+  // 12345 end
 }
 
 function setupFanFestListeners() {
@@ -685,6 +687,7 @@ function setupFanFestListeners() {
     updateFanFestEgressAuto();
   });
 
+  // 12345 start
   // 4. Profile Preset Dropdown
   const fanfestProfilePreset = document.getElementById('fanfest_profilePreset');
   fanfestProfilePreset.addEventListener('change', (e) => {
@@ -702,6 +705,7 @@ function setupFanFestListeners() {
   fanfestDepartureODPattern.addEventListener('change', (e) => {
     state.fanfest.departureODPattern = e.target.value;
   });
+  // 12345 end
 }
 
 function setupAirportsListeners() {
@@ -761,6 +765,7 @@ function setupAirportsListeners() {
     updateAirportsEgressAuto();
   });
 
+  // 12345 start
   // 3. Profile Preset Dropdown
   const airportsProfilePreset = document.getElementById('airports_profilePreset');
   airportsProfilePreset.addEventListener('change', (e) => {
@@ -778,6 +783,7 @@ function setupAirportsListeners() {
   airportsDepartureODPattern.addEventListener('change', (e) => {
     state.airports.departureODPattern = e.target.value;
   });
+  // 12345 end
 }
 
 // ========== HELPER FUNCTIONS - NRG MODE SHARE AUTO-CALCULATION ==========
@@ -1002,6 +1008,7 @@ function generateDefaultProfilesFanFest() {
   }
 }
 
+// 12345 start
 // ========== PROFILE GENERATION - AIRPORTS ==========
 
 function generateDefaultProfilesAirports() {
@@ -1072,6 +1079,7 @@ function generateDefaultProfilesAirports() {
     state.airports.egressProfile[maxEgressIdx] = Math.round(state.airports.egressProfile[maxEgressIdx] * 10) / 10;
   }
 }
+// 12345 end
 
 // ========== PROFILE CHART OBJECTS ==========
 
@@ -1589,6 +1597,7 @@ const fanfestProfileChart = {
   }
 };
 
+// 12345 start
 const airportsProfileChart = {
   hours: ['12am', '1am', '2am', '3am', '4am', '5am', '6am', '7am', '8am', '9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm', '4pm', '5pm', '6pm', '7pm', '8pm', '9pm', '10pm', '11pm'],
   xStart: 60,
@@ -1819,7 +1828,7 @@ const airportsProfileChart = {
     }
   }
 };
-
+// 12345 end
 
 // Display summary table (6.1c)
 function displaySummaryTable() {
@@ -1847,8 +1856,8 @@ function displaySummaryTable() {
     { parameter: 'NRG - Egress TNC', value: `${state.nrg.egressTNC}%` },
     { parameter: 'NRG - Egress Walk/Bike', value: `${state.nrg.egressWalkBike}%` },
     { parameter: 'NRG - Egress Auto', value: `${state.nrg.egressAuto}%` },
-    { parameter: 'NRG - Arrival OD Pattern', value: state.nrg.arrivalODPattern },
-    { parameter: 'NRG - Departure OD Pattern', value: state.nrg.departureODPattern },
+    { parameter: 'NRG - Arrival OD Pattern', value: state.nrg.arrivalODPattern }, // 12345
+    { parameter: 'NRG - Departure OD Pattern', value: state.nrg.departureODPattern }, // 12345
 
     // Fan Fest Parameters
     { parameter: 'Fan Fest - Attendance', value: formatNumber(state.fanfest.attendance) },
@@ -1860,8 +1869,8 @@ function displaySummaryTable() {
     { parameter: 'Fan Fest - Egress TNC', value: `${state.fanfest.egressTNC}%` },
     { parameter: 'Fan Fest - Egress Walk/Bike', value: `${state.fanfest.egressWalkBike}%` },
     { parameter: 'Fan Fest - Egress Auto', value: `${state.fanfest.egressAuto}%` },
-    { parameter: 'Fan Fest - Arrival OD Pattern', value: state.fanfest.arrivalODPattern },
-    { parameter: 'Fan Fest - Departure OD Pattern', value: state.fanfest.departureODPattern },
+    { parameter: 'Fan Fest - Arrival OD Pattern', value: state.fanfest.arrivalODPattern }, // 12345
+    { parameter: 'Fan Fest - Departure OD Pattern', value: state.fanfest.departureODPattern }, // 12345
 
     // Airports Parameters
     { parameter: 'Airports - Ingress Transit', value: `${state.airports.ingressTransit}%` },
@@ -1872,8 +1881,8 @@ function displaySummaryTable() {
     { parameter: 'Airports - Egress TNC', value: `${state.airports.egressTNC}%` },
     { parameter: 'Airports - Egress Walk/Bike', value: `${state.airports.egressWalkBike}%` },
     { parameter: 'Airports - Egress Auto', value: `${state.airports.egressAuto}%` },
-    { parameter: 'Airports - Arrival OD Pattern', value: state.airports.arrivalODPattern },
-    { parameter: 'Airports - Departure OD Pattern', value: state.airports.departureODPattern }
+    { parameter: 'Airports - Arrival OD Pattern', value: state.airports.arrivalODPattern }, // 12345
+    { parameter: 'Airports - Departure OD Pattern', value: state.airports.departureODPattern } // 12345
   ];
 
   let tableHTML = '<table class="summary-table" style="width: 100%; border-collapse: collapse; margin-top: 10px;">';
@@ -1895,8 +1904,8 @@ function displaySummaryTable() {
   const nrgEgressTotal = state.nrg.egressProfile.reduce((a, b) => a + b, 0).toFixed(1);
   const fanfestIngressTotal = state.fanfest.ingressProfile.reduce((a, b) => a + b, 0).toFixed(1);
   const fanfestEgressTotal = state.fanfest.egressProfile.reduce((a, b) => a + b, 0).toFixed(1);
-  const airportsIngressTotal = state.airports.ingressProfile.reduce((a, b) => a + b, 0).toFixed(1);
-  const airportsEgressTotal = state.airports.egressProfile.reduce((a, b) => a + b, 0).toFixed(1);
+  const airportsIngressTotal = state.airports.ingressProfile.reduce((a, b) => a + b, 0).toFixed(1); // 12345
+  const airportsEgressTotal = state.airports.egressProfile.reduce((a, b) => a + b, 0).toFixed(1); // 12345
 
   let rowIdx = summary.length;
 
@@ -1924,6 +1933,7 @@ function displaySummaryTable() {
   tableHTML += '</tr>';
   rowIdx++;
 
+  // 12345 start
   tableHTML += `<tr style="background-color: ${rowIdx % 2 === 0 ? '#f9fafb' : '#ffffff'}; border-bottom: 1px solid #e5e7eb;">`;
   tableHTML += `<td style="padding: 8px; font-weight: 500;">Airports - Arrival Profile Total</td>`;
   tableHTML += `<td style="padding: 8px;">${airportsIngressTotal}% (${airportsIngressTotal === '100.0' ? '✓' : '✗'})</td>`;
@@ -1934,6 +1944,7 @@ function displaySummaryTable() {
   tableHTML += `<td style="padding: 8px; font-weight: 500;">Airports - Departure Profile Total</td>`;
   tableHTML += `<td style="padding: 8px;">${airportsEgressTotal}% (${airportsEgressTotal === '100.0' ? '✓' : '✗'})</td>`;
   tableHTML += '</tr>';
+  // 12345 end
 
   tableHTML += '</tbody></table>';
   summaryTableContainer.innerHTML = tableHTML;
@@ -2141,6 +2152,7 @@ function importScenarioFromCSV(csvContent) {
   if (nrgIngressProfile.length === 18) state.nrg.ingressProfile = nrgIngressProfile;
   if (nrgEgressProfile.length === 18) state.nrg.egressProfile = nrgEgressProfile;
 
+  // 12345 start
   // NRG Event Distribution Patterns
   if (data['nrg_arrivalODPattern']) {
     state.nrg.arrivalODPattern = data['nrg_arrivalODPattern'];
@@ -2150,6 +2162,7 @@ function importScenarioFromCSV(csvContent) {
     state.nrg.departureODPattern = data['nrg_departureODPattern'];
     document.getElementById('nrg_departureODPattern').value = data['nrg_departureODPattern'];
   }
+  // 12345 end
 
   // ========== FAN FEST PARAMETERS ==========
 
@@ -2226,6 +2239,7 @@ function importScenarioFromCSV(csvContent) {
   if (fanfestIngressProfile.length === 18) state.fanfest.ingressProfile = fanfestIngressProfile;
   if (fanfestEgressProfile.length === 18) state.fanfest.egressProfile = fanfestEgressProfile;
 
+  // 12345 start
   // Fan Fest Event Distribution Patterns
   if (data['fanfest_arrivalODPattern']) {
     state.fanfest.arrivalODPattern = data['fanfest_arrivalODPattern'];
@@ -2235,6 +2249,7 @@ function importScenarioFromCSV(csvContent) {
     state.fanfest.departureODPattern = data['fanfest_departureODPattern'];
     document.getElementById('fanfest_departureODPattern').value = data['fanfest_departureODPattern'];
   }
+  // 12345 end
 
   // ========== AIRPORTS PARAMETERS ==========
 
@@ -2288,6 +2303,7 @@ function importScenarioFromCSV(csvContent) {
   state.airports.egressAuto = 100 - state.airports.egressTransit - state.airports.egressTNC - state.airports.egressWalkBike;
   document.getElementById('airports_egressAutoValue').textContent = state.airports.egressAuto;
 
+  // 12345 start
   // Airports Arrival/Departure Profiles (24 hours: midnight-midnight)
   const airportsIngressProfile = [];
   const airportsEgressProfile = [];
@@ -2311,6 +2327,7 @@ function importScenarioFromCSV(csvContent) {
     state.airports.departureODPattern = data['airports_departureODPattern'];
     document.getElementById('airports_departureODPattern').value = data['airports_departureODPattern'];
   }
+  // 12345 end
 
   // ========== UPDATE PROFILE CHARTS ==========
 
@@ -2328,11 +2345,13 @@ function importScenarioFromCSV(csvContent) {
     fanfestProfileChart.updateTotals();
   }
 
+  // 12345 start
   if (state.airports.ingressProfile && state.airports.egressProfile) {
     airportsProfileChart.renderChart();
     airportsProfileChart.renderInputTable();
     airportsProfileChart.updateTotals();
   }
+  // 12345 end
 
   // ========== DISPLAY IMPORTED SCENARIO NAME (Spec 6.1d) ==========
 
@@ -2388,8 +2407,8 @@ function exportScenarioToCSV(scenarioName) {
   }
 
   // Add NRG OD patterns
-  headers.push('nrg_arrivalODPattern');
-  headers.push('nrg_departureODPattern');
+  headers.push('nrg_arrivalODPattern'); // 12345
+  headers.push('nrg_departureODPattern'); // 12345
 
   // Fan Fest Parameters
   headers.push('fanfest_attendance');
@@ -2411,8 +2430,8 @@ function exportScenarioToCSV(scenarioName) {
   }
 
   // Add Fan Fest OD patterns
-  headers.push('fanfest_arrivalODPattern');
-  headers.push('fanfest_departureODPattern');
+  headers.push('fanfest_arrivalODPattern'); // 12345
+  headers.push('fanfest_departureODPattern'); // 12345
 
   // Airports Parameters
   headers.push('airports_ingressTransit');
@@ -2422,6 +2441,7 @@ function exportScenarioToCSV(scenarioName) {
   headers.push('airports_egressTNC');
   headers.push('airports_egressWalkBike');
 
+  // 12345 start
   // Add Airports ingress profile columns (midnight to 11pm = hours 0-23)
   for (let i = 0; i <= 23; i++) {
     headers.push(`airports_ingress_${i}`);
@@ -2435,6 +2455,7 @@ function exportScenarioToCSV(scenarioName) {
   // Add Airports OD patterns
   headers.push('airports_arrivalODPattern');
   headers.push('airports_departureODPattern');
+  // 12345 end
 
   // Build CSV data row - New multi-model schema
   const values = [
@@ -2473,8 +2494,8 @@ function exportScenarioToCSV(scenarioName) {
   });
 
   // Add NRG OD patterns
-  values.push(state.nrg.arrivalODPattern);
-  values.push(state.nrg.departureODPattern);
+  values.push(state.nrg.arrivalODPattern); // 12345
+  values.push(state.nrg.departureODPattern); // 12345
 
   // Fan Fest Parameters
   values.push(state.fanfest.attendance);
@@ -2496,8 +2517,8 @@ function exportScenarioToCSV(scenarioName) {
   });
 
   // Add Fan Fest OD patterns
-  values.push(state.fanfest.arrivalODPattern);
-  values.push(state.fanfest.departureODPattern);
+  values.push(state.fanfest.arrivalODPattern); // 12345
+  values.push(state.fanfest.departureODPattern); // 12345
 
   // Airports Parameters
   values.push(state.airports.ingressTransit);
@@ -2507,6 +2528,7 @@ function exportScenarioToCSV(scenarioName) {
   values.push(state.airports.egressTNC);
   values.push(state.airports.egressWalkBike);
 
+  // 12345 start
   // Add Airports ingress profile values (24 hours)
   state.airports.ingressProfile.forEach(val => {
     values.push(val.toFixed(1));
@@ -2520,6 +2542,7 @@ function exportScenarioToCSV(scenarioName) {
   // Add Airports OD patterns
   values.push(state.airports.arrivalODPattern);
   values.push(state.airports.departureODPattern);
+  // 12345 end
 
   // Create CSV content
   const csvContent = headers.join(',') + '\n' + values.join(',');
@@ -2580,6 +2603,7 @@ function validateScenario() {
     errors.push(`• Fan Fest egress profile must sum to 100% (currently ${fanfestEgressRounded.toFixed(1)}%)`);
   }
 
+  // 12345 start
   // Validate Airports profiles
   const airportsIngressTotal = state.airports.ingressProfile.reduce((sum, val) => sum + val, 0);
   const airportsIngressRounded = Math.round(airportsIngressTotal * 10) / 10;
@@ -2592,6 +2616,7 @@ function validateScenario() {
   if (Math.abs(airportsEgressRounded - 100) > 0.1) {
     errors.push(`• Airports egress profile must sum to 100% (currently ${airportsEgressRounded.toFixed(1)}%)`);
   }
+  // 12345 end
 
   return errors;
 }
