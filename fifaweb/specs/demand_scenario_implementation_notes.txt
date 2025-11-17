@@ -292,7 +292,46 @@ To verify implementation:
 11. 6.1a constraint: Outside Region >= International enforced
 12. CSV has ~160 columns with correct model prefixes
 
+## Feature Removals (Nov 2025)
+
+Removed non-essential features to simplify the interface:
+
+**Removal Strategy:**
+- Marked all sections with "12345" comments before deletion
+- Systematically removed HTML UI, state properties, event listeners, CSV import/export, validation, and helper functions
+
+**NRG Stadium - Removed OD Patterns:**
+- HTML: Removed arrival/departure OD pattern dropdowns (25 lines)
+- State: Removed `arrivalODPattern`, `departureODPattern`
+- Event listeners: Removed dropdown change handlers
+- CSV: Removed 2 columns from schema
+- Summary table: Removed OD pattern display rows
+
+**Fan Fest - Removed OD Patterns & Prior Events:**
+- HTML: Removed OD pattern dropdowns (25 lines) + Prior Events dropdown (11 lines)
+- State: Removed `selectedProfilePreset`, `arrivalODPattern`, `departureODPattern`
+- Event listeners: Removed dropdown handlers for both features
+- CSV: Removed 2 OD columns from schema
+- Summary table: Removed OD pattern display rows
+
+**Airports - Removed OD Patterns, Prior Events & Profile Graph:**
+- HTML: Removed entire profile section (107 lines SVG chart + inputs) + OD dropdowns (25 lines)
+- State: Removed `ingressProfile`, `egressProfile`, `selectedProfilePreset`, `arrivalODPattern`, `departureODPattern`
+- Functions: Removed `generateDefaultProfilesAirports()` (72 lines)
+- Chart object: Removed entire `airportsProfileChart` object (232 lines)
+- Event listeners: Removed all profile and OD handlers
+- CSV: Removed 48 profile columns (24 ingress + 24 egress) + 2 OD columns = 50 columns total
+- Validation: Removed airports profile sum checks
+- Summary table: Removed profile total display rows
+- switchModel(): Removed airports chart initialization
+
+**Impact:**
+- Reduced HTML by 194 lines
+- Reduced JS by 514 lines
+- Reduced CSV schema from ~160 to ~110 columns
+- Total reduction: 708 lines of code
+
 ## Future Work
 
-- Implement profile preset loading (currently dropdown tracked but not functional)
+- Implement profile preset loading (currently dropdown tracked but not functional for NRG)
 - Add more preset options based on actual event data

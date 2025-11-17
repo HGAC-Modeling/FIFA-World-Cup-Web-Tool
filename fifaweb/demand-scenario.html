@@ -342,31 +342,6 @@
                 </div>
               </div>
             </div>
-
-            <div class="section-divider"></div>
-
-            <!-- 12345 start -->
-            <!-- OD Pattern -->
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Arrival OD Pattern</label>
-                <select id="nrg_arrivalODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label">Departure OD Pattern</label>
-                <select id="nrg_departureODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-            </div>
-            <!-- 12345 end -->
           </div>
         </div>
       </div>
@@ -443,17 +418,6 @@
             <!-- Arrival/Departure Profiles (6am-11pm) -->
             <div class="control-group">
               <label class="control-label">Arrival & Departure Profiles</label>
-              <!-- 12345 start -->
-              <div class="control-group" style="margin-bottom: 12px;">
-                <label class="control-label" style="font-size: 13px; font-weight: 500;">Select from Prior Events</label>
-                <select id="fanfest_profilePreset" class="select-input">
-                  <option value="default">Default</option>
-                  <option value="event1">Placeholder Event 1</option>
-                  <option value="event2">Placeholder Event 2</option>
-                  <option value="event3">Placeholder Event 3</option>
-                </select>
-              </div>
-              <!-- 12345 end -->
               <div class="profile-note">Adjust the hourly distribution for arrival (ingress) and departure (egress). Each line must sum to 100%.</div>
 
               <div class="profile-layout">
@@ -537,31 +501,6 @@
                 </div>
               </div>
             </div>
-
-            <div class="section-divider"></div>
-
-            <!-- 12345 start -->
-            <!-- OD Pattern -->
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Arrival OD Pattern</label>
-                <select id="fanfest_arrivalODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label">Departure OD Pattern</label>
-                <select id="fanfest_departureODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-            </div>
-            <!-- 12345 end -->
           </div>
         </div>
       </div>
@@ -623,139 +562,6 @@
                 </div>
               </div>
             </div>
-
-            <div class="section-divider"></div>
-
-            <!-- 12345 start -->
-            <!-- Arrival/Departure Profiles (midnight-midnight, 24 hours) -->
-            <div class="control-group">
-              <label class="control-label">Arrival & Departure Profiles</label>
-              <div class="control-group" style="margin-bottom: 12px;">
-                <label class="control-label" style="font-size: 13px; font-weight: 500;">Select from Prior Events</label>
-                <select id="airports_profilePreset" class="select-input">
-                  <option value="default">Default</option>
-                  <option value="event1">Placeholder Event 1</option>
-                  <option value="event2">Placeholder Event 2</option>
-                  <option value="event3">Placeholder Event 3</option>
-                </select>
-              </div>
-
-              <div class="profile-note">Adjust the hourly distribution for arrival (ingress) and departure (egress). Each line must sum to 100%. Time range: midnight to midnight.</div>
-
-              <div class="profile-layout">
-                <div class="profile-inputs">
-                  <table class="profile-table">
-                    <thead>
-                      <tr>
-                        <th>Hour</th>
-                        <th>Ingress %</th>
-                        <th>Egress %</th>
-                      </tr>
-                    </thead>
-                    <tbody id="airports_profileInputsBody">
-                      <!-- Generated by JS -->
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="profile-chart-container">
-                  <svg id="airports_profileChart" class="profile-chart" viewBox="0 0 800 300">
-                    <g class="grid-lines">
-                      <line x1="60" y1="250" x2="740" y2="250" stroke="#e0e0e0" stroke-width="1"/>
-                      <line x1="60" y1="187.5" x2="740" y2="187.5" stroke="#e0e0e0" stroke-width="1"/>
-                      <line x1="60" y1="125" x2="740" y2="125" stroke="#e0e0e0" stroke-width="1"/>
-                      <line x1="60" y1="62.5" x2="740" y2="62.5" stroke="#e0e0e0" stroke-width="1"/>
-                      <line x1="60" y1="0" x2="740" y2="0" stroke="#e0e0e0" stroke-width="1"/>
-                    </g>
-
-                    <text x="45" y="254" font-size="11" fill="#6b7280" text-anchor="end">0%</text>
-                    <text x="45" y="191.5" font-size="11" fill="#6b7280" text-anchor="end">18.75%</text>
-                    <text x="45" y="129" font-size="11" fill="#6b7280" text-anchor="end">37.5%</text>
-                    <text x="45" y="66.5" font-size="11" fill="#6b7280" text-anchor="end">56.25%</text>
-                    <text x="45" y="4" font-size="11" fill="#6b7280" text-anchor="end">75%</text>
-
-                    <g class="x-axis-labels">
-                      <text x="60" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12am</text>
-                      <text x="90" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1am</text>
-                      <text x="120" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2am</text>
-                      <text x="150" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3am</text>
-                      <text x="180" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4am</text>
-                      <text x="210" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5am</text>
-                      <text x="240" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6am</text>
-                      <text x="270" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7am</text>
-                      <text x="300" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8am</text>
-                      <text x="330" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9am</text>
-                      <text x="360" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10am</text>
-                      <text x="390" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11am</text>
-                      <text x="420" y="270" font-size="10" fill="#6b7280" text-anchor="middle">12pm</text>
-                      <text x="450" y="270" font-size="10" fill="#6b7280" text-anchor="middle">1pm</text>
-                      <text x="480" y="270" font-size="10" fill="#6b7280" text-anchor="middle">2pm</text>
-                      <text x="510" y="270" font-size="10" fill="#6b7280" text-anchor="middle">3pm</text>
-                      <text x="540" y="270" font-size="10" fill="#6b7280" text-anchor="middle">4pm</text>
-                      <text x="570" y="270" font-size="10" fill="#6b7280" text-anchor="middle">5pm</text>
-                      <text x="600" y="270" font-size="10" fill="#6b7280" text-anchor="middle">6pm</text>
-                      <text x="630" y="270" font-size="10" fill="#6b7280" text-anchor="middle">7pm</text>
-                      <text x="660" y="270" font-size="10" fill="#6b7280" text-anchor="middle">8pm</text>
-                      <text x="690" y="270" font-size="10" fill="#6b7280" text-anchor="middle">9pm</text>
-                      <text x="720" y="270" font-size="10" fill="#6b7280" text-anchor="middle">10pm</text>
-                      <text x="750" y="270" font-size="10" fill="#6b7280" text-anchor="middle">11pm</text>
-                    </g>
-
-                    <polyline id="airports_ingressLine" fill="none" stroke="url(#airportsIngressGradient)" stroke-width="3"/>
-                    <polyline id="airports_egressLine" fill="none" stroke="#f97316" stroke-width="3"/>
-                    <g id="airports_ingressPoints"></g>
-                    <g id="airports_egressPoints"></g>
-
-                    <defs>
-                      <linearGradient id="airportsIngressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#5b6cf8;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#9333ea;stop-opacity:1" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-
-                  <div class="profile-totals">
-                    <div class="profile-total ingress-total">
-                      <span class="profile-total-label">Ingress Total:</span>
-                      <span class="profile-total-value" id="airports_ingressTotal">0.0%</span>
-                      <span class="profile-status" id="airports_ingressStatus"></span>
-                    </div>
-                    <div class="profile-total egress-total">
-                      <span class="profile-total-label">Egress Total:</span>
-                      <span class="profile-total-value" id="airports_egressTotal">100.0%</span>
-                      <span class="profile-status" id="airports_egressStatus">✓</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 12345 end -->
-             
-            <!-- 12345 start -->
-
-            <div class="section-divider"></div>
-
-            <!-- OD Pattern -->
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Arrival OD Pattern</label>
-                <select id="airports_arrivalODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label">Departure OD Pattern</label>
-                <select id="airports_departureODPattern" class="select-input">
-                  <option value="event1">Event 1 Placeholder</option>
-                  <option value="event2">Event 2 Placeholder</option>
-                  <option value="event3">Event 3 Placeholder</option>
-                </select>
-              </div>
-            </div>
-            <!-- 12345 end -->
           </div>
         </div>
       </div>
