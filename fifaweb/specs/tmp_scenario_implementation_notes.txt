@@ -315,3 +315,12 @@ Expandable Table:
 - Row colors match map route colors
 - Hover effect on rows
 - populatePriorityRoutesTable() called after map loads
+
+=== ROUTE 139 ADDITION (2025-11-18) ===
+
+Added new Route 139 to priority_routes_enhanced.geojson (138→139 routes):
+- Route: Four Seasons Houston to NRG Stadium via SH 288 S
+- Used Python script with geopandas to merge shapefile data from route_139_addition/
+- Assigned color hsl(357, 70%, 45%) following HSL distribution formula
+- Command: uv run --with geopandas --with pyogrio --with pandas --with openpyxl add_route_139.py
+- Manually added row to Priority Routes List.xlsx with OBJECTID 139
