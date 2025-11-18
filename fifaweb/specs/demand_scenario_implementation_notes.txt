@@ -243,9 +243,10 @@ Dropdown "Select from Prior Events" populated with 10 actual events from Prior E
 
 ### Implementation Details
 
-**Data Loading Function**: `loadPriorEventProfile(filename)` (lines 888-978)
+**Data Loading Function**: `loadPriorEventProfile(filename)` (lines 910-1000)
 - Fetches CSV from `data/arrivalDeparture/{filename}`
-- Parses Time Range, Arrival Profile, Departure Profile columns
+- Parses CSV columns: Time Range, Arrival Profile Auto, Departure Profile Auto, Arrival Profile Rideshare, Departure Profile Rideshare
+- Combines Auto + Rideshare modes to calculate total arrival/departure counts
 - **Time Mapping Logic**:
   - Uses **end hour** of time range as the hour to assign data to
   - "00:00 - 06:00" → maps to 6am (index 0) - captures overnight arrivals

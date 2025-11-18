@@ -923,10 +923,13 @@ async function loadPriorEventProfile(filename) {
 
     // Find column indices
     const timeRangeIdx = headers.findIndex(h => h.trim().toLowerCase() === 'time range');
-    const arrivalIdx = headers.findIndex(h => h.trim().toLowerCase() === 'arrival profile');
-    const departureIdx = headers.findIndex(h => h.trim().toLowerCase() === 'departure profile');
+    const arrivalAutoIdx = headers.findIndex(h => h.trim().toLowerCase() === 'arrival profile auto');
+    const departureAutoIdx = headers.findIndex(h => h.trim().toLowerCase() === 'departure profile auto');
+    const arrivalRideshareIdx = headers.findIndex(h => h.trim().toLowerCase() === 'arrival profile rideshare');
+    const departureRideshareIdx = headers.findIndex(h => h.trim().toLowerCase() === 'departure profile rideshare');
 
-    if (timeRangeIdx === -1 || arrivalIdx === -1 || departureIdx === -1) {
+    if (timeRangeIdx === -1 || arrivalAutoIdx === -1 || departureAutoIdx === -1 ||
+        arrivalRideshareIdx === -1 || departureRideshareIdx === -1) {
       throw new Error('CSV missing required columns');
     }
 
@@ -941,8 +944,9 @@ async function loadPriorEventProfile(filename) {
 
       const cols = line.split(',');
       const timeRange = cols[timeRangeIdx].trim();
-      const arrivalCount = parseFloat(cols[arrivalIdx]);
-      const departureCount = parseFloat(cols[departureIdx]);
+      // Combine Auto and Rideshare to get total trips
+      const arrivalCount = parseFloat(cols[arrivalAutoIdx]) + parseFloat(cols[arrivalRideshareIdx]);
+      const departureCount = parseFloat(cols[departureAutoIdx]) + parseFloat(cols[departureRideshareIdx]);
 
       // Extract end hour from time range (e.g., "06:00 - 07:00" -> 7)
       const match = timeRange.match(/- (\d{2}):(\d{2})/);
