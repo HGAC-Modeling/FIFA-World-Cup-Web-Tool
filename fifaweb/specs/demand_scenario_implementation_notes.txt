@@ -223,12 +223,57 @@ Outside Region / Inside Region split enforces: **Outside Region >= International
 - Auto-adjusts Outside Region up if International increases above it
 - Explanatory note displayed above sliders
 
-## Spec 6.1b Profile Presets
+## Spec 6.1b Profile Presets (Nov 2025 - IMPLEMENTED)
 
-Dropdown "Select from Prior Events" added to each model's profile section:
-- Options: Default, Event 1/2/3 Placeholder
-- State: `selectedProfilePreset` tracked per model
-- Functionality: Preset loading to be implemented in future
+### NRG Stadium - Prior Events Integration
+
+Dropdown "Select from Prior Events" populated with 10 actual events from Prior Events Analysis page:
+- **Options**:
+  - Default (Based on Game Time) - generates bell curve profiles based on game start/end time
+  - NRG Jan 8 2024 College Football
+  - NRG Jan 11 Playoff
+  - NRG Jun 28 Beyonce Concert
+  - NRG Oct 6 2024 Football Game
+  - NRG Sep 15 2024 Football Game
+  - NRG Dec 27 2023 College Bowl
+  - NRG Mar 8 2025 Rodeo
+  - Daikin Oct 2 2024 Astros Playoff Game
+  - Houston Mar 30 2025 Toyota Center
+  - Houston Oct 25 2024 Harris Rally
+
+### Implementation Details
+
+**Data Loading Function**: `loadPriorEventProfile(filename)` (lines 888-978)
+- Fetches CSV from `data/arrivalDeparture/{filename}`
+- Parses Time Range, Arrival Profile, Departure Profile columns
+- **Time Mapping Logic**:
+  - Uses **end hour** of time range as the hour to assign data to
+  - "00:00 - 06:00" → maps to 6am (index 0) - captures overnight arrivals
+  - "06:00 - 07:00" → maps to 7am (index 1)
+  - "21:00 - 22:00" → maps to 10pm (index 16)
+  - "22:00 - 23:00" → maps to 11pm (index 17)
+  - "23:00 - 00:00" → **ADDED to 11pm (index 17)** - combines late night departures
+- **Data Transformation**:
+  - Converts raw trip counts to percentages: `(count / total) × 100`
+  - Total calculated from all hours 6am-11pm (18 hours)
+  - Rounds to 1 decimal place for 0.1% precision
+  - Final adjustment ensures sum = exactly 100%
+- Automatically updates chart and table via `nrgProfileChart.init()`
+
+**Event Listener**: Updated at lines 606-617
+- Changed to async function to support CSV loading
+- If "default" selected: calls `generateDefaultProfilesNRG()` (original behavior)
+- Otherwise: calls `loadPriorEventProfile(filename)` with selected CSV filename
+
+**Game Time/Duration Behavior**: Updated at lines 448-476
+- When game start time or duration changes:
+  - If "default" preset selected: regenerates profiles AND updates game lines (bell curves shift with game time)
+  - If Prior Event selected: ONLY updates dotted line indicators (preserves Prior Event data)
+- This ensures Prior Event historical data is not overwritten when adjusting game parameters
+
+**State**: `state.nrg.selectedProfilePreset` tracks current selection
+
+**Fan Fest & Airports**: Profile presets not implemented for these models
 
 ## Key Functions Reference
 
@@ -333,5 +378,5 @@ Removed non-essential features to simplify the interface:
 
 ## Future Work
 
-- Implement profile preset loading (currently dropdown tracked but not functional for NRG)
-- Add more preset options based on actual event data
+- Implement profile preset loading for Fan Fest and Airports models (currently only NRG has this functionality)
+- Add more preset options based on additional event data as it becomes available

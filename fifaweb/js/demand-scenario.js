@@ -449,16 +449,30 @@ function setupNRGListeners() {
   const nrgGameStartTime = document.getElementById('nrg_gameStartTime');
   nrgGameStartTime.addEventListener('change', (e) => {
     state.nrg.gameStartTime = e.target.value;
-    generateDefaultProfilesNRG();
-    nrgProfileChart.init();
+
+    if (state.nrg.selectedProfilePreset === 'default') {
+      // Default mode: regenerate profiles based on game time
+      generateDefaultProfilesNRG();
+      nrgProfileChart.init();
+    } else {
+      // Prior Event selected: only update the dotted line indicators
+      nrgProfileChart.updateGameLines();
+    }
   });
 
   // 2. Game Duration
   const nrgGameDuration = document.getElementById('nrg_gameDuration');
   nrgGameDuration.addEventListener('change', (e) => {
     state.nrg.gameDuration = parseInt(e.target.value);
-    generateDefaultProfilesNRG();
-    nrgProfileChart.init();
+
+    if (state.nrg.selectedProfilePreset === 'default') {
+      // Default mode: regenerate profiles based on game time
+      generateDefaultProfilesNRG();
+      nrgProfileChart.init();
+    } else {
+      // Prior Event selected: only update the dotted line indicators
+      nrgProfileChart.updateGameLines();
+    }
   });
 
   // 3. NRG Attendance
@@ -589,9 +603,17 @@ function setupNRGListeners() {
 
   // 8. Profile Preset Dropdown
   const nrgProfilePreset = document.getElementById('nrg_profilePreset');
-  nrgProfilePreset.addEventListener('change', (e) => {
+  nrgProfilePreset.addEventListener('change', async (e) => {
     state.nrg.selectedProfilePreset = e.target.value;
-    // Future: Load preset profile data when implemented
+
+    if (e.target.value === 'default') {
+      // Generate default game-time-based profiles
+      generateDefaultProfilesNRG();
+      nrgProfileChart.init();
+    } else {
+      // Load prior event profile from CSV
+      await loadPriorEventProfile(e.target.value);
+    }
   });
 }
 
@@ -882,6 +904,98 @@ function generateDefaultProfilesNRG() {
     const maxEgressIdx = state.nrg.egressProfile.indexOf(Math.max(...state.nrg.egressProfile));
     state.nrg.egressProfile[maxEgressIdx] += (100 - finalEgressSum);
     state.nrg.egressProfile[maxEgressIdx] = Math.round(state.nrg.egressProfile[maxEgressIdx] * 10) / 10;
+  }
+}
+
+// Load Prior Event Profile from CSV
+async function loadPriorEventProfile(filename) {
+  try {
+    // Fetch the CSV file
+    const response = await fetch(`data/arrivalDeparture/${filename}`);
+    if (!response.ok) {
+      throw new Error(`Failed to load ${filename}`);
+    }
+    const csvText = await response.text();
+
+    // Parse CSV
+    const lines = csvText.trim().split('\n');
+    const headers = lines[0].split(',');
+
+    // Find column indices
+    const timeRangeIdx = headers.findIndex(h => h.trim().toLowerCase() === 'time range');
+    const arrivalIdx = headers.findIndex(h => h.trim().toLowerCase() === 'arrival profile');
+    const departureIdx = headers.findIndex(h => h.trim().toLowerCase() === 'departure profile');
+
+    if (timeRangeIdx === -1 || arrivalIdx === -1 || departureIdx === -1) {
+      throw new Error('CSV missing required columns');
+    }
+
+    // Initialize arrays for 18 hours (6am-11pm)
+    const arrivalCounts = new Array(18).fill(0);
+    const departureCounts = new Array(18).fill(0);
+
+    // Parse data rows
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+
+      const cols = line.split(',');
+      const timeRange = cols[timeRangeIdx].trim();
+      const arrivalCount = parseFloat(cols[arrivalIdx]);
+      const departureCount = parseFloat(cols[departureIdx]);
+
+      // Extract end hour from time range (e.g., "06:00 - 07:00" -> 7)
+      const match = timeRange.match(/- (\d{2}):(\d{2})/);
+      if (!match) continue;
+
+      const endHour = parseInt(match[1]);
+
+      // Map to array index (6am = index 0, 11pm = index 17)
+      if (endHour >= 6 && endHour <= 23) {
+        const idx = endHour - 6;
+        arrivalCounts[idx] += arrivalCount;
+        departureCounts[idx] += departureCount;
+      } else if (endHour === 0 || endHour === 24) {
+        // 23:00 - 00:00 gets added to 11pm (index 17)
+        arrivalCounts[17] += arrivalCount;
+        departureCounts[17] += departureCount;
+      }
+      // Note: 00:00 - 06:00 has endHour=6, so it maps to index 0 (6am)
+    }
+
+    // Convert counts to percentages
+    const arrivalTotal = arrivalCounts.reduce((a, b) => a + b, 0);
+    const departureTotal = departureCounts.reduce((a, b) => a + b, 0);
+
+    const ingressProfile = arrivalCounts.map(count => (count / arrivalTotal * 100));
+    const egressProfile = departureCounts.map(count => (count / departureTotal * 100));
+
+    // Round to 1 decimal place
+    state.nrg.ingressProfile = ingressProfile.map(v => Math.round(v * 10) / 10);
+    state.nrg.egressProfile = egressProfile.map(v => Math.round(v * 10) / 10);
+
+    // Final adjustment to ensure exactly 100% (adjust largest value)
+    const finalIngressSum = state.nrg.ingressProfile.reduce((a, b) => a + b, 0);
+    const finalEgressSum = state.nrg.egressProfile.reduce((a, b) => a + b, 0);
+
+    if (Math.abs(finalIngressSum - 100) > 0.01) {
+      const maxIngressIdx = state.nrg.ingressProfile.indexOf(Math.max(...state.nrg.ingressProfile));
+      state.nrg.ingressProfile[maxIngressIdx] += (100 - finalIngressSum);
+      state.nrg.ingressProfile[maxIngressIdx] = Math.round(state.nrg.ingressProfile[maxIngressIdx] * 10) / 10;
+    }
+
+    if (Math.abs(finalEgressSum - 100) > 0.01) {
+      const maxEgressIdx = state.nrg.egressProfile.indexOf(Math.max(...state.nrg.egressProfile));
+      state.nrg.egressProfile[maxEgressIdx] += (100 - finalEgressSum);
+      state.nrg.egressProfile[maxEgressIdx] = Math.round(state.nrg.egressProfile[maxEgressIdx] * 10) / 10;
+    }
+
+    // Refresh the chart and table
+    nrgProfileChart.init();
+
+  } catch (error) {
+    console.error('Error loading prior event profile:', error);
+    alert(`Failed to load prior event data: ${error.message}`);
   }
 }
 
