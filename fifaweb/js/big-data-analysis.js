@@ -267,52 +267,136 @@ async function loadStadiumAttendanceData() {
   
   stadiumAttendancePromise = (async () => {
     try {
-      const csvText = await d3.text('data/stadiumAttendance.csv');
-      const lines = csvText
-        .split(/\r?\n/)
-        .filter(line => line.trim().length > 0);
+      const csvText = await d3.text('data/stadiumAttendance_1.csv');
+      const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
       
-      if (lines.length <= 1) {
+      // Skip first row (empty header) and second row (column headers), start from row 3 (index 2)
+      if (lines.length <= 2) {
         stadiumAttendanceData = {};
         return stadiumAttendanceData;
       }
       
-      const cleanCsv = lines.slice(1).join('\n');
-      const rows = d3.csvParseRows(cleanCsv);
+      // Use the second row as headers and parse from row 3 onwards
+      const headerRow = lines[1];
+      const dataRowsText = lines.slice(2).join('\n');
+      const fullCsv = headerRow + '\n' + dataRowsText;
       
-      if (!rows.length) {
+      // Parse CSV with proper header handling
+      const parsedData = d3.csvParse(fullCsv);
+      
+      // Also parse raw rows to extract "Other" and "In Total" which may not be in headers
+      const rawDataRows = d3.csvParseRows(dataRowsText);
+      
+      if (!parsedData || !parsedData.length) {
         stadiumAttendanceData = {};
         return stadiumAttendanceData;
       }
       
-      const dataRows = rows.slice(1);
-      
-      stadiumAttendanceData = dataRows.reduce((acc, row) => {
-        if (!row || !row.length) {
+      stadiumAttendanceData = parsedData.reduce((acc, row, index) => {
+        if (!row) {
           return acc;
         }
         
-        const valueAt = (index) => (row[index] || '').trim();
-        
-        const record = {
-          event: valueAt(0),
-          location: valueAt(1),
-          time: valueAt(2),
-          attendance: valueAt(3),
-          availableParking: valueAt(4),
-          autoVehicles: valueAt(5),
-          autoPersons: valueAt(6),
-          autoPercent: valueAt(7),
-          tncVehicles: valueAt(8),
-          tncPersons: valueAt(9),
-          tncPercent: valueAt(10),
-          redLine: valueAt(11),
-          transitPercent: valueAt(12),
-          totalShare: valueAt(13)
+        // Helper to get and clean column values
+        const getValue = (columnName) => {
+          // Try exact match first, then try common variations
+          const keys = Object.keys(row);
+          let val = row[columnName];
+          
+          // If not found, try case-insensitive match
+          if (val === undefined || val === null) {
+            const foundKey = keys.find(k => k.toLowerCase() === columnName.toLowerCase());
+            if (foundKey) val = row[foundKey];
+          }
+          
+          // If still not found, try partial match (for columns with special characters like tab)
+          if (val === undefined || val === null) {
+            const foundKey = keys.find(k => k.toLowerCase().includes(columnName.toLowerCase()) || columnName.toLowerCase().includes(k.toLowerCase()));
+            if (foundKey) val = row[foundKey];
+          }
+          
+          if (val === undefined || val === null || val === '') {
+            return '';
+          }
+          
+          // Clean the value: remove quotes, trim whitespace
+          let cleaned = String(val).trim();
+          cleaned = cleaned.replace(/^["\s]+|["\s]+$/g, '');
+          return cleaned;
         };
         
+        // Map columns from new CSV structure
+        // Column names as they appear in CSV header (row 2)
+        const keys = Object.keys(row);
+        
+        // Find Attendance column (may have tab prefix)
+        const attendanceKey = keys.find(k => k.toLowerCase().includes('attendance')) || keys.find(k => k.trim().toLowerCase() === 'attendance');
+        const attendance = attendanceKey ? getValue(attendanceKey) : '';
+        
+        const record = {
+          event: getValue('EVENT'),
+          location: getValue('LOCATION'),
+          time: getValue('TIME OF EVENT'),
+          attendance: attendance, // Handle tab prefix in CSV
+          availableParking: getValue('Available Parking'),
+          vehiclesParkedNRG: getValue('Vehicles Parked in NRG Parking'),
+          spongeParking: getValue('Sponge Parking'),
+          autoTotalPerson: getValue('Auto Total Person'),
+          autoOccupancyAssumed: '', // Will extract from raw row (position 8, 0-based index 8)
+          autoPercent: getValue('Auto Percentage'),
+          tncVehiclesParked: getValue('Vehicles Parked'),
+          surfaceStreetDropOff: getValue('Surface Street Drop Off'),
+          tncTotalPerson: getValue('TNC Total Person'),
+          tncOccupancyAssumed: '', // Will extract from raw row (position 14, 0-based index 13)
+          tncPercent: getValue('TNC Percentage'),
+          redLine: getValue('RED LINE'),
+          transitPercent: getValue('Transit Percentage'),
+          autoTNCTransit: getValue('Auto+TNC+Transit'),
+          other: getValue('Other'), // Other is in the header row
+          inTotal: '' // Will extract from data if present
+        };
+        
+        // Extract occupancy assumed values from raw CSV rows (there are two columns with same name)
+        // Auto occupancy assumed is at position 8 (0-based index 8)
+        // TNC occupancy assumed is at position 14 (0-based index 13)
+        if (rawDataRows && rawDataRows[index]) {
+          const rawRow = rawDataRows[index];
+          // Auto occupancy assumed (index 8)
+          if (rawRow.length > 8) {
+            record.autoOccupancyAssumed = (rawRow[8] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
+          }
+          // TNC occupancy assumed (index 13)
+          if (rawRow.length > 13) {
+            record.tncOccupancyAssumed = (rawRow[13] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
+          }
+        }
+        
+        // Try to find "Other" in parsed row keys (it's in the header)
+        const otherKey = keys.find(k => k.toLowerCase() === 'other' || k.trim().toLowerCase() === 'other');
+        if (otherKey) {
+          record.other = getValue(otherKey);
+        } else if (rawDataRows && rawDataRows[index]) {
+          // Fallback: extract from raw row (position 18, 0-based index 17)
+          const rawRow = rawDataRows[index];
+          if (rawRow.length > 17) {
+            record.other = (rawRow[17] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
+          }
+        }
+        
+        // Extract "In Total" from raw CSV row if not found in parsed keys
+        const inTotalKey = keys.find(k => k.toLowerCase().includes('in total') || k.trim().toLowerCase() === 'in total');
+        if (inTotalKey) {
+          record.inTotal = getValue(inTotalKey);
+        } else if (rawDataRows && rawDataRows[index]) {
+          // Fallback: extract from raw row (last column)
+          const rawRow = rawDataRows[index];
+          if (rawRow.length > 19) {
+            record.inTotal = (rawRow[19] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
+          }
+        }
+        
         const key = normalizeEventName(record.event);
-        if (key) {
+        if (key && record.event) {
           acc[key] = record;
         }
         
@@ -390,18 +474,35 @@ function updateAdditionalMetrics(eventId) {
     return;
   }
   
+  // Helper to format occupancy assumed values (may contain text like "*3 occupancy assumed")
+  const formatOccupancy = (value) => {
+    if (!value || value === '') return 'N/A';
+    // Extract number if present, otherwise return as-is
+    const numMatch = value.match(/\*?([\d.]+)/);
+    if (numMatch) {
+      return numMatch[1];
+    }
+    return value.trim();
+  };
+
   const metrics = [
     { label: 'Attendance', value: formatMetricNumber(record.attendance) },
     { label: 'Available Parking', value: formatMetricNumber(record.availableParking) },
-    { label: 'Auto Vehicles Parked', value: formatMetricNumber(record.autoVehicles) },
-    { label: 'Auto Total Persons', value: formatMetricNumber(record.autoPersons) },
-    { label: 'Auto Mode Share', value: formatMetricPercent(record.autoPercent) },
-    { label: 'TNC Vehicles Parked', value: formatMetricNumber(record.tncVehicles) },
-    { label: 'TNC Total Persons', value: formatMetricNumber(record.tncPersons) },
-    { label: 'TNC Mode Share', value: formatMetricPercent(record.tncPercent) },
-    { label: 'Transit Ridership (Ingress)', value: formatMetricNumber(record.redLine) },
-    { label: 'Transit Share', value: formatMetricPercent(record.transitPercent) },
-    { label: 'Combined Modal Share', value: formatMetricPercent(record.totalShare) }
+    { label: 'Vehicles Parked in NRG Parking', value: formatMetricNumber(record.vehiclesParkedNRG) },
+    { label: 'Sponge Parking', value: formatMetricNumber(record.spongeParking) },
+    { label: 'Auto Total Person', value: formatMetricNumber(record.autoTotalPerson) },
+    { label: 'Auto Occupancy Assumed', value: formatOccupancy(record.autoOccupancyAssumed) },
+    { label: 'Auto Percentage', value: formatMetricPercent(record.autoPercent) },
+    { label: 'TNC Vehicles Parked', value: formatMetricNumber(record.tncVehiclesParked) },
+    { label: 'Surface Street Drop Off', value: formatMetricNumber(record.surfaceStreetDropOff) },
+    { label: 'TNC Total Person', value: formatMetricNumber(record.tncTotalPerson) },
+    { label: 'TNC Occupancy Assumed', value: formatOccupancy(record.tncOccupancyAssumed) },
+    { label: 'TNC Percentage', value: formatMetricPercent(record.tncPercent) },
+    { label: 'RED LINE (Ingress)', value: formatMetricNumber(record.redLine) },
+    { label: 'Transit Percentage', value: formatMetricPercent(record.transitPercent) },
+    { label: 'Other', value: formatMetricPercent(record.other) },
+    { label: 'Auto+TNC+Transit', value: formatMetricPercent(record.autoTNCTransit) }
+    // { label: 'In Total', value: formatMetricPercent(record.inTotal) }
   ];
   
   const metricList = metrics.map(metric => `
@@ -532,6 +633,10 @@ async function loadEventData(eventId) {
       ? {
           arrival: profilesData.map(d => parseFloat(d['Arrival Profile']) || 0),
           departure: profilesData.map(d => parseFloat(d['Departure Profile']) || 0),
+          arrivalAuto: profilesData.map(d => parseFloat(d['Arrival Profile Auto']) || 0),
+          departureAuto: profilesData.map(d => parseFloat(d['Departure Profile Auto']) || 0),
+          arrivalRideshare: profilesData.map(d => parseFloat(d['Arrival Profile Rideshare']) || 0),
+          departureRideshare: profilesData.map(d => parseFloat(d['Departure Profile Rideshare']) || 0),
           timeRanges: profilesData.map(d => d['Time Range'])
         }
       : null;
@@ -841,12 +946,25 @@ function drawProfileChart(svgId, profileType, color) {
   }
   
   const profiles = eventDataCache[currentEvent].profiles;
-  const vals = profileType === 'arrival' ? profiles.arrival : profiles.departure;
+  
+  // Get Auto and Rideshare data
+  const autoVals = profileType === 'arrival' 
+    ? (profiles.arrivalAuto || profiles.arrival || [])
+    : (profiles.departureAuto || profiles.departure || []);
+  const rideshareVals = profileType === 'arrival'
+    ? (profiles.arrivalRideshare || [])
+    : (profiles.departureRideshare || []);
+  
+  // Calculate max value across both series
+  const max = Math.max(
+    ...autoVals, 
+    ...rideshareVals, 
+    1
+  );
   
   const w = 400, h = 200, p = 40, pTop = 10, pRight = 10;
   const chartWidth = w - p - pRight;
   const chartHeight = h - pTop - p;
-  const max = Math.max(...vals, 1);
   
   svg.innerHTML = '';
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -883,11 +1001,11 @@ function drawProfileChart(svgId, profileType, color) {
   // Y-axis label
   const yLabel = document.createElementNS('http://www.w3.org/2000/svg','text');
   yLabel.setAttribute('x', -h/2);
-  yLabel.setAttribute('y', -h/24);
+  yLabel.setAttribute('y', -h/300);
   yLabel.setAttribute('transform', 'rotate(-90)');
   yLabel.setAttribute('text-anchor', 'middle');
   yLabel.setAttribute('fill', '#333');
-  yLabel.setAttribute('font-size', '14');
+  yLabel.setAttribute('font-size', '12');
   yLabel.setAttribute('font-weight', 'bold');
   yLabel.textContent = profileType === 'arrival' ? 'Arrivals' : 'Departures';
   svg.appendChild(yLabel);
@@ -898,7 +1016,7 @@ function drawProfileChart(svgId, profileType, color) {
   xLabel.setAttribute('y', h - 5);
   xLabel.setAttribute('text-anchor', 'middle');
   xLabel.setAttribute('fill', '#333');
-  xLabel.setAttribute('font-size', '14');
+  xLabel.setAttribute('font-size', '12');
   xLabel.setAttribute('font-weight', 'bold');
   xLabel.textContent = 'Time of Day';
   svg.appendChild(xLabel);
@@ -941,80 +1059,183 @@ function drawProfileChart(svgId, profileType, color) {
     svg.appendChild(label);
   }
   
-  // Calculate bar width
-  const barWidth = chartWidth / vals.length - 2;
+  // Define colors for Auto and Rideshare
+  const autoColor = profileType === 'arrival' ? '#4A90E2' : '#E24A4A'; // Blue for arrival auto, Red for departure auto
+  const rideshareColor = profileType === 'arrival' ? '#50C878' : '#FFB347'; // Green for arrival rideshare, Orange for departure rideshare
   
-  // Draw bars with interactivity
-  vals.forEach((v, i) => {
-    const x = p + i * (chartWidth / vals.length) + 1;
-    const barH = (v / max) * chartHeight;
+  // Helper function to create line path
+  const createLinePath = (values) => {
+    if (!values || values.length === 0) return '';
+    const stepX = chartWidth / (values.length - 1);
+    let path = `M ${p} ${h - p - (values[0] / max) * chartHeight}`;
+    for (let i = 1; i < values.length; i++) {
+      const x = p + i * stepX;
+      const y = h - p - (values[i] / max) * chartHeight;
+      path += ` L ${x} ${y}`;
+    }
+    return path;
+  };
+  
+  // Draw Auto line
+  if (autoVals.length > 0) {
+    const autoPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    autoPath.setAttribute('d', createLinePath(autoVals));
+    autoPath.setAttribute('fill', 'none');
+    autoPath.setAttribute('stroke', autoColor);
+    autoPath.setAttribute('stroke-width', '2.5');
+    autoPath.setAttribute('class', 'profile-line profile-line-auto');
+    autoPath.style.cursor = 'pointer';
+    svg.appendChild(autoPath);
     
-    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
-    rect.setAttribute('x', x);
-    rect.setAttribute('y', h - p - barH);
-    rect.setAttribute('width', barWidth);
-    rect.setAttribute('height', barH);
-    rect.setAttribute('fill', color);
-    rect.setAttribute('opacity', '0.8');
-    rect.setAttribute('class', 'profile-bar');
-    rect.style.cursor = 'pointer';
-    rect.style.transition = 'all 0.2s ease';
-    
-    // Hover effects
-    rect.addEventListener('mouseenter', function(e) {
-      this.setAttribute('opacity', '1');
-      this.setAttribute('stroke', '#000');
-      this.setAttribute('stroke-width', '2');
+    // Draw Auto points
+    const stepX = chartWidth / (autoVals.length - 1);
+    autoVals.forEach((v, i) => {
+      const x = p + i * stepX;
+      const y = h - p - (v / max) * chartHeight;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', x);
+      circle.setAttribute('cy', y);
+      circle.setAttribute('r', '3');
+      circle.setAttribute('fill', autoColor);
+      circle.setAttribute('class', 'profile-point profile-point-auto');
+      circle.style.cursor = 'pointer';
       
-      // Show tooltip
-      const rect = svg.getBoundingClientRect();
-      tooltip.style.left = (e.pageX + 10) + 'px';
-      tooltip.style.top = (e.pageY - 30) + 'px';
-      tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>${profileType === 'arrival' ? 'Arrivals' : 'Departures'}: <strong>${v}</strong>`;
-      tooltip.style.opacity = '1';
-    });
-    
-    rect.addEventListener('mousemove', function(e) {
-      tooltip.style.left = (e.pageX + 10) + 'px';
-      tooltip.style.top = (e.pageY - 30) + 'px';
-    });
-    
-    rect.addEventListener('mouseleave', function() {
-      this.setAttribute('opacity', '0.8');
-      this.removeAttribute('stroke');
-      tooltip.style.opacity = '0';
-    });
-    
-    // Click to highlight
-    rect.addEventListener('click', function() {
-      // Remove highlight from all bars
-      svg.querySelectorAll('.profile-bar').forEach(bar => {
-        bar.setAttribute('opacity', '0.8');
-        bar.style.filter = 'none';
+      // Hover effects
+      circle.addEventListener('mouseenter', function(e) {
+        this.setAttribute('r', '5');
+        const rect = svg.getBoundingClientRect();
+        tooltip.style.left = (e.pageX + 10) + 'px';
+        tooltip.style.top = (e.pageY - 30) + 'px';
+        tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>Auto: <strong>${v.toLocaleString()}</strong>${rideshareVals[i] > 0 ? `<br/>Rideshare: <strong>${rideshareVals[i].toLocaleString()}</strong>` : ''}`;
+        tooltip.style.opacity = '1';
       });
       
-      // Highlight clicked bar
-      this.setAttribute('opacity', '1');
-      this.style.filter = 'brightness(1.2)';
+      circle.addEventListener('mousemove', function(e) {
+        tooltip.style.left = (e.pageX + 10) + 'px';
+        tooltip.style.top = (e.pageY - 30) + 'px';
+      });
+      
+      circle.addEventListener('mouseleave', function() {
+        this.setAttribute('r', '3');
+        tooltip.style.opacity = '0';
+      });
+      
+      svg.appendChild(circle);
     });
+  }
+  
+  // Draw Rideshare line
+  if (rideshareVals.length > 0 && rideshareVals.some(v => v > 0)) {
+    const ridesharePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ridesharePath.setAttribute('d', createLinePath(rideshareVals));
+    ridesharePath.setAttribute('fill', 'none');
+    ridesharePath.setAttribute('stroke', rideshareColor);
+    ridesharePath.setAttribute('stroke-width', '2.5');
+    ridesharePath.setAttribute('stroke-dasharray', '5,5');
+    ridesharePath.setAttribute('class', 'profile-line profile-line-rideshare');
+    ridesharePath.style.cursor = 'pointer';
+    svg.appendChild(ridesharePath);
     
-    svg.appendChild(rect);
-  });
+    // Draw Rideshare points
+    const stepX = chartWidth / (rideshareVals.length - 1);
+    rideshareVals.forEach((v, i) => {
+      if (v > 0) {
+        const x = p + i * stepX;
+        const y = h - p - (v / max) * chartHeight;
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x);
+        circle.setAttribute('cy', y);
+        circle.setAttribute('r', '3');
+        circle.setAttribute('fill', rideshareColor);
+        circle.setAttribute('class', 'profile-point profile-point-rideshare');
+        circle.style.cursor = 'pointer';
+        
+        // Hover effects
+        circle.addEventListener('mouseenter', function(e) {
+          this.setAttribute('r', '5');
+          const rect = svg.getBoundingClientRect();
+          tooltip.style.left = (e.pageX + 10) + 'px';
+          tooltip.style.top = (e.pageY - 30) + 'px';
+          tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>Auto: <strong>${autoVals[i].toLocaleString()}</strong><br/>Rideshare: <strong>${v.toLocaleString()}</strong>`;
+          tooltip.style.opacity = '1';
+        });
+        
+        circle.addEventListener('mousemove', function(e) {
+          tooltip.style.left = (e.pageX + 10) + 'px';
+          tooltip.style.top = (e.pageY - 30) + 'px';
+        });
+        
+        circle.addEventListener('mouseleave', function() {
+          this.setAttribute('r', '3');
+          tooltip.style.opacity = '0';
+        });
+        
+        svg.appendChild(circle);
+      }
+    });
+  }
+  
+  // Add legend
+  const legendY = pTop + 5;
+  const legendX = w - pRight - 10;
+  
+  // Auto legend
+  const autoLegendLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  autoLegendLine.setAttribute('x1', legendX - 60);
+  autoLegendLine.setAttribute('y1', legendY);
+  autoLegendLine.setAttribute('x2', legendX - 40);
+  autoLegendLine.setAttribute('y2', legendY);
+  autoLegendLine.setAttribute('stroke', autoColor);
+  autoLegendLine.setAttribute('stroke-width', '2.5');
+  svg.appendChild(autoLegendLine);
+  
+  const autoLegendText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  autoLegendText.setAttribute('x', legendX - 35);
+  autoLegendText.setAttribute('y', legendY + 4);
+  autoLegendText.setAttribute('fill', '#333');
+  autoLegendText.setAttribute('font-size', '10');
+  autoLegendText.textContent = 'Auto';
+  svg.appendChild(autoLegendText);
+  
+  // Rideshare legend (only if there's rideshare data)
+  if (rideshareVals.length > 0 && rideshareVals.some(v => v > 0)) {
+    const rideshareLegendLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    rideshareLegendLine.setAttribute('x1', legendX - 60);
+    rideshareLegendLine.setAttribute('y1', legendY + 15);
+    rideshareLegendLine.setAttribute('x2', legendX - 40);
+    rideshareLegendLine.setAttribute('y2', legendY + 15);
+    rideshareLegendLine.setAttribute('stroke', rideshareColor);
+    rideshareLegendLine.setAttribute('stroke-width', '2.5');
+    rideshareLegendLine.setAttribute('stroke-dasharray', '5,5');
+    svg.appendChild(rideshareLegendLine);
+    
+    const rideshareLegendText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    rideshareLegendText.setAttribute('x', legendX - 35);
+    rideshareLegendText.setAttribute('y', legendY + 19);
+    rideshareLegendText.setAttribute('fill', '#333');
+    rideshareLegendText.setAttribute('font-size', '10');
+    rideshareLegendText.textContent = 'Rideshare';
+    svg.appendChild(rideshareLegendText);
+  }
   
   // X-axis time labels (show every 3rd hour to avoid crowding)
-  vals.forEach((v, i) => {
-    if (i % 3 === 0 || i === vals.length - 1) {
-      const x = p + i * (chartWidth / vals.length) + barWidth / 2;
-      const timeLabel = document.createElementNS('http://www.w3.org/2000/svg','text');
+  const numPoints = Math.max(autoVals.length, rideshareVals.length);
+  const stepX = chartWidth / (numPoints - 1);
+  for (let i = 0; i < numPoints; i++) {
+    if (i % 3 === 0 || i === numPoints - 1) {
+      const x = p + i * stepX;
+      const timeLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       timeLabel.setAttribute('x', x);
       timeLabel.setAttribute('y', h - p + 12);
       timeLabel.setAttribute('text-anchor', 'middle');
       timeLabel.setAttribute('fill', '#666');
       timeLabel.setAttribute('font-size', '10');
-      timeLabel.textContent = profiles.timeRanges[i].split(' - ')[0];
+      if (profiles.timeRanges && profiles.timeRanges[i]) {
+        timeLabel.textContent = profiles.timeRanges[i].split(' - ')[0];
+      }
       svg.appendChild(timeLabel);
     }
-  });
+  }
 }
 
 // Legacy draw chart function for other charts
