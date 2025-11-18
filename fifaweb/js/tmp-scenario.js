@@ -764,16 +764,6 @@ function populatePriorityRoutesTable() {
     colorCell.appendChild(colorSwatch);
     row.appendChild(colorCell);
 
-    // Route name cell (shortened display)
-    const nameCell = document.createElement('td');
-    nameCell.style.padding = '10px 12px';
-    nameCell.style.fontSize = '13px';
-    nameCell.style.color = 'var(--ink)';
-    const shortName = route.name.split('/').slice(-1)[0] || route.name;
-    nameCell.textContent = shortName;
-    nameCell.title = route.name; // Full name on hover
-    row.appendChild(nameCell);
-
     // Category cell
     const categoryCell = document.createElement('td');
     categoryCell.style.padding = '10px 12px';
@@ -797,6 +787,16 @@ function populatePriorityRoutesTable() {
     destCell.style.color = 'var(--muted)';
     destCell.textContent = route.destination;
     row.appendChild(destCell);
+
+    // Route/Frequency cell (shortened display) - moved to last position
+    const nameCell = document.createElement('td');
+    nameCell.style.padding = '10px 12px';
+    nameCell.style.fontSize = '13px';
+    nameCell.style.color = 'var(--ink)';
+    const shortName = route.name.split('/').slice(-1)[0] || route.name;
+    nameCell.textContent = shortName;
+    nameCell.title = route.name; // Full name on hover
+    row.appendChild(nameCell);
 
     tableBody.appendChild(row);
   });
