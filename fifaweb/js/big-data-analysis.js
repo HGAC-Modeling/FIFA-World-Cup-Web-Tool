@@ -267,7 +267,7 @@ async function loadStadiumAttendanceData() {
   
   stadiumAttendancePromise = (async () => {
     try {
-      const csvText = await d3.text('data/stadiumAttendance_1.csv');
+      const csvText = await d3.text('data/stadiumAttendance_2.csv');
       const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
       
       // Skip first row (empty header) and second row (column headers), start from row 3 (index 2)
@@ -329,71 +329,28 @@ async function loadStadiumAttendanceData() {
         // Column names as they appear in CSV header (row 2)
         const keys = Object.keys(row);
         
-        // Find Attendance column (may have tab prefix)
-        const attendanceKey = keys.find(k => k.toLowerCase().includes('attendance')) || keys.find(k => k.trim().toLowerCase() === 'attendance');
+        // Find Event Attendance column (may have tab prefix)
+        const attendanceKey = keys.find(k => k.toLowerCase().includes('event attendance') || k.toLowerCase().includes('attendance')) || keys.find(k => k.trim().toLowerCase().includes('attendance'));
         const attendance = attendanceKey ? getValue(attendanceKey) : '';
         
+        // Map columns from new CSV structure (stadiumAttendance_2.csv)
+        // Try to find columns with flexible matching
         const record = {
           event: getValue('EVENT'),
           location: getValue('LOCATION'),
           time: getValue('TIME OF EVENT'),
-          attendance: attendance, // Handle tab prefix in CSV
+          attendance: attendance, // Event Attendance (with tab prefix)
           availableParking: getValue('Available Parking'),
-          vehiclesParkedNRG: getValue('Vehicles Parked in NRG Parking'),
-          spongeParking: getValue('Sponge Parking'),
-          autoTotalPerson: getValue('Auto Total Person'),
-          autoOccupancyAssumed: '', // Will extract from raw row (position 8, 0-based index 8)
-          autoPercent: getValue('Auto Percentage'),
-          tncVehiclesParked: getValue('Vehicles Parked'),
-          surfaceStreetDropOff: getValue('Surface Street Drop Off'),
-          tncTotalPerson: getValue('TNC Total Person'),
-          tncOccupancyAssumed: '', // Will extract from raw row (position 14, 0-based index 13)
-          tncPercent: getValue('TNC Percentage'),
-          redLine: getValue('RED LINE'),
-          transitPercent: getValue('Transit Percentage'),
-          autoTNCTransit: getValue('Auto+TNC+Transit'),
-          other: getValue('Other'), // Other is in the header row
-          inTotal: '' // Will extract from data if present
+          venueAutoParking: getValue('Venue Auto Parking'),
+          autoPassengers: getValue('Auto Passengers (Venue )') || getValue('Auto Passengers (Venue)'),
+          autoShare: getValue(' Auto Share of Attendance (Venue)') || getValue('Auto Share of Attendance (Venue)'),
+          tncDropoffs: getValue('TNC Drop-offs (Venue, Yellow Lot)'),
+          tncPassengers: getValue('TNC Passengers (Venue)'),
+          tncShare: getValue('TNC Share of Attendance (Venue)'),
+          redLine: getValue('METRO Red Line Riders'),
+          transitShare: getValue('Transit Share (Red Line)'),
+          otherModes: getValue('Other Modes (Sponge Parking, TNC Surface Street Drop-Off, Express Bus, Walk/Bike)')
         };
-        
-        // Extract occupancy assumed values from raw CSV rows (there are two columns with same name)
-        // Auto occupancy assumed is at position 8 (0-based index 8)
-        // TNC occupancy assumed is at position 14 (0-based index 13)
-        if (rawDataRows && rawDataRows[index]) {
-          const rawRow = rawDataRows[index];
-          // Auto occupancy assumed (index 8)
-          if (rawRow.length > 8) {
-            record.autoOccupancyAssumed = (rawRow[8] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
-          }
-          // TNC occupancy assumed (index 13)
-          if (rawRow.length > 13) {
-            record.tncOccupancyAssumed = (rawRow[13] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
-          }
-        }
-        
-        // Try to find "Other" in parsed row keys (it's in the header)
-        const otherKey = keys.find(k => k.toLowerCase() === 'other' || k.trim().toLowerCase() === 'other');
-        if (otherKey) {
-          record.other = getValue(otherKey);
-        } else if (rawDataRows && rawDataRows[index]) {
-          // Fallback: extract from raw row (position 18, 0-based index 17)
-          const rawRow = rawDataRows[index];
-          if (rawRow.length > 17) {
-            record.other = (rawRow[17] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
-          }
-        }
-        
-        // Extract "In Total" from raw CSV row if not found in parsed keys
-        const inTotalKey = keys.find(k => k.toLowerCase().includes('in total') || k.trim().toLowerCase() === 'in total');
-        if (inTotalKey) {
-          record.inTotal = getValue(inTotalKey);
-        } else if (rawDataRows && rawDataRows[index]) {
-          // Fallback: extract from raw row (last column)
-          const rawRow = rawDataRows[index];
-          if (rawRow.length > 19) {
-            record.inTotal = (rawRow[19] || '').trim().replace(/^["\s]+|["\s]+$/g, '');
-          }
-        }
         
         const key = normalizeEventName(record.event);
         if (key && record.event) {
@@ -474,35 +431,50 @@ function updateAdditionalMetrics(eventId) {
     return;
   }
   
-  // Helper to format occupancy assumed values (may contain text like "*3 occupancy assumed")
-  const formatOccupancy = (value) => {
-    if (!value || value === '') return 'N/A';
-    // Extract number if present, otherwise return as-is
-    const numMatch = value.match(/\*?([\d.]+)/);
-    if (numMatch) {
-      return numMatch[1];
-    }
-    return value.trim();
-  };
-
   const metrics = [
-    { label: 'Attendance', value: formatMetricNumber(record.attendance) },
+    { label: 'Event Attendance', value: formatMetricNumber(record.attendance) },
     { label: 'Available Parking', value: formatMetricNumber(record.availableParking) },
-    { label: 'Vehicles Parked in NRG Parking', value: formatMetricNumber(record.vehiclesParkedNRG) },
-    { label: 'Sponge Parking', value: formatMetricNumber(record.spongeParking) },
-    { label: 'Auto Total Person', value: formatMetricNumber(record.autoTotalPerson) },
-    { label: 'Auto Occupancy Assumed', value: formatOccupancy(record.autoOccupancyAssumed) },
-    { label: 'Auto Percentage', value: formatMetricPercent(record.autoPercent) },
-    { label: 'TNC Vehicles Parked', value: formatMetricNumber(record.tncVehiclesParked) },
-    { label: 'Surface Street Drop Off', value: formatMetricNumber(record.surfaceStreetDropOff) },
-    { label: 'TNC Total Person', value: formatMetricNumber(record.tncTotalPerson) },
-    { label: 'TNC Occupancy Assumed', value: formatOccupancy(record.tncOccupancyAssumed) },
-    { label: 'TNC Percentage', value: formatMetricPercent(record.tncPercent) },
-    { label: 'RED LINE (Ingress)', value: formatMetricNumber(record.redLine) },
-    { label: 'Transit Percentage', value: formatMetricPercent(record.transitPercent) },
-    { label: 'Other', value: formatMetricPercent(record.other) },
-    { label: 'Auto+TNC+Transit', value: formatMetricPercent(record.autoTNCTransit) }
-    // { label: 'In Total', value: formatMetricPercent(record.inTotal) }
+    {
+      label: 'Venue Auto Parking',
+      value: (() => {
+        const formatted = formatMetricNumber(record.venueAutoParking);
+        return formatted === 'N/A'
+          ? 'N/A'
+          : `${formatted} (Vehicles)`;
+      })()
+    },
+    {
+      label: 'Auto Passengers (Venue)',
+      value: (() => {
+        const formatted = formatMetricNumber(record.autoPassengers);
+        return formatted === 'N/A'
+          ? 'N/A'
+          : `${formatted} (*2.5 occupancy assumed)`;
+      })()
+    },
+    { label: 'Auto Share of Attendance (Venue)', value: formatMetricPercent(record.autoShare) },
+    {
+      label: 'TNC Drop-offs (Venue, Yellow Lot)',
+      value: (() => {
+        const formatted = formatMetricNumber(record.tncDropoffs);
+        return formatted === 'N/A'
+          ? 'N/A'
+          : `${formatted} (Vehicles)`;
+      })()
+    },
+    {
+      label: 'TNC Passengers (Venue)',
+      value: (() => {
+        const formatted = formatMetricNumber(record.tncPassengers);
+        return formatted === 'N/A'
+          ? 'N/A'
+          : `${formatted} (*2.7 occupancy assumed)`;
+      })()
+    },
+    { label: 'TNC Share of Attendance (Venue)', value: formatMetricPercent(record.tncShare) },
+    { label: 'METRO Red Line Riders', value: formatMetricNumber(record.redLine) },
+    { label: 'Transit Share (Red Line)', value: formatMetricPercent(record.transitShare) },
+    { label: 'Other Modes (Sponge Parking, TNC Surface Street Drop-Off, Express Bus, Walk/Bike)', value: formatMetricPercent(record.otherModes) }
   ];
   
   const metricList = metrics.map(metric => `
