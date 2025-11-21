@@ -168,20 +168,24 @@
             <div id="chordDiagram" style="display: flex; justify-content: center; align-items: center; min-height: 550px; padding: 10px; box-sizing: border-box;"></div>
           </div>
         </div>
-        <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
-          <div>
-            <div class="hd" style="border-right: 1px solid #eee;">Transit Ridership</div>
-            <div class="bd" style="border-right: 1px solid #eee;">
-              <div id="specialEventData">
-                <p style="text-align: center; color: #666; padding: 20px;">Loading special event data...</p>
+        <div class="card" style="display: flex; flex-direction: column;">
+          <div class="hd" id="transitAndMetricsHeader" style="text-align: center;">Transit Ridership & Additional Metrics</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+            <div>
+              <div class="hd" style="border-right: 1px solid #eee; font-size: 14px; font-weight: 500;">Transit Ridership</div>
+              <div class="bd" style="border-right: 1px solid #eee;">
+                <div id="specialEventData">
+                  <p style="text-align: center; color: #666; padding: 20px;">Loading special event data...</p>
+                </div>
+                <p>**Note***: Event transit boarding include regular daily riders and are not limited to attendees of the event. </p>
               </div>
             </div>
-          </div>
-          <div>
-            <div class="hd">Additional Metrics</div>
-            <div class="bd">
-              <div id="additionalMetricsData">
-                <p style="text-align: center; color: #666; padding: 20px;">Loading additional metrics...</p>
+            <div>
+              <div class="hd" style="font-size: 14px; font-weight: 500;">Additional Metrics</div>
+              <div class="bd">
+                <div id="additionalMetricsData">
+                  <p style="text-align: center; color: #666; padding: 20px;">Loading additional metrics...</p>
+                </div>
               </div>
             </div>
           </div>

@@ -52,6 +52,9 @@ sel.addEventListener('change', async () => {
     
     // Update additional metrics panel
     updateAdditionalMetrics(currentEvent);
+    
+    // Update shared header
+    updateTransitAndMetricsHeader();
   } catch (error) {
     console.error('Error loading event data:', error);
     container.innerHTML = '<div style="padding: 50px; text-align: center; color: red;">Error loading data</div>';
@@ -474,7 +477,11 @@ function updateAdditionalMetrics(eventId) {
     { label: 'TNC Share of Attendance (Venue)', value: formatMetricPercent(record.tncShare) },
     { label: 'METRO Red Line Riders', value: formatMetricNumber(record.redLine) },
     { label: 'Transit Share (Red Line)', value: formatMetricPercent(record.transitShare) },
-    { label: 'Other Modes (Sponge Parking, TNC Surface Street Drop-Off, Express Bus, Walk/Bike)', value: formatMetricPercent(record.otherModes) }
+    { label: 'Other Modes (Sponge Parking, TNC Surface Street Drop-Off, Express Bus, Walk/Bike)', value: formatMetricPercent(record.otherModes) },
+    {
+      label: '**Note***',
+      value: 'Auto and TNC data were provided by NRG Stadium, and transit data was provided by METRO'
+    }
   ];
   
   const metricList = metrics.map(metric => `
@@ -487,7 +494,6 @@ function updateAdditionalMetrics(eventId) {
   additionalMetricsContainer.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:8px;">
       <span style="font-size:13px; color:#666;">${record.location || 'Location N/A'} • ${record.time || 'Time N/A'}</span>
-      <span style="font-size:15px; font-weight:600; color:#222;">${eventLabel || record.event}</span>
       <div style="border-top:1px solid #e0e0e0; padding-top:8px;">
         ${metricList}
       </div>
@@ -1240,6 +1246,31 @@ function drawChart(svgId, color){
   });
 }
 
+// Update shared header for Transit Ridership and Additional Metrics
+function updateTransitAndMetricsHeader() {
+  const header = document.getElementById('transitAndMetricsHeader');
+  if (!header) return;
+  
+  if (!dataLoaded || !eventDataCache[currentEvent]) {
+    header.textContent = 'Transit Ridership & Additional Metrics';
+    return;
+  }
+  
+  const specialEvent = eventDataCache[currentEvent].specialEvent;
+  if (specialEvent && specialEvent.EVENT) {
+    const eventName = specialEvent.EVENT.toString().replace(/^["']|["']$/g, '');
+    header.textContent = eventName;
+  } else {
+    // Fallback to event label if SpecialEvent data is not available
+    const eventLabel = PRIOR_EVENT_LABELS[currentEvent];
+    if (eventLabel) {
+      header.textContent = eventLabel;
+    } else {
+      header.textContent = 'Transit Ridership & Additional Metrics';
+    }
+  }
+}
+
 // Display special event data
 function displaySpecialEventData() {
   const container = document.getElementById('specialEventData');
@@ -1344,7 +1375,6 @@ function displaySpecialEventData() {
     
     container.innerHTML = `
       <div style="padding: 15px;">
-        <h4 style="margin: 0 0 10px 0; color: #333; font-size: 16px;">${eventName}</h4>
         <div style="font-size: 13px; line-height: 1.4;">
           <p style="margin: 5px 0;"><strong>Date:</strong> ${eventDate}</p>
           <p style="margin: 5px 0;"><strong>Time:</strong> ${eventTime}</p>
@@ -1386,7 +1416,6 @@ function displaySpecialEventData() {
     
     container.innerHTML = `
       <div style="padding: 15px;">
-        <h4 style="margin: 0 0 10px 0; color: #333; font-size: 16px;">${specialEvent.EVENT || 'Special Event'}</h4>
         <div style="font-size: 13px; line-height: 1.4;">
           <p style="margin: 5px 0;"><strong>Date:</strong> ${specialEvent.DATE || 'N/A'}</p>
           <p style="margin: 5px 0;"><strong>Time:</strong> ${specialEvent['TIME OF EVENT'] || 'N/A'}</p>
@@ -1410,6 +1439,7 @@ function update(){
     drawProfileChart('departureChart', 'departure', 'var(--med)');
     displaySpecialEventData();
     updateAdditionalMetrics(currentEvent);
+    updateTransitAndMetricsHeader();
   }
   drawChart('snapshotChart', 'var(--avg)');
 }
