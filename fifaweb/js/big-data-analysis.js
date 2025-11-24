@@ -1155,7 +1155,8 @@ function drawProfileChart(svgId, profileType, color) {
   
   // Add legend
   const legendY = pTop + 5;
-  const legendX = w - pRight - 10;
+  // Move legend more to the left for departure chart to avoid overlap
+  const legendX = profileType === 'departure' ? w - pRight - 140 : w - pRight - 10;
   
   // Auto legend
   const autoLegendLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -1405,25 +1406,35 @@ function displaySpecialEventData() {
     const dayRidership = specialEvent['DAY OF EVENT RIDERSHIP']?.replace(/,/g, '') || '0';
     const avgRidership = specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']?.replace(/,/g, '') || '0';
     
+    // Clean DATE and EVENT values (remove quotes if present)
+    const eventDate = (specialEvent.DATE || 'N/A').toString().replace(/^["']|["']$/g, '');
+    const eventTime = (specialEvent['TIME OF EVENT'] || 'N/A').toString().replace(/^["']|["']$/g, '');
+    const eventTimeframe = (specialEvent.TIMEFRAME || 'N/A').toString().replace(/^["']|["']$/g, '');
+    
     // Calculate increase/decrease percentage if avg ridership is available
     let ridershipChange = '';
-    if (avgRidership !== '0' && avgRidership !== ' -') {
+    if (avgRidership !== '0' && avgRidership !== ' -' && avgRidership !== '') {
       const increase = ((parseInt(dayRidership) - parseInt(avgRidership)) / parseInt(avgRidership) * 100).toFixed(1);
       const changeColor = increase > 0 ? '#E24A4A' : '#50C878';
       const changeIcon = increase > 0 ? '↗️' : '↘️';
-      ridershipChange = `<p style="color: ${changeColor}; font-weight: bold; margin: 8px 0;">${changeIcon} ${Math.abs(increase)}% vs average</p>`;
+      ridershipChange = `<p style="color: ${changeColor}; font-weight: bold; margin: 4px 0; font-size: 11px;">${changeIcon} ${Math.abs(increase)}% vs average</p>`;
     }
     
     container.innerHTML = `
       <div style="padding: 15px;">
         <div style="font-size: 13px; line-height: 1.4;">
-          <p style="margin: 5px 0;"><strong>Date:</strong> ${specialEvent.DATE || 'N/A'}</p>
-          <p style="margin: 5px 0;"><strong>Time:</strong> ${specialEvent['TIME OF EVENT'] || 'N/A'}</p>
-          <p style="margin: 5px 0;"><strong>Event Boardings:</strong> ${parseInt(eventBoardings).toLocaleString()}</p>
-          <p style="margin: 5px 0;"><strong>Day Ridership:</strong> ${parseInt(dayRidership).toLocaleString()}</p>
-          ${avgRidership !== '0' && avgRidership !== ' -' ? `<p style="margin: 5px 0;"><strong>Avg Daily:</strong> ${parseInt(avgRidership).toLocaleString()}</p>` : ''}
-          ${ridershipChange}
-          <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><strong>Timeframe:</strong> ${specialEvent.TIMEFRAME || 'N/A'}</p>
+          <p style="margin: 5px 0;"><strong>Date:</strong> ${eventDate}</p>
+          <p style="margin: 5px 0;"><strong>Time:</strong> ${eventTime}</p>
+          
+          <div style="margin: 12px 0; padding: 10px; background: #fff5f5; border-left: 3px solid #e24a4a; border-radius: 4px;">
+            <h5 style="margin: 0 0 8px 0; color: #e24a4a; font-size: 14px; font-weight: 600;">RED LINE</h5>
+            <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(eventBoardings || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(dayRidership || '0').toLocaleString()}</p>
+            ${avgRidership !== '0' && avgRidership !== ' -' && avgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(avgRidership).toLocaleString()}</p>` : ''}
+            ${ridershipChange}
+          </div>
+          
+          <p style="margin: 8px 0 0 0; font-size: 11px; color: #666;"><strong>Timeframe:</strong> ${eventTimeframe}</p>
         </div>
       </div>
     `;
