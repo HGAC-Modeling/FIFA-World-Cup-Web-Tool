@@ -436,7 +436,7 @@ function updateAdditionalMetrics(eventId) {
   
   const metrics = [
     { label: 'Event Attendance', value: formatMetricNumber(record.attendance) },
-    { label: 'Available Parking', value: formatMetricNumber(record.availableParking) },
+    // { label: 'Available Parking', value: formatMetricNumber(record.availableParking) },
     {
       label: 'Venue Auto Parking',
       value: (() => {
@@ -479,7 +479,7 @@ function updateAdditionalMetrics(eventId) {
     { label: 'Transit Share (Red Line)', value: formatMetricPercent(record.transitShare) },
     { label: 'Other Modes (Sponge Parking, TNC Surface Street Drop-Off, Express Bus, Walk/Bike)', value: formatMetricPercent(record.otherModes) },
     {
-      label: '**Note***',
+      label: '<br/> **Note**',
       value: 'Auto and TNC data were provided by NRG Stadium, and transit data was provided by METRO'
     }
   ];
