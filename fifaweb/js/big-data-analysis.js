@@ -777,11 +777,11 @@ function drawChordDiagram(timeIndex = 0, dataType = 'trips') {
     .attr('dy', '.35em')
     .attr('transform', d => `
       rotate(${(d.angle * 180 / Math.PI - 90)})
-      translate(${outerRadius + 40})
+      translate(${outerRadius + 20})
       ${d.angle > Math.PI ? 'rotate(180)' : ''}
     `)
     .attr('text-anchor', d => d.angle > Math.PI ? 'end' : 'start')
-    .style('font-size', '14px')
+    .style('font-size', '12px')
     .style('font-weight', 'bold')
     .style('fill', '#000')
     .style('pointer-events', 'none')
