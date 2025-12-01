@@ -1394,7 +1394,7 @@ function displaySpecialEventData() {
           <div style="margin: 12px 0; padding: 10px; background: #f0f7ff; border-left: 3px solid #28a745; border-radius: 4px;">
             <h5 style="margin: 0 0 8px 0; color: #28a745; font-size: 14px; font-weight: 600;">GREEN LINE</h5>
             <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(greenEventBoardings || '0').toLocaleString()}</p>
-            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(greenDayRidership || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Event day Ridership:</strong> ${parseInt(greenDayRidership || '0').toLocaleString()}</p>
             ${greenAvgRidership !== '0' && greenAvgRidership !== ' -' && greenAvgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(greenAvgRidership).toLocaleString()}</p>` : ''}
             ${greenRidershipChange}
           </div>
@@ -1402,7 +1402,7 @@ function displaySpecialEventData() {
           <div style="margin: 12px 0; padding: 10px; background: #fff5f5; border-left: 3px solid #9c27b0; border-radius: 4px;">
             <h5 style="margin: 0 0 8px 0; color: #9c27b0; font-size: 14px; font-weight: 600;">PURPLE LINE</h5>
             <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(purpleEventBoardings || '0').toLocaleString()}</p>
-            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(purpleDayRidership || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Event day Ridership:</strong> ${parseInt(purpleDayRidership || '0').toLocaleString()}</p>
             ${purpleAvgRidership !== '0' && purpleAvgRidership !== ' -' && purpleAvgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(purpleAvgRidership).toLocaleString()}</p>` : ''}
             ${purpleRidershipChange}
           </div>
@@ -1441,7 +1441,7 @@ function displaySpecialEventData() {
           <div style="margin: 12px 0; padding: 10px; background: #fff5f5; border-left: 3px solid #e24a4a; border-radius: 4px;">
             <h5 style="margin: 0 0 8px 0; color: #e24a4a; font-size: 14px; font-weight: 600;">RED LINE</h5>
             <p style="margin: 3px 0;"><strong>Event Boardings:</strong> ${parseInt(eventBoardings || '0').toLocaleString()}</p>
-            <p style="margin: 3px 0;"><strong>Day Ridership:</strong> ${parseInt(dayRidership || '0').toLocaleString()}</p>
+            <p style="margin: 3px 0;"><strong>Event day Ridership:</strong> ${parseInt(dayRidership || '0').toLocaleString()}</p>
             ${avgRidership !== '0' && avgRidership !== ' -' && avgRidership !== '' ? `<p style="margin: 3px 0;"><strong>Avg Daily:</strong> ${parseInt(avgRidership).toLocaleString()}</p>` : ''}
             ${ridershipChange}
           </div>
