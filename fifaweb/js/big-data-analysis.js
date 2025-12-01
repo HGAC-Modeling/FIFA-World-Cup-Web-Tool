@@ -165,7 +165,7 @@ const EVENT_DATA_FILES = {
     trips: 'data/OD_Hourly_Flows/NRG Mar 8 2025 Rodeo v4_grouped.csv',
     percent: null,
     profiles: 'data/arrivalDeparture/NRG Mar 8 2025 Rodeo v4_grouped.csv',
-    specialEvent: 'data/mar8_Special Event.csv'
+    specialEvent: 'data/Mar8_Special Event.csv'
   },
   Oct_2_2024_Houston_Astros: {
     trips: 'data/OD_Hourly_Flows/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
@@ -586,10 +586,14 @@ async function loadEventData(eventId) {
               }
               return parsed;
             } else {
-              return loadCSV(files.specialEvent);
+              // Standard CSV format - load normally
+              console.log(`Loading special event file for ${eventId}: ${files.specialEvent}`);
+              const data = await loadCSV(files.specialEvent);
+              console.log(`Loaded special event data for ${eventId}:`, data);
+              return data;
             }
           } catch (error) {
-            console.warn(`Special event data not found for ${eventId}:`, error);
+            console.error(`Special event data not found for ${eventId} (file: ${files.specialEvent}):`, error);
             return null;
           }
         })()
@@ -1289,8 +1293,15 @@ function displaySpecialEventData() {
   const specialEvent = eventDataCache[currentEvent].specialEvent;
 
   if (!specialEvent) {
+    console.warn(`No special event data found for ${currentEvent}`);
     container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">Special event data unavailable for this event.</p>';
     return;
+  }
+  
+  // Debug logging for troubleshooting
+  if (currentEvent === 'Mar_8_2025_Houston_Rodeo') {
+    console.log('Special Event Data for Mar 8 2025:', specialEvent);
+    console.log('Available keys:', Object.keys(specialEvent));
   }
   
   // Check if this event uses the multi-line format (Oct2 and Oct25)
@@ -1402,14 +1413,15 @@ function displaySpecialEventData() {
     `;
   } else {
     // Handle standard RED LINE format
-    const eventBoardings = specialEvent['EVENT BOARDINGS']?.replace(/,/g, '') || '0';
-    const dayRidership = specialEvent['DAY OF EVENT RIDERSHIP']?.replace(/,/g, '') || '0';
-    const avgRidership = specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']?.replace(/,/g, '') || '0';
+    // Parse and clean numeric values - remove commas and trim spaces
+    const eventBoardings = (specialEvent['EVENT BOARDINGS']?.toString() || '0').replace(/,/g, '').trim() || '0';
+    const dayRidership = (specialEvent['DAY OF EVENT RIDERSHIP']?.toString() || '0').replace(/,/g, '').trim() || '0';
+    const avgRidership = (specialEvent['AVERAGE MONTHLY DAILY RIDERSHIP']?.toString() || '0').replace(/,/g, '').trim() || '0';
     
-    // Clean DATE and EVENT values (remove quotes if present)
-    const eventDate = (specialEvent.DATE || 'N/A').toString().replace(/^["']|["']$/g, '');
-    const eventTime = (specialEvent['TIME OF EVENT'] || 'N/A').toString().replace(/^["']|["']$/g, '');
-    const eventTimeframe = (specialEvent.TIMEFRAME || 'N/A').toString().replace(/^["']|["']$/g, '');
+    // Clean DATE and EVENT values (remove quotes if present and trim spaces)
+    const eventDate = (specialEvent.DATE || 'N/A').toString().replace(/^["']|["']$/g, '').trim() || 'N/A';
+    const eventTime = (specialEvent['TIME OF EVENT'] || 'N/A').toString().replace(/^["']|["']$/g, '').trim() || 'N/A';
+    const eventTimeframe = (specialEvent.TIMEFRAME || 'N/A').toString().replace(/^["']|["']$/g, '').trim() || 'N/A';
     
     // Calculate increase/decrease percentage if avg ridership is available
     let ridershipChange = '';
