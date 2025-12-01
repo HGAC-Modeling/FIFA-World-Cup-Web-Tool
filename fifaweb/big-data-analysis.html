@@ -127,8 +127,11 @@
         
         <!-- Disclaimer Card -->
         <div class="card" style="margin-top: 16px;">
-          <div class="hd">**Note**</div>
-          <div class="bd" style="padding: 8px 12px; font-size: 11px; line-height: 1.3; color: #333;">
+          <div class="hd" id="disclaimerHeader" style="cursor: pointer; user-select: none; display: flex; align-items: center; justify-content: space-between;" onclick="toggleDisclaimer()">
+            <span>Disclaimer</span>
+            <span id="disclaimerArrow" style="transition: transform 0.3s; font-size: 12px;">▼</span>
+          </div>
+          <div class="bd" id="disclaimerBody" style="padding: 0px 12px; font-size: 11px; line-height: 1.3; color: #333; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding-top 0.3s ease-out, padding-bottom 0.3s ease-out;">
             <div style="margin-bottom: 8px;">
               <h4 style="margin: 0 0 4px 0; color: #222; font-size: 12px; font-weight: 600;">LOCUS Data</h4>
               <p style="margin: 2px 0;">
@@ -336,6 +339,25 @@
       } else if (tabName === 'anomaly') {
         document.getElementById('anomaly-tab').classList.add('active');
         document.querySelectorAll('.sub-tab')[2].classList.add('active');
+      }
+    }
+    
+    function toggleDisclaimer() {
+      const body = document.getElementById('disclaimerBody');
+      const arrow = document.getElementById('disclaimerArrow');
+      
+      if (body.style.maxHeight === '0px' || body.style.maxHeight === '') {
+        // Expand
+        body.style.paddingTop = '8px';
+        body.style.paddingBottom = '8px';
+        body.style.maxHeight = body.scrollHeight + 20 + 'px';
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        // Collapse
+        body.style.maxHeight = '0px';
+        body.style.paddingTop = '0px';
+        body.style.paddingBottom = '0px';
+        arrow.style.transform = 'rotate(0deg)';
       }
     }
   </script>
