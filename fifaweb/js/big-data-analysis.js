@@ -126,64 +126,64 @@ const timeLabels = [
 // Event to CSV file mapping
 const EVENT_DATA_FILES = {
   jan8_college_football: {
-    trips: 'data/OD_Hourly_Flows/NRG Jan 8 2024 College Football v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Jan 8 2024 College Football v4_grouped.csv',
     percent: 'data/Jan 8 2024 College Football_percent.csv',
-    profiles: 'data/arrivalDeparture/NRG Jan 8 2024 College Football v4_grouped.csv',
-    specialEvent: 'data/Jan 8 2024_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Jan 8 2024 College Football v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Jan 8 2024_Special Event.csv'
   },
   jan11_playoff: {
-    trips: 'data/OD_Hourly_Flows/NRG Jan 11 Playoff v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Jan 11 Playoff v4_grouped.csv',
     percent: 'data/Jan 11 Playoff Hourly_percent.csv',
-    profiles: 'data/arrivalDeparture/NRG Jan 11 Playoff v4_grouped.csv',
-    specialEvent: 'data/Jan 11 2024_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Jan 11 Playoff v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Jan 11 2024_Special Event.csv'
   },
   jun28_beyonce: {
-    trips: 'data/OD_Hourly_Flows/NRG Jun 28 Beyonce Concert v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Jun 28 Beyonce Concert v4_grouped.csv',
     percent: 'data/Jun 28 Beyonce_percent.csv',
-    profiles: 'data/arrivalDeparture/NRG Jun 28 Beyonce Concert v4_grouped.csv',
-    specialEvent: 'data/Jun 28 2024_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Jun 28 Beyonce Concert v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Jun 28 2024_Special Event.csv'
   },
   oct6_football: {
-    trips: 'data/OD_Hourly_Flows/NRG Oct 6 2024 Football Game v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Oct 6 2024 Football Game v4_grouped.csv',
     percent: 'data/Oct 6 2024_percent.csv',
-    profiles: 'data/arrivalDeparture/NRG Oct 6 2024 Football Game v4_grouped.csv',
-    specialEvent: 'data/Oct 6 2024_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Oct 6 2024 Football Game v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Oct 6 2024_Special Event.csv'
   },
   Sept_15_Chicago_Bears: {
-    trips: 'data/OD_Hourly_Flows/NRG Sep 15 2024 Football Game v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Sep 15 2024 Football Game v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/NRG Sep 15 2024 Football Game v4_grouped.csv',
-    specialEvent: 'data/Sept15_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Sep 15 2024 Football Game v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Sept15_Special Event.csv'
   },
   Dec_27_Texas_Bowl: {
-    trips: 'data/OD_Hourly_Flows/NRG Dec 27 2023 College Bowl v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Dec 27 2023 College Bowl v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/NRG Dec 27 2023 College Bowl v4_grouped.csv',
-    specialEvent: 'data/Dec27_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Dec 27 2023 College Bowl v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Dec27_Special Event.csv'
   },
   Mar_8_2025_Houston_Rodeo: {
-    trips: 'data/OD_Hourly_Flows/NRG Mar 8 2025 Rodeo v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/NRG Mar 8 2025 Rodeo v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/NRG Mar 8 2025 Rodeo v4_grouped.csv',
-    specialEvent: 'data/Mar8_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/NRG Mar 8 2025 Rodeo v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Mar8_Special Event.csv'
   },
   Oct_2_2024_Houston_Astros: {
-    trips: 'data/OD_Hourly_Flows/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
-    specialEvent: 'data/Oct2_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/Daikin Oct 2 2024 Astros Playoff Game v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Oct2_Special Event.csv'
   },
   Mar_30_2025_Toyota_Center: {
-    trips: 'data/OD_Hourly_Flows/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
+    profiles: 'data/priorEvents/arrivalDeparture/Houston Mar 30 2025 Toyota Center v4_grouped.csv',
     specialEvent: 'null'
   },
   Oct_25_2024_Shell_Energy: {
-    trips: 'data/OD_Hourly_Flows/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
+    trips: 'data/priorEvents/OD_Hourly_Flows/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
     percent: null,
-    profiles: 'data/arrivalDeparture/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
-    specialEvent: 'data/Oct25_Special Event.csv'
+    profiles: 'data/priorEvents/arrivalDeparture/Houston Oct 25 2024 Harris Rally v4_grouped.csv',
+    specialEvent: 'data/priorEvents/Oct25_Special Event.csv'
   }
 };
 
@@ -270,7 +270,7 @@ async function loadStadiumAttendanceData() {
   
   stadiumAttendancePromise = (async () => {
     try {
-      const csvText = await d3.text('data/stadiumAttendance_2.csv');
+      const csvText = await d3.text('data/priorEvents/stadiumAttendance_2.csv');
       const lines = csvText.split(/\r?\n/).filter(line => line.trim().length > 0);
       
       // Skip first row (empty header) and second row (column headers), start from row 3 (index 2)

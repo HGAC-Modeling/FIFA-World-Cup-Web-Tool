@@ -51,6 +51,9 @@ sel.addEventListener('change', async () => {
     
     // Update traffic flow data
     displayTrafficFlowData();
+    
+    // Load and display ridership table if available
+    displayRidershipTable();
   } catch (error) {
     console.error('Error loading event data:', error);
     if (routeResults) routeResults.innerHTML = '<div style="padding: 30px; text-align: center; color: red;">Error loading data</div>';
@@ -73,8 +76,16 @@ const EVENT_DATA_FILES = {
   model_scenario_1: {
     trips: 'data/Jan 8 2024 College Football_Trip.csv',
     percent: 'data/Jan 8 2024 College Football_percent.csv',
-    profiles: 'data/Jan 8 2024_Arrival_Departure Profile.csv',
-    specialEvent: 'data/Jan 8 2024_Special Event.csv'
+    profiles: 'data/performance measure/baseline weekday_arrival departure.csv',
+    specialEvent: 'data/Jan 8 2024_Special Event.csv',
+    ridership: 'data/performance measure/baseline weekday_ridership.csv'
+  },
+  baseline_scenario: {
+    trips: 'data/Jan 8 2024 College Football_Trip.csv', // Placeholder - update if needed
+    percent: 'data/Jan 8 2024 College Football_percent.csv', // Placeholder - update if needed
+    profiles: 'data/performance measure/baseline weekday_arrival departure.csv',
+    specialEvent: 'data/Jan 8 2024_Special Event.csv', // Placeholder - update if needed
+    ridership: 'data/performance measure/baseline weekday_ridership.csv'
   },
   jan11_playoff: {
     trips: 'data/Jan 11 Playoff Hourly_Trip.csv',
@@ -141,23 +152,59 @@ async function loadEventData(eventId) {
   try {
     const files = EVENT_DATA_FILES[eventId];
     
-    // Load trip, percent, profile, and special event data
-    const [tripsData, percentData, profilesData, specialEventData] = await Promise.all([
+    // Load trip, percent, profile, special event, and ridership data
+    const loadPromises = [
       loadCSV(files.trips),
       loadCSV(files.percent),
       loadCSV(files.profiles),
       loadCSV(files.specialEvent)
-    ]);
+    ];
+    
+    // Add ridership data if available
+    if (files.ridership) {
+      loadPromises.push(loadCSV(files.ridership));
+    } else {
+      loadPromises.push(Promise.resolve([]));
+    }
+    
+    const [tripsData, percentData, profilesData, specialEventData, ridershipData] = await Promise.all(loadPromises);
+    
+    // Check if this is the baseline scenario with Auto/Rideshare format
+    const hasAutoRideshare = profilesData.length > 0 && 
+      (profilesData[0]['Arrival Profile Auto'] !== undefined || 
+       profilesData[0]['Departure Profile Auto'] !== undefined);
+    
+    let profiles;
+    if (hasAutoRideshare) {
+      // New format with Auto and Rideshare columns
+      profiles = {
+        arrivalAuto: profilesData.map(d => parseFloat(d['Arrival Profile Auto']) || 0),
+        departureAuto: profilesData.map(d => parseFloat(d['Departure Profile Auto']) || 0),
+        arrivalRideshare: profilesData.map(d => parseFloat(d['Arrival Profile Rideshare']) || 0),
+        departureRideshare: profilesData.map(d => parseFloat(d['Departure Profile Rideshare']) || 0),
+        timeRanges: profilesData.map(d => (d['Time Range'] || '').trim())
+      };
+      console.log('Loaded Auto/Rideshare format data:', {
+        arrivalAuto: profiles.arrivalAuto.length,
+        arrivalRideshare: profiles.arrivalRideshare.length,
+        sampleArrivalRideshare: profiles.arrivalRideshare.slice(0, 10),
+        sampleDepartureRideshare: profiles.departureRideshare.slice(0, 10)
+      });
+    } else {
+      // Old format with single Arrival/Departure Profile columns
+      profiles = {
+        arrival: profilesData.map(d => parseFloat(d['Arrival Profile']) || 0),
+        departure: profilesData.map(d => parseFloat(d['Departure Profile']) || 0),
+        timeRanges: profilesData.map(d => d['Time Range'])
+      };
+    }
     
     eventDataCache[eventId] = {
       trips: parseCSVtoOD(tripsData),
       percent: parseCSVtoOD(percentData),
-      profiles: {
-        arrival: profilesData.map(d => parseFloat(d['Arrival Profile']) || 0),
-        departure: profilesData.map(d => parseFloat(d['Departure Profile']) || 0),
-        timeRanges: profilesData.map(d => d['Time Range'])
-      },
-      specialEvent: specialEventData[0] // Get first (and only) row
+      profiles: profiles,
+      specialEvent: specialEventData[0], // Get first (and only) row
+      ridership: ridershipData || []
     };
     
     return eventDataCache[eventId];
@@ -409,6 +456,7 @@ function renderFilteredResults() {
   // Show map if we have a valid route
   if (byOD.length > 0 && origin && destination) {
     showRouteMap(origin, destination, byOD[0]);
+    displayRidershipTable();
   } else {
     hideRouteMap();
   }
@@ -425,9 +473,10 @@ function initializeLeafletMap() {
   
   leafletMap = L.map('mapContainer').setView(houstonCenter, 10);
   
-  // Add OpenStreetMap tiles
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors'
+  // Add Esri satellite imagery tile layer (same as Supply Scenario)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
   }).addTo(leafletMap);
   
   // Initialize route layer
@@ -450,7 +499,7 @@ function getLocationCoordinates(location) {
 }
 
 // Show route map for selected origin/destination
-function showRouteMap(origin, destination, routeData) {
+async function showRouteMap(origin, destination, routeData) {
   if (!routeMapDiv || !mapContainer) return;
   
   routeMapDiv.style.display = 'block';
@@ -465,54 +514,400 @@ function showRouteMap(origin, destination, routeData) {
     routeLayer.clearLayers();
   }
   
-  // Get coordinates for origin and destination
-  const originCoords = getLocationCoordinates(origin);
-  const destCoords = getLocationCoordinates(destination);
+  // Get fallback coordinates for origin and destination (will be updated from GeoJSON if available)
+  let originCoords = getLocationCoordinates(origin);
+  let destCoords = getLocationCoordinates(destination);
   
-  // Add markers for origin and destination
-  const originMarker = L.marker(originCoords, {
-    icon: L.divIcon({
-      className: 'custom-marker origin-marker',
-      html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
-      iconSize: [80, 30],
-      iconAnchor: [40, 15]
-    })
-  }).addTo(routeLayer);
+  // Markers will be created after we load the GeoJSON and get actual route coordinates
+  let originMarker = null;
+  let destMarker = null;
   
-  const destMarker = L.marker(destCoords, {
-    icon: L.divIcon({
-      className: 'custom-marker destination-marker',
-      html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
-      iconSize: [100, 30],
-      iconAnchor: [50, 15]
-    })
-  }).addTo(routeLayer);
-  
-  // Add popups with location names
-  originMarker.bindPopup(`<strong>Origin:</strong><br>${origin}`);
-  destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
-  
-  // Draw a line between origin and destination
-  const routeLine = L.polyline([originCoords, destCoords], {
-    color: '#2196F3',
-    weight: 4,
-    opacity: 0.8,
-    dashArray: '10, 10'
-  }).addTo(routeLayer);
-  
-  // Add route info popup to the line
-  routeLine.bindPopup(`
-    <div style="text-align: center;">
-      <strong>${routeData['Route Name'] || 'Route'}</strong><br>
-      <strong>Distance:</strong> ${routeData['Route Distance (mile)'] || 'N/A'} miles<br>
-      <strong>From:</strong> ${origin}<br>
-      <strong>To:</strong> ${destination}
-    </div>
-  `);
-  
-  // Fit map to show both points
-  const group = new L.featureGroup([originMarker, destMarker, routeLine]);
-  leafletMap.fitBounds(group.getBounds().pad(0.1));
+  // Load and display routes from GeoJSON
+  try {
+    const response = await fetch('data/OD_routes/unique_priority_routes.geojson');
+    if (!response.ok) {
+      throw new Error(`Failed to load GeoJSON: ${response.statusText}`);
+    }
+    const geojsonData = await response.json();
+    
+    console.log('GeoJSON loaded:', geojsonData.features.length, 'features');
+    console.log('Looking for routes from:', origin, 'to:', destination);
+    
+    // Normalize location names for matching (handle variations and typos)
+    const normalizeLocation = (name) => {
+      if (!name) return '';
+      return name.trim().toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/[\/\-]/g, ' ')
+        .replace(/&/g, 'and')
+        .replace(/[.,]/g, '');
+    };
+    
+    // Extract key words from location names for better matching
+    const extractKeyWords = (name) => {
+      const normalized = normalizeLocation(name);
+      // Remove common words that don't help with matching
+      const stopWords = ['the', 'at', 'to', 'and', 'of', 'houston', 'center', 'centre'];
+      return normalized.split(' ')
+        .filter(word => word.length > 2 && !stopWords.includes(word))
+        .sort()
+        .join(' ');
+    };
+    
+    // Check if two location names match (handles partial matches)
+    const locationsMatch = (name1, name2) => {
+      if (!name1 || !name2) return false;
+      
+      const norm1 = normalizeLocation(name1);
+      const norm2 = normalizeLocation(name2);
+      
+      // Exact match
+      if (norm1 === norm2) {
+        console.log('Exact match:', name1, '===', name2);
+        return true;
+      }
+      
+      // Check if one contains the other (for partial matches)
+      if (norm1.includes(norm2) || norm2.includes(norm1)) {
+        const shorter = norm1.length < norm2.length ? norm1 : norm2;
+        // Lower threshold for matching - allow shorter strings
+        if (shorter.length >= 3) {
+          console.log('Partial match:', name1, 'contains', name2);
+          return true;
+        }
+      }
+      
+      // Try key word matching for cases like "Medical Center" vs "Intercontinental Houston Medical Center"
+      const keywords1 = extractKeyWords(name1);
+      const keywords2 = extractKeyWords(name2);
+      
+      if (keywords1 && keywords2) {
+        // Check if all key words from shorter name are in longer name
+        const shorterKeywords = keywords1.length < keywords2.length ? keywords1 : keywords2;
+        const longerKeywords = keywords1.length >= keywords2.length ? keywords1 : keywords2;
+        
+        if (shorterKeywords && longerKeywords.includes(shorterKeywords)) {
+          console.log('Keyword match:', name1, 'keywords match', name2);
+          return true;
+        }
+        
+        // Check individual word matches
+        const shorterWords = shorterKeywords.split(' ').filter(w => w.length >= 4);
+        const longerWords = longerKeywords.split(' ');
+        const matches = shorterWords.filter(w => longerWords.some(lw => lw.includes(w) || w.includes(lw)));
+        
+        if (matches.length > 0 && matches.length === shorterWords.length) {
+          console.log('Word match:', name1, 'words match', name2);
+          return true;
+        }
+      }
+      
+      // Special cases for common location names
+      const specialMatches = {
+        'medical center': ['intercontinental houston medical center', 'westin medical center'],
+        'galleria': ['hyatt regency houston galleria', 'jw marriott at the galleria'],
+        'nrg stadium': ['nrg stadium'],
+        'airport': ['george bush intercontinental airport', 'intercontinental']
+      };
+      
+      const checkSpecial = (n1, n2) => {
+        const n1Lower = normalizeLocation(n1);
+        const n2Lower = normalizeLocation(n2);
+        for (const [key, values] of Object.entries(specialMatches)) {
+          if (n1Lower.includes(key) && values.some(v => n2Lower.includes(v))) return true;
+          if (n2Lower.includes(key) && values.some(v => n1Lower.includes(v))) return true;
+        }
+        return false;
+      };
+      
+      if (checkSpecial(name1, name2)) {
+        console.log('Special case match:', name1, 'matches', name2);
+        return true;
+      }
+      
+      return false;
+    };
+    
+    // Filter routes that match the selected origin and destination
+    // Also try reverse direction matching
+    const matchingRoutes = geojsonData.features.filter(feature => {
+      const featureOrigin = feature.properties.Origin || '';
+      const featureDest = feature.properties.Destinatio || feature.properties.Destination || '';
+      
+      // Try forward direction
+      const forwardMatch = locationsMatch(featureOrigin, origin) && locationsMatch(featureDest, destination);
+      
+      // Try reverse direction (in case route is stored backwards)
+      const reverseMatch = locationsMatch(featureOrigin, destination) && locationsMatch(featureDest, origin);
+      
+      if (forwardMatch) {
+        console.log('Found matching route (forward):', featureOrigin, '->', featureDest);
+      }
+      if (reverseMatch) {
+        console.log('Found matching route (reverse):', featureDest, '->', featureOrigin);
+      }
+      
+      return forwardMatch || reverseMatch;
+    });
+    
+    console.log('Found', matchingRoutes.length, 'matching routes');
+    
+    // Debug: log all available routes if no matches found
+    if (matchingRoutes.length === 0) {
+      console.log('No matches found. Available routes in GeoJSON:');
+      geojsonData.features.forEach((feature, idx) => {
+        console.log(`  ${idx + 1}. ${feature.properties.Origin || 'N/A'} -> ${feature.properties.Destinatio || feature.properties.Destination || 'N/A'}`);
+      });
+    }
+    
+    // Display routes on the map
+    const routeLines = [];
+    const allRouteLines = [];
+    let firstMatchingRoute = null; // Store first matching route to get origin/dest coordinates
+    
+    // First, add all routes from GeoJSON (for debugging and to show available routes)
+    geojsonData.features.forEach((feature, index) => {
+      // Check if geometry exists and is valid
+      if (!feature.geometry || !feature.geometry.coordinates) {
+        console.warn('Feature has no valid geometry:', feature);
+        return;
+      }
+      
+      let coordinates = [];
+      
+      // Handle different geometry types
+      if (feature.geometry.type === 'LineString') {
+        // Single line string - coordinates is an array of [lon, lat] or [lon, lat, elevation] pairs
+        coordinates = feature.geometry.coordinates.map(coord => {
+          if (!Array.isArray(coord) || coord.length < 2) {
+            return null;
+          }
+          // Handle coordinates with or without elevation: [lon, lat] or [lon, lat, elevation]
+          const lon = parseFloat(coord[0]);
+          const lat = parseFloat(coord[1]);
+          if (isNaN(lon) || isNaN(lat)) {
+            console.warn('Invalid coordinate values:', coord);
+            return null;
+          }
+          return [lat, lon]; // Convert [lon, lat] to [lat, lon] for Leaflet
+        }).filter(coord => coord !== null);
+      } else if (feature.geometry.type === 'MultiLineString') {
+        // MultiLineString - coordinates is an array of arrays of [lon, lat] pairs
+        // Flatten all line segments into one continuous line
+        coordinates = feature.geometry.coordinates.flat().map(coord => {
+          if (!Array.isArray(coord) || coord.length < 2) {
+            return null;
+          }
+          const lon = parseFloat(coord[0]);
+          const lat = parseFloat(coord[1]);
+          if (isNaN(lon) || isNaN(lat)) {
+            console.warn('Invalid coordinate values:', coord);
+            return null;
+          }
+          return [lat, lon]; // Convert [lon, lat] to [lat, lon] for Leaflet
+        }).filter(coord => coord !== null);
+      } else {
+        console.warn('Unsupported geometry type:', feature.geometry.type, 'for feature:', feature.properties);
+        return;
+      }
+      
+      if (coordinates.length === 0) {
+        console.warn('No valid coordinates after conversion for feature:', feature.properties);
+        return;
+      }
+      
+      console.log(`Processing route ${index + 1}: ${coordinates.length} coordinate points`, 
+        `(from ${feature.properties.Origin || 'N/A'} to ${feature.properties.Destinatio || feature.properties.Destination || 'N/A'})`);
+      
+      // Check if this route matches the selected origin/destination
+      const featureOrigin = feature.properties.Origin || '';
+      const featureDest = feature.properties.Destinatio || feature.properties.Destination || '';
+      const isMatch = matchingRoutes.includes(feature);
+      
+      // If no exact matches, try partial matching
+      let shouldShow = isMatch;
+      if (!shouldShow && matchingRoutes.length === 0) {
+        const originMatches = locationsMatch(featureOrigin, origin) || locationsMatch(featureDest, origin);
+        const destMatches = locationsMatch(featureOrigin, destination) || locationsMatch(featureDest, destination);
+        shouldShow = originMatches || destMatches;
+      }
+      
+      // Only show matching routes (or all routes if no matches found, for debugging)
+      if (!shouldShow && matchingRoutes.length > 0) {
+        return; // Skip non-matching routes if we have matches
+      }
+      
+      // Store first matching route to use its coordinates for origin/destination markers
+      if (shouldShow && !firstMatchingRoute && coordinates.length > 0) {
+        firstMatchingRoute = {
+          coordinates: coordinates,
+          origin: featureOrigin,
+          dest: featureDest
+        };
+        // Update origin and destination coordinates from the route
+        originCoords = coordinates[0]; // First coordinate is origin
+        destCoords = coordinates[coordinates.length - 1]; // Last coordinate is destination
+      }
+      
+      // Style matching routes
+      const routeLine = L.polyline(coordinates, {
+        color: shouldShow ? '#2196F3' : '#CCCCCC',
+        weight: shouldShow ? 5 : 3,
+        opacity: shouldShow ? 0.8 : 0.3
+      }).addTo(routeLayer);
+      
+      // Add popup with route information
+      const routeName = feature.properties.Route_Name || feature.properties.RouteName || 'Route';
+      const routeInfo = `
+        <div style="text-align: center;">
+          <strong>${routeName}</strong><br>
+          ${routeData && shouldShow ? `<strong>Distance:</strong> ${routeData['Route Distance (mile)'] || 'N/A'} miles<br>` : ''}
+          <strong>From:</strong> ${featureOrigin}<br>
+          <strong>To:</strong> ${featureDest}
+          ${shouldShow ? '<br><span style="color: #2196F3; font-weight: bold;">✓ Matching Route</span>' : ''}
+        </div>
+      `;
+      routeLine.bindPopup(routeInfo);
+      
+      if (shouldShow) {
+        routeLines.push(routeLine);
+      }
+      allRouteLines.push(routeLine);
+    });
+    
+    // Create origin and destination markers using coordinates from the route
+    originMarker = L.marker(originCoords, {
+      icon: L.divIcon({
+        className: 'custom-marker origin-marker',
+        html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
+        iconSize: [80, 30],
+        iconAnchor: [40, 15]
+      })
+    }).addTo(routeLayer);
+    
+    destMarker = L.marker(destCoords, {
+      icon: L.divIcon({
+        className: 'custom-marker destination-marker',
+        html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
+        iconSize: [100, 30],
+        iconAnchor: [50, 15]
+      })
+    }).addTo(routeLayer);
+    
+    // Add popups with location names
+    originMarker.bindPopup(`<strong>Origin:</strong><br>${origin}`);
+    destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
+    
+    if (routeLines.length > 0 || allRouteLines.length > 0) {
+      // Fit map to show matching routes (or all routes if no matches)
+      const featuresToFit = routeLines.length > 0 
+        ? [originMarker, destMarker, ...routeLines]
+        : [originMarker, destMarker, ...allRouteLines];
+      const group = new L.featureGroup(featuresToFit);
+      
+      // Get bounds and add padding to ensure full route is visible
+      const bounds = group.getBounds();
+      leafletMap.fitBounds(bounds, {
+        padding: [50, 50], // Add 50px padding on all sides
+        maxZoom: 15 // Limit max zoom to ensure full route is visible
+      });
+      
+      console.log('Successfully displayed', routeLines.length || allRouteLines.length, 'routes on map');
+      console.log('Map bounds:', bounds.toBBoxString());
+    } else {
+      // If no routes found at all, create markers with fallback coordinates
+      if (!originMarker || !destMarker) {
+        originMarker = L.marker(originCoords, {
+          icon: L.divIcon({
+            className: 'custom-marker origin-marker',
+            html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
+            iconSize: [80, 30],
+            iconAnchor: [40, 15]
+          })
+        }).addTo(routeLayer);
+        
+        destMarker = L.marker(destCoords, {
+          icon: L.divIcon({
+            className: 'custom-marker destination-marker',
+            html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
+            iconSize: [100, 30],
+            iconAnchor: [50, 15]
+          })
+        }).addTo(routeLayer);
+        
+        originMarker.bindPopup(`<strong>Origin:</strong><br>${origin}`);
+        destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
+      }
+      
+      // Show a straight line as fallback
+      const routeLine = L.polyline([originCoords, destCoords], {
+        color: '#2196F3',
+        weight: 4,
+        opacity: 0.8,
+        dashArray: '10, 10'
+      }).addTo(routeLayer);
+      
+      // Add route info popup to the line
+      routeLine.bindPopup(`
+        <div style="text-align: center;">
+          <strong>${routeData ? (routeData['Route Name'] || 'Route') : 'Route'}</strong><br>
+          <strong>Distance:</strong> ${routeData ? (routeData['Route Distance (mile)'] || 'N/A') : 'N/A'} miles<br>
+          <strong>From:</strong> ${origin}<br>
+          <strong>To:</strong> ${destination}
+        </div>
+      `);
+      
+      // Fit map to show both points
+      const group = new L.featureGroup([originMarker, destMarker, routeLine]);
+      leafletMap.fitBounds(group.getBounds().pad(0.1));
+    }
+  } catch (error) {
+    console.error('Error loading GeoJSON routes:', error);
+    
+    // Create markers with fallback coordinates
+    originMarker = L.marker(originCoords, {
+      icon: L.divIcon({
+        className: 'custom-marker origin-marker',
+        html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
+        iconSize: [80, 30],
+        iconAnchor: [40, 15]
+      })
+    }).addTo(routeLayer);
+    
+    destMarker = L.marker(destCoords, {
+      icon: L.divIcon({
+        className: 'custom-marker destination-marker',
+        html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
+        iconSize: [100, 30],
+        iconAnchor: [50, 15]
+      })
+    }).addTo(routeLayer);
+    
+    originMarker.bindPopup(`<strong>Origin:</strong><br>${origin}`);
+    destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
+    
+    // Fallback: Draw a line between origin and destination if GeoJSON fails to load
+    const routeLine = L.polyline([originCoords, destCoords], {
+      color: '#2196F3',
+      weight: 4,
+      opacity: 0.8,
+      dashArray: '10, 10'
+    }).addTo(routeLayer);
+    
+    // Add route info popup to the line
+    routeLine.bindPopup(`
+      <div style="text-align: center;">
+        <strong>${routeData ? (routeData['Route Name'] || 'Route') : 'Route'}</strong><br>
+        <strong>Distance:</strong> ${routeData ? (routeData['Route Distance (mile)'] || 'N/A') : 'N/A'} miles<br>
+        <strong>From:</strong> ${origin}<br>
+        <strong>To:</strong> ${destination}
+      </div>
+    `);
+    
+    // Fit map to show both points
+    const group = new L.featureGroup([originMarker, destMarker, routeLine]);
+    leafletMap.fitBounds(group.getBounds().pad(0.1));
+  }
 }
 
 // Hide route map
@@ -520,6 +915,137 @@ function hideRouteMap() {
   if (routeMapDiv) {
     routeMapDiv.style.display = 'none';
   }
+  // Hide ridership table
+  const ridershipTable = document.getElementById('ridershipTable');
+  if (ridershipTable) {
+    ridershipTable.style.display = 'none';
+  }
+}
+
+// Display ridership table
+function displayRidershipTable() {
+  const ridershipTable = document.getElementById('ridershipTable');
+  const ridershipTableContent = document.getElementById('ridershipTableContent');
+  
+  if (!ridershipTable || !ridershipTableContent) return;
+  
+  // Check if ridership data is available
+  if (!eventDataCache[currentEvent] || !eventDataCache[currentEvent].ridership || eventDataCache[currentEvent].ridership.length === 0) {
+    ridershipTable.style.display = 'none';
+    return;
+  }
+  
+  const ridershipData = eventDataCache[currentEvent].ridership;
+  
+  // Filter out empty rows and build table
+  const validRows = ridershipData.filter(row => {
+    const mode = (row.Mode || '').trim();
+    const boarding = (row.Boarding || '').trim();
+    return mode || boarding;
+  });
+  
+  if (validRows.length === 0) {
+    ridershipTable.style.display = 'none';
+    return;
+  }
+  
+  // Function to get icon for each mode
+  const getModeIcon = (mode, number) => {
+    if (!mode && number) {
+      // Sub-items like Red Line, Green Line, etc.
+      const lineName = number.toLowerCase();
+      if (lineName.includes('red')) return '🔴';
+      if (lineName.includes('green')) return '🟢';
+      if (lineName.includes('purple')) return '🟣';
+      if (lineName.includes('blue')) return '🔵';
+      if (lineName.includes('orange')) return '🟠';
+      if (lineName.includes('yellow')) return '🟡';
+      return '🚇'; // Default train icon for lines
+    }
+    
+    const modeLower = mode.toLowerCase();
+    if (modeLower.includes('bus')) {
+      if (modeLower.includes('express')) return '🚌'; // Express bus
+      if (modeLower.includes('commuter')) return '🚍'; // Commuter bus
+      return '🚌'; // Local bus
+    }
+    if (modeLower.includes('rail') || modeLower.includes('light rail')) {
+      return '🚊'; // Light rail/tram
+    }
+    if (modeLower.includes('commuter')) {
+      return '🚆'; // Commuter rail
+    }
+    if (modeLower.includes('brt')) {
+      return '🚎'; // BRT (Bus Rapid Transit)
+    }
+    if (modeLower.includes('total')) {
+      return '📊'; // Total/sum icon
+    }
+    return '🚇'; // Default transit icon
+  };
+  
+  // Build table HTML
+  const tableRows = validRows.map(row => {
+    const mode = (row.Mode || '').trim();
+    const number = (row.Number || '').trim();
+    const boarding = (row.Boarding || '').trim();
+    
+    // Format boarding number with commas
+    const boardingFormatted = boarding ? parseInt(boarding).toLocaleString() : '';
+    
+    // Check if this is a total row
+    const isTotal = mode.toLowerCase() === 'total' || (!mode && !number && boarding);
+    const rowStyle = isTotal ? 'background:#f5f5f5; font-weight:bold;' : '';
+    
+    // Get icon for this mode
+    const icon = getModeIcon(mode, number);
+    
+    // Handle different row types:
+    // 1. Rows with Mode (main categories)
+    // 2. Rows with only Number (sub-items like Red Line, Green Line, etc.)
+    // 3. Total row (no Mode, no Number, but has Boarding)
+    let modeCell;
+    let numberCell;
+    
+    if (mode) {
+      // Main category row
+      modeCell = `<td style="padding:8px; ${rowStyle}"><span style="font-size:16px; margin-right:6px;">${icon}</span>${mode}</td>`;
+      numberCell = `<td style="text-align:center; padding:8px; ${rowStyle}">${number || ''}</td>`;
+    } else if (number && !mode) {
+      // Sub-item row (like Red Line, Green Line, etc.)
+      modeCell = `<td style="padding-left:20px; padding:8px; ${rowStyle}"><span style="font-size:14px; margin-right:6px;">${icon}</span>${number}</td>`;
+      numberCell = `<td style="text-align:center; padding:8px; ${rowStyle}"></td>`;
+    } else {
+      // Total row or other special cases
+      modeCell = `<td style="padding:8px; ${rowStyle}"><span style="font-size:16px; margin-right:6px;">${icon}</span>${mode || 'Total'}</td>`;
+      numberCell = `<td style="text-align:center; padding:8px; ${rowStyle}">${number || ''}</td>`;
+    }
+    
+    return `<tr style="${rowStyle}">
+      ${modeCell}
+      ${numberCell}
+      <td style="text-align:right; padding:8px; ${rowStyle}">${boardingFormatted || ''}</td>
+    </tr>`;
+  }).join('');
+  
+  ridershipTableContent.innerHTML = `
+    <div style="overflow:auto;">
+      <table style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr style="background:#f5f5f5;">
+            <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Mode</th>
+            <th style="text-align:center; padding:8px; border-bottom:1px solid #eee;">Number</th>
+            <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">Boarding</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRows}
+        </tbody>
+      </table>
+    </div>
+  `;
+  
+  ridershipTable.style.display = 'block';
 }
 
 // Handlers
@@ -818,7 +1344,7 @@ function stopPlayback() {
   }
 }
 
-// Draw arrival/departure profile chart with axes and interactivity
+// Draw arrival/departure profile chart with axes and interactivity (same as Prior Events Analysis)
 function drawProfileChart(svgId, profileType, color) {
   const svg = document.getElementById(svgId);
   
@@ -830,17 +1356,46 @@ function drawProfileChart(svgId, profileType, color) {
   
   // Check if data is loaded
   if (!dataLoaded || !eventDataCache[currentEvent] || !eventDataCache[currentEvent].profiles) {
-    console.warn(`Profile data not loaded for ${currentEvent}`);
+    svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 400 200');
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x', '50%');
+    text.setAttribute('y', '50%');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('dominant-baseline', 'middle');
+    text.setAttribute('fill', '#666');
+    text.setAttribute('font-size', '14');
+    text.textContent = 'Profile data unavailable';
+    svg.appendChild(text);
     return;
   }
   
   const profiles = eventDataCache[currentEvent].profiles;
-  const vals = profileType === 'arrival' ? profiles.arrival : profiles.departure;
+  
+  // Get Auto and Rideshare data
+  const autoVals = profileType === 'arrival' 
+    ? (profiles.arrivalAuto || profiles.arrival || [])
+    : (profiles.departureAuto || profiles.departure || []);
+  const rideshareVals = profileType === 'arrival'
+    ? (profiles.arrivalRideshare || [])
+    : (profiles.departureRideshare || []);
+  
+  // Debug logging
+  console.log(`Chart: ${svgId}, Profile Type: ${profileType}`);
+  console.log('Auto values:', autoVals);
+  console.log('Rideshare values:', rideshareVals);
+  console.log('Has rideshare data:', rideshareVals.length > 0 && rideshareVals.some(v => v > 0));
+  
+  // Calculate max value across both series
+  const max = Math.max(
+    ...autoVals, 
+    ...rideshareVals, 
+    1
+  );
   
   const w = 400, h = 200, p = 40, pTop = 10, pRight = 10;
   const chartWidth = w - p - pRight;
   const chartHeight = h - pTop - p;
-  const max = Math.max(...vals, 1);
   
   svg.innerHTML = '';
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -935,80 +1490,186 @@ function drawProfileChart(svgId, profileType, color) {
     svg.appendChild(label);
   }
   
-  // Calculate bar width
-  const barWidth = chartWidth / vals.length - 2;
+  // Define colors for Auto and Rideshare
+  const autoColor = profileType === 'arrival' ? '#4A90E2' : '#E24A4A'; // Blue for arrival auto, Red for departure auto
+  const rideshareColor = profileType === 'arrival' ? '#50C878' : '#FFB347'; // Green for arrival rideshare, Orange for departure rideshare
   
-  // Draw bars with interactivity
-  vals.forEach((v, i) => {
-    const x = p + i * (chartWidth / vals.length) + 1;
-    const barH = (v / max) * chartHeight;
+  // Helper function to create line path
+  const createLinePath = (values) => {
+    if (!values || values.length === 0) return '';
+    const stepX = chartWidth / (values.length - 1);
+    let path = `M ${p} ${h - p - (values[0] / max) * chartHeight}`;
+    for (let i = 1; i < values.length; i++) {
+      const x = p + i * stepX;
+      const y = h - p - (values[i] / max) * chartHeight;
+      path += ` L ${x} ${y}`;
+    }
+    return path;
+  };
+  
+  // Draw Auto line
+  if (autoVals.length > 0) {
+    const autoPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    autoPath.setAttribute('d', createLinePath(autoVals));
+    autoPath.setAttribute('fill', 'none');
+    autoPath.setAttribute('stroke', autoColor);
+    autoPath.setAttribute('stroke-width', '2.5');
+    autoPath.setAttribute('class', 'profile-line profile-line-auto');
+    autoPath.style.cursor = 'pointer';
+    svg.appendChild(autoPath);
     
-    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
-    rect.setAttribute('x', x);
-    rect.setAttribute('y', h - p - barH);
-    rect.setAttribute('width', barWidth);
-    rect.setAttribute('height', barH);
-    rect.setAttribute('fill', color);
-    rect.setAttribute('opacity', '0.8');
-    rect.setAttribute('class', 'profile-bar');
-    rect.style.cursor = 'pointer';
-    rect.style.transition = 'all 0.2s ease';
-    
-    // Hover effects
-    rect.addEventListener('mouseenter', function(e) {
-      this.setAttribute('opacity', '1');
-      this.setAttribute('stroke', '#000');
-      this.setAttribute('stroke-width', '2');
+    // Draw Auto points
+    const stepX = chartWidth / (autoVals.length - 1);
+    autoVals.forEach((v, i) => {
+      const x = p + i * stepX;
+      const y = h - p - (v / max) * chartHeight;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', x);
+      circle.setAttribute('cy', y);
+      circle.setAttribute('r', '3');
+      circle.setAttribute('fill', autoColor);
+      circle.setAttribute('class', 'profile-point profile-point-auto');
+      circle.style.cursor = 'pointer';
       
-      // Show tooltip
-      const rect = svg.getBoundingClientRect();
-      tooltip.style.left = (e.pageX + 10) + 'px';
-      tooltip.style.top = (e.pageY - 30) + 'px';
-      tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>${profileType === 'arrival' ? 'Arrivals' : 'Departures'}: <strong>${v}</strong>`;
-      tooltip.style.opacity = '1';
-    });
-    
-    rect.addEventListener('mousemove', function(e) {
-      tooltip.style.left = (e.pageX + 10) + 'px';
-      tooltip.style.top = (e.pageY - 30) + 'px';
-    });
-    
-    rect.addEventListener('mouseleave', function() {
-      this.setAttribute('opacity', '0.8');
-      this.removeAttribute('stroke');
-      tooltip.style.opacity = '0';
-    });
-    
-    // Click to highlight
-    rect.addEventListener('click', function() {
-      // Remove highlight from all bars
-      svg.querySelectorAll('.profile-bar').forEach(bar => {
-        bar.setAttribute('opacity', '0.8');
-        bar.style.filter = 'none';
+      // Hover effects
+      circle.addEventListener('mouseenter', function(e) {
+        this.setAttribute('r', '5');
+        const rect = svg.getBoundingClientRect();
+        tooltip.style.left = (e.pageX + 10) + 'px';
+        tooltip.style.top = (e.pageY - 30) + 'px';
+        tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>Auto: <strong>${v.toLocaleString()}</strong>${rideshareVals[i] > 0 ? `<br/>Rideshare: <strong>${rideshareVals[i].toLocaleString()}</strong>` : ''}`;
+        tooltip.style.opacity = '1';
       });
       
-      // Highlight clicked bar
-      this.setAttribute('opacity', '1');
-      this.style.filter = 'brightness(1.2)';
+      circle.addEventListener('mousemove', function(e) {
+        tooltip.style.left = (e.pageX + 10) + 'px';
+        tooltip.style.top = (e.pageY - 30) + 'px';
+      });
+      
+      circle.addEventListener('mouseleave', function() {
+        this.setAttribute('r', '3');
+        tooltip.style.opacity = '0';
+      });
+      
+      svg.appendChild(circle);
     });
+  }
+  
+  // Draw Rideshare line (always draw if we have data, even if some values are 0)
+  if (rideshareVals.length > 0) {
+    console.log('Drawing Rideshare line with', rideshareVals.length, 'values');
+    console.log('Rideshare values:', rideshareVals);
+    const ridesharePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ridesharePath.setAttribute('d', createLinePath(rideshareVals));
+    ridesharePath.setAttribute('fill', 'none');
+    ridesharePath.setAttribute('stroke', rideshareColor);
+    ridesharePath.setAttribute('stroke-width', '2.5');
+    ridesharePath.setAttribute('stroke-dasharray', '5,5');
+    ridesharePath.setAttribute('class', 'profile-line profile-line-rideshare');
+    ridesharePath.style.cursor = 'pointer';
+    svg.appendChild(ridesharePath);
     
-    svg.appendChild(rect);
-  });
+    // Draw Rideshare points
+    const stepX = chartWidth / (rideshareVals.length - 1);
+    rideshareVals.forEach((v, i) => {
+      if (v > 0) {
+        const x = p + i * stepX;
+        const y = h - p - (v / max) * chartHeight;
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x);
+        circle.setAttribute('cy', y);
+        circle.setAttribute('r', '3');
+        circle.setAttribute('fill', rideshareColor);
+        circle.setAttribute('class', 'profile-point profile-point-rideshare');
+        circle.style.cursor = 'pointer';
+        
+        // Hover effects
+        circle.addEventListener('mouseenter', function(e) {
+          this.setAttribute('r', '5');
+          const rect = svg.getBoundingClientRect();
+          tooltip.style.left = (e.pageX + 10) + 'px';
+          tooltip.style.top = (e.pageY - 30) + 'px';
+          tooltip.innerHTML = `<strong>${profiles.timeRanges[i]}</strong><br/>Auto: <strong>${autoVals[i].toLocaleString()}</strong><br/>Rideshare: <strong>${v.toLocaleString()}</strong>`;
+          tooltip.style.opacity = '1';
+        });
+        
+        circle.addEventListener('mousemove', function(e) {
+          tooltip.style.left = (e.pageX + 10) + 'px';
+          tooltip.style.top = (e.pageY - 30) + 'px';
+        });
+        
+        circle.addEventListener('mouseleave', function() {
+          this.setAttribute('r', '3');
+          tooltip.style.opacity = '0';
+        });
+        
+        svg.appendChild(circle);
+      }
+    });
+  }
+  
+  // Add legend
+  const legendY = pTop + 5;
+  // Move legend more to the left for departure chart to avoid overlap
+  const legendX = profileType === 'departure' ? w - pRight - 140 : w - pRight - 10;
+  
+  // Auto legend
+  const autoLegendLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  autoLegendLine.setAttribute('x1', legendX - 60);
+  autoLegendLine.setAttribute('y1', legendY);
+  autoLegendLine.setAttribute('x2', legendX - 40);
+  autoLegendLine.setAttribute('y2', legendY);
+  autoLegendLine.setAttribute('stroke', autoColor);
+  autoLegendLine.setAttribute('stroke-width', '2.5');
+  svg.appendChild(autoLegendLine);
+  
+  const autoLegendText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  autoLegendText.setAttribute('x', legendX - 35);
+  autoLegendText.setAttribute('y', legendY + 4);
+  autoLegendText.setAttribute('fill', '#333');
+  autoLegendText.setAttribute('font-size', '10');
+  autoLegendText.textContent = 'Auto';
+  svg.appendChild(autoLegendText);
+  
+  // Rideshare legend (only if there's rideshare data)
+  if (rideshareVals.length > 0) {
+    const rideshareLegendLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    rideshareLegendLine.setAttribute('x1', legendX - 60);
+    rideshareLegendLine.setAttribute('y1', legendY + 15);
+    rideshareLegendLine.setAttribute('x2', legendX - 40);
+    rideshareLegendLine.setAttribute('y2', legendY + 15);
+    rideshareLegendLine.setAttribute('stroke', rideshareColor);
+    rideshareLegendLine.setAttribute('stroke-width', '2.5');
+    rideshareLegendLine.setAttribute('stroke-dasharray', '5,5');
+    svg.appendChild(rideshareLegendLine);
+    
+    const rideshareLegendText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    rideshareLegendText.setAttribute('x', legendX - 35);
+    rideshareLegendText.setAttribute('y', legendY + 19);
+    rideshareLegendText.setAttribute('fill', '#333');
+    rideshareLegendText.setAttribute('font-size', '10');
+    rideshareLegendText.textContent = 'Rideshare';
+    svg.appendChild(rideshareLegendText);
+  }
   
   // X-axis time labels (show every 3rd hour to avoid crowding)
-  vals.forEach((v, i) => {
-    if (i % 3 === 0 || i === vals.length - 1) {
-      const x = p + i * (chartWidth / vals.length) + barWidth / 2;
-      const timeLabel = document.createElementNS('http://www.w3.org/2000/svg','text');
+  const numPoints = Math.max(autoVals.length, rideshareVals.length);
+  const stepX = chartWidth / (numPoints - 1);
+  for (let i = 0; i < numPoints; i++) {
+    if (i % 3 === 0 || i === numPoints - 1) {
+      const x = p + i * stepX;
+      const timeLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       timeLabel.setAttribute('x', x);
       timeLabel.setAttribute('y', h - p + 12);
       timeLabel.setAttribute('text-anchor', 'middle');
       timeLabel.setAttribute('fill', '#666');
       timeLabel.setAttribute('font-size', '10');
-      timeLabel.textContent = profiles.timeRanges[i].split(' - ')[0];
+      if (profiles.timeRanges && profiles.timeRanges[i]) {
+        timeLabel.textContent = profiles.timeRanges[i].split(' - ')[0];
+      }
       svg.appendChild(timeLabel);
     }
-  });
+  }
 }
 
 // Display traffic flow data (placeholder for traffic-specific metrics)

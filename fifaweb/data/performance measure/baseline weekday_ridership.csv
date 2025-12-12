@@ -1,0 +1,12 @@
+Mode,Number,Boarding
+Local Bus,1,185753
+Express Bus,2,1984
+Commuter Bus,3,15190
+Light Rail,4,42598
+,Red Line(700),33718
+,Green Line (702),4081
+,Purple Line (701),4791
+Cummuter Rail,6,
+BRT,3,828
+,,
+Total,,240353
