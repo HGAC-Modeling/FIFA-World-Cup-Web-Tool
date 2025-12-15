@@ -9,7 +9,7 @@ async function loadCSV(url) {
 }
 
 const MAPS = {
-  model_scenario_1: "https://felt.com/embed/map/Model-Scenario-q4haGh4iRIepMrDl8hUKJA?loc=29.685,-95.411,12.56z",
+  model_scenario_1: "https://felt.com/embed/map/Weekday-Baseline-Scenario-ISglh3tVSYq77SCNvd7ZID?loc=40.402,-111.859,14z",
   baseline_scenario: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
   jun28_beyonce: "https://felt.com/embed/map/Event-3-NRG-Jun-28-Beyonce-Concert-copy-9CS5Yjof2TcyzNbEgkbTF9BA?loc=29.685,-95.411,12.56z",
   oct6_football: "https://felt.com/embed/map/Event4-NRG-Oct-6-2024-Football-Game-copy-MG79CIP7sTmS7yntvbbBYeC?loc=29.685,-95.411,12.56z"
@@ -219,7 +219,7 @@ async function initializeData() {
   try {
     await loadEventData(currentEvent);
     // Load scenario performance CSV for the new UI
-    const scenarioPerf = await loadCSV('data/scenario_route_performance.csv');
+    const scenarioPerf = await loadCSV('data/performance measure/scenario_route_performance.csv');
     // Keep scenario performance rows for filtering
     scenarioPerformanceRows = scenarioPerf || [];
     // Debug logs to help diagnose empty dropdowns
@@ -524,7 +524,7 @@ async function showRouteMap(origin, destination, routeData) {
   
   // Load and display routes from GeoJSON
   try {
-    const response = await fetch('data/OD_routes/unique_priority_routes.geojson');
+    const response = await fetch('data/performance measure/unique_priority_routes.geojson');
     if (!response.ok) {
       throw new Error(`Failed to load GeoJSON: ${response.statusText}`);
     }
@@ -744,9 +744,33 @@ async function showRouteMap(origin, destination, routeData) {
           origin: featureOrigin,
           dest: featureDest
         };
-        // Update origin and destination coordinates from the route
-        originCoords = coordinates[0]; // First coordinate is origin
-        destCoords = coordinates[coordinates.length - 1]; // Last coordinate is destination
+        
+        // Verify the route matches the selected origin and destination
+        // Use route coordinates only if they match the selected locations
+        const originMatches = locationsMatch(featureOrigin, origin);
+        const destMatches = locationsMatch(featureDest, destination);
+        
+        if (originMatches && destMatches) {
+          // Route matches - use route coordinates
+          originCoords = coordinates[0]; // First coordinate is origin
+          destCoords = coordinates[coordinates.length - 1]; // Last coordinate is destination
+          console.log('Using route coordinates for markers:', {
+            origin: origin,
+            originCoords: originCoords,
+            destination: destination,
+            destCoords: destCoords
+          });
+        } else {
+          // Route doesn't match exactly - use fallback coordinates from dropdown selections
+          originCoords = getLocationCoordinates(origin);
+          destCoords = getLocationCoordinates(destination);
+          console.log('Using fallback coordinates for markers:', {
+            origin: origin,
+            originCoords: originCoords,
+            destination: destination,
+            destCoords: destCoords
+          });
+        }
       }
       
       // Style matching routes
@@ -775,26 +799,54 @@ async function showRouteMap(origin, destination, routeData) {
       allRouteLines.push(routeLine);
     });
     
-    // Create origin and destination markers using coordinates from the route
-    originMarker = L.marker(originCoords, {
+    // Create origin and destination markers using coordinates that match the dropdown selections
+    // Verify that coordinates match the selected origin and destination
+    let finalOriginCoords = originCoords;
+    let finalDestCoords = destCoords;
+    
+    // If we have a matching route, verify it matches the dropdown selections
+    if (firstMatchingRoute) {
+      const routeOriginMatches = locationsMatch(firstMatchingRoute.origin, origin);
+      const routeDestMatches = locationsMatch(firstMatchingRoute.dest, destination);
+      
+      if (routeOriginMatches && routeDestMatches) {
+        // Route matches dropdown selections - use route coordinates
+        finalOriginCoords = firstMatchingRoute.coordinates[0];
+        finalDestCoords = firstMatchingRoute.coordinates[firstMatchingRoute.coordinates.length - 1];
+        console.log('Using route coordinates - matches dropdown selections');
+      } else {
+        // Route doesn't match dropdown selections - use fallback coordinates
+        finalOriginCoords = getLocationCoordinates(origin);
+        finalDestCoords = getLocationCoordinates(destination);
+        console.log('Route coordinates don\'t match dropdown - using fallback coordinates');
+      }
+    } else {
+      // No matching route found - use fallback coordinates
+      finalOriginCoords = getLocationCoordinates(origin);
+      finalDestCoords = getLocationCoordinates(destination);
+      console.log('No matching route - using fallback coordinates');
+    }
+    
+    // Create markers with the selected origin/destination names displayed
+    originMarker = L.marker(finalOriginCoords, {
       icon: L.divIcon({
         className: 'custom-marker origin-marker',
-        html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
-        iconSize: [80, 30],
-        iconAnchor: [40, 15]
+        html: `<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">ORIGIN: ${origin}</div>`,
+        iconSize: [Math.max(120, origin.length * 7 + 40), 30],
+        iconAnchor: [Math.max(60, origin.length * 3.5 + 20), 15]
       })
     }).addTo(routeLayer);
     
-    destMarker = L.marker(destCoords, {
+    destMarker = L.marker(finalDestCoords, {
       icon: L.divIcon({
         className: 'custom-marker destination-marker',
-        html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
-        iconSize: [100, 30],
-        iconAnchor: [50, 15]
+        html: `<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">DEST: ${destination}</div>`,
+        iconSize: [Math.max(120, destination.length * 7 + 50), 30],
+        iconAnchor: [Math.max(60, destination.length * 3.5 + 25), 15]
       })
     }).addTo(routeLayer);
     
-    // Add popups with location names
+    // Add popups with location names from dropdown selections
     originMarker.bindPopup(`<strong>Origin:</strong><br>${origin}`);
     destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
     
@@ -815,23 +867,27 @@ async function showRouteMap(origin, destination, routeData) {
       console.log('Successfully displayed', routeLines.length || allRouteLines.length, 'routes on map');
       console.log('Map bounds:', bounds.toBBoxString());
     } else {
-      // If no routes found at all, create markers with fallback coordinates
+      // If no routes found at all, create markers with fallback coordinates matching dropdown selections
       if (!originMarker || !destMarker) {
-        originMarker = L.marker(originCoords, {
+        // Use coordinates that match the dropdown selections
+        const fallbackOriginCoords = getLocationCoordinates(origin);
+        const fallbackDestCoords = getLocationCoordinates(destination);
+        
+        originMarker = L.marker(fallbackOriginCoords, {
           icon: L.divIcon({
             className: 'custom-marker origin-marker',
-            html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
-            iconSize: [80, 30],
-            iconAnchor: [40, 15]
+            html: `<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">ORIGIN: ${origin}</div>`,
+            iconSize: [Math.max(120, origin.length * 7 + 40), 30],
+            iconAnchor: [Math.max(60, origin.length * 3.5 + 20), 15]
           })
         }).addTo(routeLayer);
         
-        destMarker = L.marker(destCoords, {
+        destMarker = L.marker(fallbackDestCoords, {
           icon: L.divIcon({
             className: 'custom-marker destination-marker',
-            html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
-            iconSize: [100, 30],
-            iconAnchor: [50, 15]
+            html: `<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">DEST: ${destination}</div>`,
+            iconSize: [Math.max(120, destination.length * 7 + 50), 30],
+            iconAnchor: [Math.max(60, destination.length * 3.5 + 25), 15]
           })
         }).addTo(routeLayer);
         
@@ -839,8 +895,10 @@ async function showRouteMap(origin, destination, routeData) {
         destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
       }
       
-      // Show a straight line as fallback
-      const routeLine = L.polyline([originCoords, destCoords], {
+      // Show a straight line as fallback using coordinates matching dropdown selections
+      const fallbackOriginCoords = getLocationCoordinates(origin);
+      const fallbackDestCoords = getLocationCoordinates(destination);
+      const routeLine = L.polyline([fallbackOriginCoords, fallbackDestCoords], {
         color: '#2196F3',
         weight: 4,
         opacity: 0.8,
@@ -864,22 +922,25 @@ async function showRouteMap(origin, destination, routeData) {
   } catch (error) {
     console.error('Error loading GeoJSON routes:', error);
     
-    // Create markers with fallback coordinates
-    originMarker = L.marker(originCoords, {
+    // Create markers with fallback coordinates matching dropdown selections
+    const errorOriginCoords = getLocationCoordinates(origin);
+    const errorDestCoords = getLocationCoordinates(destination);
+    
+    originMarker = L.marker(errorOriginCoords, {
       icon: L.divIcon({
         className: 'custom-marker origin-marker',
-        html: '<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">ORIGIN</div>',
-        iconSize: [80, 30],
-        iconAnchor: [40, 15]
+        html: `<div style="background: #4CAF50; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">ORIGIN: ${origin}</div>`,
+        iconSize: [Math.max(120, origin.length * 7 + 40), 30],
+        iconAnchor: [Math.max(60, origin.length * 3.5 + 20), 15]
       })
     }).addTo(routeLayer);
     
-    destMarker = L.marker(destCoords, {
+    destMarker = L.marker(errorDestCoords, {
       icon: L.divIcon({
         className: 'custom-marker destination-marker',
-        html: '<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">DESTINATION</div>',
-        iconSize: [100, 30],
-        iconAnchor: [50, 15]
+        html: `<div style="background: #FF9800; color: white; padding: 8px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); white-space: nowrap;">DEST: ${destination}</div>`,
+        iconSize: [Math.max(120, destination.length * 7 + 50), 30],
+        iconAnchor: [Math.max(60, destination.length * 3.5 + 25), 15]
       })
     }).addTo(routeLayer);
     
@@ -887,7 +948,7 @@ async function showRouteMap(origin, destination, routeData) {
     destMarker.bindPopup(`<strong>Destination:</strong><br>${destination}`);
     
     // Fallback: Draw a line between origin and destination if GeoJSON fails to load
-    const routeLine = L.polyline([originCoords, destCoords], {
+    const routeLine = L.polyline([errorOriginCoords, errorDestCoords], {
       color: '#2196F3',
       weight: 4,
       opacity: 0.8,
