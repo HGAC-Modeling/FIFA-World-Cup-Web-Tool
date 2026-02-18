@@ -8,6 +8,168 @@
   <script src="js/d3.v7.min.js"></script>
   <link rel="stylesheet" href="css/leaflet.css" />
   <script src="js/leaflet.js"></script>
+  <style>
+    /* Performance Measures mega-menu (cascading) */
+    .pm-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tabs .tab.active .pm-container {
+      position: relative;
+    }
+
+    .pm-trigger {
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .pm-trigger:hover,
+    .pm-trigger[aria-expanded="true"] {
+      opacity: 0.8;
+    }
+
+    .tabs .tab.active .pm-trigger {
+      color: inherit;
+    }
+
+    .pm-trigger-icon {
+      font-size: 11px;
+    }
+
+    .pm-breadcrumb {
+      font-size: 12px;
+      color: var(--muted, #666);
+      max-width: 520px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .pm-breadcrumb strong {
+      color: var(--ink, #333);
+    }
+
+    .pm-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      padding: 8px 0;
+      display: none;
+      min-width: 240px;
+      transition: min-width 0.2s ease;
+    }
+
+    .pm-menu.open {
+      display: block;
+    }
+
+    .pm-columns {
+      position: relative;
+      display: block;
+      height: 320px;
+      padding: 4px 0;
+    }
+
+    .pm-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      overflow-y: auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+    }
+
+    .pm-column-main { left: 0; border-right: 1px solid #f0f0f0; }
+    .pm-column-sub { 
+      left: 240px; 
+      border-right: 1px solid #f0f0f0; 
+      display: none;
+    }
+    .pm-column-subsub { 
+      left: 480px; 
+      display: none;
+    }
+    .pm-column-sub.visible { display: block; }
+    .pm-column-subsub.visible { display: block; }
+
+    .pm-column-title {
+      padding: 6px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #999;
+    }
+
+    .pm-item {
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .pm-item:hover,
+    .pm-item.pm-hover {
+      background: #f3f7ef;
+    }
+
+    .pm-item.pm-selected-leaf {
+      background: #2d5016;
+      color: #fff;
+    }
+
+    .pm-item-label {
+      flex: 1;
+    }
+
+    .pm-item-chevron {
+      font-size: 10px;
+      color: #999;
+      margin-left: 8px;
+    }
+
+    .pm-item.has-children .pm-item-chevron {
+      display: inline-block;
+    }
+
+    .pm-item:not(.has-children) .pm-item-chevron {
+      display: none;
+    }
+
+    /* Keyboard focus outline */
+    .pm-item:focus-visible {
+      outline: 2px solid var(--accent, #4A90E2);
+      outline-offset: -2px;
+    }
+
+    /* Ensure menu doesn't overflow viewport horizontally */
+    @media (max-width: 900px) {
+      .pm-menu {
+        min-width: 100%;
+        right: auto;
+      }
+    }
+  </style>
 
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
@@ -24,9 +186,32 @@
       <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
       <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
       
-      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
-      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Scenario</a></div>
-      <div class="tab active"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Performance Measures</a></div>
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a></div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Inputs</a></div>
+      <div class="tab active">
+        <div class="pm-container">
+          <button id="pmTrigger" class="pm-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span>Performance Measures</span>
+            <span class="pm-trigger-icon">▾</span>
+          </button>
+          <div id="pmMenu" class="pm-menu" role="menu" aria-label="Performance Measures menu">
+            <div class="pm-columns">
+              <div class="pm-column pm-column-main">
+                <div class="pm-column-title">Main Category</div>
+                <div id="pmMainList"></div>
+              </div>
+              <div class="pm-column pm-column-sub">
+                <div class="pm-column-title">Subcategory</div>
+                <div id="pmSubList"></div>
+              </div>
+              <div class="pm-column pm-column-subsub">
+                <div class="pm-column-title">Detail</div>
+                <div id="pmSubSubList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
     </div>
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
@@ -36,15 +221,10 @@
     <div class="grid">
       <div class="map-card">
         <div class="map-toolbar">
-        <div>
-            <label for="eventSel">Scenario Name:</label>
-            <select id="eventSel">
-            <option value="model_scenario_1">Weekday Baseline Scenario </option>
-            <option value="baseline_scenario">Weekend Baseline Scenario </option>
-            <option value="jun28_beyonce">Weekday TDM Scenario</option>
-            <option value="oct6_football">Weekday Transit Scenario</option>
-            </select>
-        </div>
+          <div id="pmBreadcrumb" class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrail"></span>
+          </div>
         </div>
 
         <iframe id="mapFrame" class="map" src="https://felt.com/embed/map/Weekday-Baseline-Scenario-ISglh3tVSYq77SCNvd7ZID?loc=40.402,-111.859,14z"></iframe>
@@ -156,5 +336,455 @@
   </footer>
 
   <script src="js/traffic-analysis-summary.js"></script>
+  <script>
+    // Mega-menu style Performance Measures menu (3-level cascade)
+
+    const pmTrigger = document.getElementById('pmTrigger');
+    const pmMenu = document.getElementById('pmMenu');
+    const pmMainList = document.getElementById('pmMainList');
+    const pmSubList = document.getElementById('pmSubList');
+    const pmSubSubList = document.getElementById('pmSubSubList');
+    const pmBreadcrumbTrail = document.getElementById('pmBreadcrumbTrail');
+
+    // Hover intent timer IDs
+    let mainHoverTimer = null;
+    let subHoverTimer = null;
+
+    // Keyboard navigation state
+    let pmOpen = false;
+    let focusedColumn = 'main'; // 'main' | 'sub' | 'subsub'
+    let focusedIndex = { main: 0, sub: 0, subsub: 0 };
+
+    // Hierarchical data structure
+    const PM_TREE = {
+      baseline_weekday: {
+        label: 'Baseline Weekday',
+        children: {
+          baseline_weekday_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekday_wc_trips' },
+          baseline_weekday_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekday_bottlenecks' },
+          baseline_weekday_route_travel: { label: 'Route Travel Time', value: 'baseline_weekday_route_travel' },
+          baseline_weekday_corridor: { label: 'Corridor Volume', value: 'baseline_weekday_corridor' }
+        }
+      },
+      baseline_weekend: {
+        label: 'Baseline Weekend',
+        children: {
+          baseline_weekend_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekend_wc_trips' },
+          baseline_weekend_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekend_bottlenecks' },
+          baseline_weekend_route_travel: { label: 'Route Travel Time', value: 'baseline_weekend_route_travel' },
+          baseline_weekend_corridor: { label: 'Corridor Volume', value: 'baseline_weekend_corridor' }
+        }
+      },
+      incident_scenario: {
+        label: 'Incident Scenario',
+        children: {
+          incident_location_1: {
+            label: 'Location 1',
+            children: {
+              incident_location_1_alternate_routes: {
+                label: 'Alternate Routes',
+                value: 'incident_location_1_alternate_routes'
+              },
+              incident_location_1_snapshot: {
+                label: 'Snapshot of alternate travel time',
+                value: 'incident_location_1_snapshot'
+              }
+            }
+          },
+          incident_location_2: { label: 'Location 2', value: 'incident_location_2' },
+          incident_location_3: { label: 'Location 3', value: 'incident_location_3' },
+          incident_location_n: { label: 'Location n', value: 'incident_location_n' }
+        }
+      },
+      tdm_scenario: {
+        label: 'TDM Scenario',
+        children: {
+          tdm_baseline_weekday_weekend: {
+            label: 'Baseline Weekday & Weekend',
+            value: 'tdm_baseline_weekday_weekend'
+          },
+          tdm_goal_based: {
+            label: 'Goal Based Scenario',
+            value: 'tdm_goal_based'
+          }
+        }
+      },
+      transit_scenario: {
+        label: 'Transit Scenario',
+        children: {
+          transit_scenario: { label: 'Transit Scenario', value: 'transit_scenario' }
+        }
+      },
+      recommendations: {
+        label: 'Recommendations',
+        children: {
+          recommendations: { label: 'Recommendations', value: 'recommendations' }
+        }
+      }
+    };
+
+    function isLeaf(node) {
+      return !!node.value && !node.children;
+    }
+
+    function updateMenuWidth() {
+      const subVisible = pmSubList.children.length > 0 && document.querySelector('.pm-column-sub.visible');
+      const subSubVisible = pmSubSubList.children.length > 0 && document.querySelector('.pm-column-subsub.visible');
+      
+      if (subSubVisible) {
+        pmMenu.style.minWidth = '720px';
+      } else if (subVisible) {
+        pmMenu.style.minWidth = '480px';
+      } else {
+        pmMenu.style.minWidth = '240px';
+      }
+    }
+
+    function openMenu() {
+      pmMenu.classList.add('open');
+      pmTrigger.setAttribute('aria-expanded', 'true');
+      pmOpen = true;
+      renderMainColumn();
+      // Hide sub columns on open
+      document.querySelector('.pm-column-sub').classList.remove('visible');
+      document.querySelector('.pm-column-subsub').classList.remove('visible');
+      clearColumn(pmSubList);
+      clearColumn(pmSubSubList);
+      updateMenuWidth();
+      focusedColumn = 'main';
+      focusedIndex.main = 0;
+    }
+
+    function closeMenu() {
+      pmMenu.classList.remove('open');
+      pmTrigger.setAttribute('aria-expanded', 'false');
+      pmOpen = false;
+      clearColumn(pmSubList);
+      clearColumn(pmSubSubList);
+      document.querySelector('.pm-column-sub').classList.remove('visible');
+      document.querySelector('.pm-column-subsub').classList.remove('visible');
+      updateMenuWidth();
+    }
+
+    function clearColumn(container) {
+      while (container.firstChild) container.removeChild(container.firstChild);
+    }
+
+    function renderMainColumn(selectedKey) {
+      clearColumn(pmMainList);
+      Object.entries(PM_TREE).forEach(([key, node]) => {
+        const hasChildren = node.children && Object.keys(node.children).length > 0;
+        const item = document.createElement('div');
+        item.className = 'pm-item' + (hasChildren ? ' has-children' : '');
+        item.dataset.key = key;
+        item.dataset.level = 'main';
+        item.innerHTML = `<span class="pm-item-label">${node.label}</span>` + (hasChildren ? `<span class="pm-item-chevron">›</span>` : '');
+        if (hasChildren) {
+          item.addEventListener('mouseenter', () => handleMainHover(key));
+          item.addEventListener('mouseleave', () => {
+            if (mainHoverTimer) clearTimeout(mainHoverTimer);
+          });
+        }
+        item.addEventListener('click', () => handleMainClick(key));
+        pmMainList.appendChild(item);
+      });
+      if (selectedKey && PM_TREE[selectedKey]) {
+        handleMainHover(selectedKey);
+      }
+    }
+
+    function renderSubColumn(mainKey, selectedSubKey) {
+      clearColumn(pmSubList);
+      clearColumn(pmSubSubList);
+      document.querySelector('.pm-column-subsub').classList.remove('visible');
+      
+      if (!mainKey || !PM_TREE[mainKey] || !PM_TREE[mainKey].children) {
+        document.querySelector('.pm-column-sub').classList.remove('visible');
+        updateMenuWidth();
+        return;
+      }
+
+      const children = PM_TREE[mainKey].children;
+      const subColumn = document.querySelector('.pm-column-sub');
+      
+      if (Object.keys(children).length === 0) {
+        subColumn.classList.remove('visible');
+        updateMenuWidth();
+        return;
+      }
+
+      Object.entries(children).forEach(([key, node]) => {
+        const hasChildren = node.children && Object.keys(node.children).length > 0;
+        const item = document.createElement('div');
+        item.className = 'pm-item' + (hasChildren ? ' has-children' : '');
+        item.dataset.key = key;
+        item.dataset.mainKey = mainKey;
+        item.dataset.level = 'sub';
+        item.innerHTML = `<span class="pm-item-label">${node.label}</span>` + (hasChildren ? `<span class="pm-item-chevron">›</span>` : '');
+        if (hasChildren) {
+          item.addEventListener('mouseenter', () => handleSubHover(mainKey, key));
+          item.addEventListener('mouseleave', () => {
+            if (subHoverTimer) clearTimeout(subHoverTimer);
+          });
+        }
+        item.addEventListener('click', (e) => handleSubClick(e, mainKey, key));
+        pmSubList.appendChild(item);
+      });
+
+      subColumn.classList.add('visible');
+      updateMenuWidth();
+
+      if (selectedSubKey && children[selectedSubKey]) {
+        handleSubHover(mainKey, selectedSubKey);
+      }
+    }
+
+    function renderSubSubColumn(mainKey, subKey) {
+      clearColumn(pmSubSubList);
+      const subNode = PM_TREE[mainKey]?.children?.[subKey];
+      const subSubColumn = document.querySelector('.pm-column-subsub');
+      
+      if (!subNode || !subNode.children || Object.keys(subNode.children).length === 0) {
+        subSubColumn.classList.remove('visible');
+        updateMenuWidth();
+        return;
+      }
+
+      Object.entries(subNode.children).forEach(([key, node]) => {
+        const item = document.createElement('div');
+        item.className = 'pm-item';
+        item.dataset.key = key;
+        item.dataset.mainKey = mainKey;
+        item.dataset.subKey = subKey;
+        item.dataset.level = 'subsub';
+        item.innerHTML = `<span class="pm-item-label">${node.label}</span>`;
+        item.addEventListener('click', () => handleLeafSelection(mainKey, subKey, key));
+        pmSubSubList.appendChild(item);
+      });
+
+      subSubColumn.classList.add('visible');
+      updateMenuWidth();
+    }
+
+    function handleMainHover(mainKey) {
+      if (mainHoverTimer) clearTimeout(mainHoverTimer);
+      mainHoverTimer = setTimeout(() => {
+        const node = PM_TREE[mainKey];
+        if (node && node.children && Object.keys(node.children).length > 0) {
+          renderSubColumn(mainKey);
+          updateBreadcrumb({ mainKey });
+        }
+      }, 150);
+    }
+
+    function handleMainClick(mainKey) {
+      // Non-leaf: only expand / keep submenu open if it has children
+      const node = PM_TREE[mainKey];
+      if (node && node.children && Object.keys(node.children).length > 0) {
+        renderSubColumn(mainKey);
+        updateBreadcrumb({ mainKey });
+      }
+    }
+
+    function handleSubHover(mainKey, subKey) {
+      if (subHoverTimer) clearTimeout(subHoverTimer);
+      subHoverTimer = setTimeout(() => {
+        const node = PM_TREE[mainKey]?.children?.[subKey];
+        if (node && node.children && Object.keys(node.children).length > 0) {
+          renderSubSubColumn(mainKey, subKey);
+        } else {
+          clearColumn(pmSubSubList);
+          document.querySelector('.pm-column-subsub').classList.remove('visible');
+          updateMenuWidth();
+        }
+        updateBreadcrumb({ mainKey, subKey });
+      }, 150);
+    }
+
+    function handleSubClick(event, mainKey, subKey) {
+      const node = PM_TREE[mainKey]?.children?.[subKey];
+      if (node && node.children && Object.keys(node.children).length > 0) {
+        // Non-leaf, just expand third column
+        renderSubSubColumn(mainKey, subKey);
+        updateBreadcrumb({ mainKey, subKey });
+        event.stopPropagation();
+        return;
+      }
+      // Leaf node at second level
+      handleLeafSelection(mainKey, subKey, null);
+    }
+
+    function handleLeafSelection(mainKey, subKey, subSubKey) {
+      const mainNode = PM_TREE[mainKey];
+      const subNode = subKey ? mainNode.children[subKey] : null;
+      const leafNode = subSubKey
+        ? mainNode.children[subKey].children[subSubKey]
+        : subNode;
+
+      if (!leafNode || !leafNode.value) return;
+
+      // Update breadcrumb
+      updateBreadcrumb({ mainKey, subKey, subSubKey });
+
+      // Visually mark selected leaf
+      document
+        .querySelectorAll('.pm-item.pm-selected-leaf')
+        .forEach(el => el.classList.remove('pm-selected-leaf'));
+
+      let selector = `.pm-item[data-key="${leafNode.value}"]`;
+      if (subSubKey) {
+        selector = `.pm-item[data-key="${subSubKey}"]`;
+      }
+      const leafEl = pmMenu.querySelector(selector);
+      if (leafEl) leafEl.classList.add('pm-selected-leaf');
+
+      // Trigger navigation / rendering
+      handlePerformanceMeasureChange(leafNode.value);
+      closeMenu();
+    }
+
+    function updateBreadcrumb({ mainKey, subKey, subSubKey }) {
+      const parts = [];
+      if (mainKey && PM_TREE[mainKey]) {
+        parts.push(PM_TREE[mainKey].label);
+      }
+      if (subKey && PM_TREE[mainKey]?.children?.[subKey]) {
+        parts.push(PM_TREE[mainKey].children[subKey].label);
+      }
+      if (subSubKey && PM_TREE[mainKey]?.children?.[subKey]?.children?.[subSubKey]) {
+        parts.push(PM_TREE[mainKey].children[subKey].children[subSubKey].label);
+      }
+      pmBreadcrumbTrail.textContent = parts.length ? ' / ' + parts.join(' / ') : '';
+    }
+
+    pmTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (pmOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!pmOpen) return;
+      if (!pmMenu.contains(e.target) && e.target !== pmTrigger && !pmTrigger.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Hide sub columns when mouse leaves menu area
+    pmMenu.addEventListener('mouseleave', () => {
+      if (mainHoverTimer) clearTimeout(mainHoverTimer);
+      if (subHoverTimer) clearTimeout(subHoverTimer);
+      // Keep columns visible while mouse is in menu - only hide on actual leave
+    });
+
+    // Close on ESC and basic keyboard navigation shell
+    document.addEventListener('keydown', (e) => {
+      if (!pmOpen) return;
+      if (e.key === 'Escape') {
+        closeMenu();
+        pmTrigger.focus();
+      }
+    });
+
+    // Function to handle performance measure selection (integrate with existing JS)
+    function handlePerformanceMeasureChange(value) {
+      // Map values to existing scenarios / data
+      const valueMap = {
+        'baseline_weekday_wc_trips': 'model_scenario_1',
+        'baseline_weekday_bottlenecks': 'model_scenario_1',
+        'baseline_weekday_route_travel': 'model_scenario_1',
+        'baseline_weekday_corridor': 'model_scenario_1',
+        'baseline_weekend_wc_trips': 'baseline_scenario',
+        'baseline_weekend_bottlenecks': 'baseline_scenario',
+        'baseline_weekend_route_travel': 'baseline_scenario',
+        'baseline_weekend_corridor': 'baseline_scenario',
+        'incident_location_1_alternate_routes': 'model_scenario_1',
+        'incident_location_1_snapshot': 'model_scenario_1',
+        'incident_location_2': 'model_scenario_1',
+        'incident_location_3': 'model_scenario_1',
+        'incident_location_n': 'model_scenario_1',
+        'tdm_baseline_weekday_weekend': 'model_scenario_1',
+        'tdm_goal_based': 'jun28_beyonce',
+        'transit_scenario': 'oct6_football',
+        'recommendations': 'model_scenario_1'
+      };
+
+      const mappedValue = valueMap[value] || value;
+      const mapFrame = document.getElementById('mapFrame');
+      const routeResults = document.getElementById('routeResults');
+
+      const MAPS = {
+        model_scenario_1: "https://felt.com/embed/map/Weekday-Baseline-Scenario-ISglh3tVSYq77SCNvd7ZID?loc=40.402,-111.859,14z",
+        baseline_scenario: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
+        jun28_beyonce: "https://felt.com/embed/map/Event-3-NRG-Jun-28-Beyonce-Concert-copy-9CS5Yjof2TcyzNbEgkbTF9BA?loc=29.685,-95.411,12.56z",
+        oct6_football: "https://felt.com/embed/map/Event4-NRG-Oct-6-2024-Football-Game-copy-MG79CIP7sTmS7yntvbbBYeC?loc=29.685,-95.411,12.56z"
+      };
+
+      if (MAPS[mappedValue] && mapFrame) {
+        mapFrame.src = MAPS[mappedValue];
+      }
+
+      if (typeof loadEventData === 'function') {
+        if (routeResults) {
+          routeResults.innerHTML = '<div style="padding: 30px; text-align: center;">Loading data...</div>';
+        }
+        loadEventData(mappedValue)
+          .then(() => {
+            if (typeof populateSelectors === 'function') populateSelectors();
+            if (typeof renderFilteredResults === 'function') renderFilteredResults();
+            if (typeof drawProfileChart === 'function') {
+              drawProfileChart('arrivalChart', 'arrival', 'var(--good)');
+              drawProfileChart('departureChart', 'departure', 'var(--med)');
+            }
+            if (typeof displayTrafficFlowData === 'function') displayTrafficFlowData();
+            if (typeof displayRidershipTable === 'function') displayRidershipTable();
+          })
+          .catch(error => {
+            console.error('Error loading event data:', error);
+            if (routeResults) {
+              routeResults.innerHTML = '<div style="padding: 30px; text-align: center; color: red;">Error loading data</div>';
+            }
+          });
+      }
+    }
+
+    // Initial render of main column when page loads so hover works immediately
+    renderMainColumn();
+
+    // Handle query parameter from other pages
+    const urlParams = new URLSearchParams(window.location.search);
+    const pmValue = urlParams.get('pm');
+    if (pmValue) {
+      // Find the item in PM_TREE and auto-select it
+      for (const [mainKey, mainNode] of Object.entries(PM_TREE)) {
+        if (mainNode.children) {
+          for (const [subKey, subNode] of Object.entries(mainNode.children)) {
+            if (subNode.value === pmValue) {
+              // Found at second level
+              setTimeout(() => {
+                handleLeafSelection(mainKey, subKey, null);
+              }, 100);
+              break;
+            }
+            if (subNode.children) {
+              for (const [subSubKey, subSubNode] of Object.entries(subNode.children)) {
+                if (subSubNode.value === pmValue) {
+                  // Found at third level
+                  setTimeout(() => {
+                    handleLeafSelection(mainKey, subKey, subSubKey);
+                  }, 100);
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
 </body>
 </html>

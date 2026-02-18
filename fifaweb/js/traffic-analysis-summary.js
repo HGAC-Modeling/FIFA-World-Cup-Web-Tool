@@ -16,7 +16,6 @@ const MAPS = {
 };
 
 // Initialize DOM elements
-const sel = document.getElementById('eventSel');
 const mapFrame = document.getElementById('mapFrame');
 // Removed buffer controls
 // New controls for OD/hour
@@ -31,34 +30,8 @@ const mapContainer = document.getElementById('mapContainer');
 let leafletMap = null;
 let routeLayer = null;
 
-// Event listeners
-sel.addEventListener('change', async () => { 
-  mapFrame.src = MAPS[sel.value]; 
-  
-  // Load data for new event and update chord diagram
-  currentEvent = sel.value;
-  // Loading UI for results area
-  if (routeResults) routeResults.innerHTML = '<div style="padding: 30px; text-align: center;">Loading data...</div>';
-  
-  try {
-    await loadEventData(currentEvent);
-    populateSelectors();
-    renderFilteredResults();
-
-    // Update arrival and departure charts (kept)
-    drawProfileChart('arrivalChart', 'arrival', 'var(--good)');
-    drawProfileChart('departureChart', 'departure', 'var(--med)');
-    
-    // Update traffic flow data
-    displayTrafficFlowData();
-    
-    // Load and display ridership table if available
-    displayRidershipTable();
-  } catch (error) {
-    console.error('Error loading event data:', error);
-    if (routeResults) routeResults.innerHTML = '<div style="padding: 30px; text-align: center; color: red;">Error loading data</div>';
-  }
-});
+// Note: Performance Measures dropdown handling is now in traffic-analysis-summary.html
+// Using two-level dropdown system (mainCategorySelect -> subcategorySelect)
 
 // Buffer slider removed
 
