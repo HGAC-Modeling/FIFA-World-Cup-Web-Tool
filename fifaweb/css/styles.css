@@ -25,6 +25,14 @@ header{background:var(--bg);color:#fff;display:flex;align-items:center;justify-c
 main{padding:20px}
 .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
 .map-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;height:1350px}
+
+/* WC Trips Flow Patterns: full-width layout, fill viewport */
+.pm-wc-flow-panel{grid-column:1/-1;height:auto;min-height:calc(100vh - 180px);flex:1 1 auto}
+.pm-wc-flow-panel .map-toolbar{flex-shrink:0}
+.pm-wc-flow-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:20px;padding:20px;flex:1;min-height:400px}
+.pm-wc-flow-cell{min-height:0;background:#f9fafb;border-radius:var(--radius);border:1px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.pm-wc-flow-cell img{width:100%;height:100%;object-fit:contain;display:block}
+
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
 iframe.map{flex:1;border:0}
 

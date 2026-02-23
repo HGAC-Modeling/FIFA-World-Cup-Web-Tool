@@ -219,7 +219,41 @@
 
   <main>
     <div class="grid">
-      <div class="map-card">
+      <!-- Performance measure: Baseline Weekday → WC Trips Flow Patterns: show 4 images -->
+      <div id="pmWcTripFlowImages" class="map-card pm-wc-flow-panel" style="display: none;">
+        <div class="map-toolbar">
+          <div id="pmBreadcrumbWc" class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrailWc"></span>
+          </div>
+        </div>
+        <div class="pm-wc-flow-grid">
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_ingress.png" alt="Traffic Flow Pattern of WC Event Trips: Ingress" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_egress.png" alt="Traffic Flow Pattern of WC Event Trips: Egress" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_fan_ingress.png" alt="Traffic Flow Pattern of Fan Fest Trips: Ingress" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_fan_egress.png" alt="Traffic Flow Pattern of Fan Fest Trips: Egress" /></div>
+        </div>
+      </div>
+
+      <!-- Performance measure: Baseline Weekday → Route Travel Time: show images -->
+      <div id="pmRouteTravelImages" class="map-card pm-wc-flow-panel" style="display: none;">
+        <div class="map-toolbar">
+          <div class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrailRouteTravel"></span>
+          </div>
+        </div>
+        <div class="pm-wc-flow-grid">
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/1.png" alt="Route Travel Time 1" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/2.png" alt="Route Travel Time 2" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/3.png" alt="Route Travel Time 3" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/4.png" alt="Route Travel Time 4" /></div>
+          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/5.png" alt="Route Travel Time 4" /></div>
+        </div>
+      </div>
+
+      <!-- Default content: map, charts, route selectors -->
+      <div id="pmDefaultContent" class="map-card">
         <div class="map-toolbar">
           <div id="pmBreadcrumb" class="pm-breadcrumb">
             <strong>Performance Measures</strong>
@@ -242,7 +276,7 @@
         </div>
       </div>
 
-      <div class="stack">
+      <div class="stack" id="pmDefaultStack">
         <div class="card">
           <div class="hd">Hourly Travel Time Reliability for Key Routes</div>
           <div class="bd">
@@ -692,6 +726,26 @@
 
     // Function to handle performance measure selection (integrate with existing JS)
     function handlePerformanceMeasureChange(value) {
+      const pmWcTripFlowImages = document.getElementById('pmWcTripFlowImages');
+      const pmRouteTravelImages = document.getElementById('pmRouteTravelImages');
+      const pmDefaultContent = document.getElementById('pmDefaultContent');
+      const pmDefaultStack = document.getElementById('pmDefaultStack');
+      const pmBreadcrumbTrailWc = document.getElementById('pmBreadcrumbTrailWc');
+      const pmBreadcrumbTrailRouteTravel = document.getElementById('pmBreadcrumbTrailRouteTravel');
+
+      const isWcTripFlow = value === 'baseline_weekday_wc_trips';
+      const isRouteTravel = value === 'baseline_weekday_route_travel';
+      const isImagePanel = isWcTripFlow || isRouteTravel;
+
+      if (pmWcTripFlowImages) pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
+      if (pmRouteTravelImages) pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
+      if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';
+      if (pmDefaultStack) pmDefaultStack.style.display = isImagePanel ? 'none' : 'block';
+      if (pmBreadcrumbTrailWc) pmBreadcrumbTrailWc.textContent = isWcTripFlow ? ' / Baseline Weekday / WC Trips Flow Patterns' : '';
+      if (pmBreadcrumbTrailRouteTravel) pmBreadcrumbTrailRouteTravel.textContent = isRouteTravel ? ' / Baseline Weekday / Route Travel Time' : '';
+
+      if (isImagePanel) return;
+
       // Map values to existing scenarios / data
       const valueMap = {
         'baseline_weekday_wc_trips': 'model_scenario_1',
