@@ -252,6 +252,39 @@
         </div>
       </div>
 
+      <!-- Performance measure: Baseline Weekday → Bottlenecks – Typical and Game Day -->
+      <div id="pmBottlenecks" class="map-card pm-wc-flow-panel" style="display: none;">
+        <div class="map-toolbar">
+          <div class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrailBottlenecks"></span>
+          </div>
+        </div>
+        <div id="pmBottlenecksKeyMapView" class="pm-bottlenecks-key-view">
+          <div class="pm-bottlenecks-key-map-wrap">
+            <img src="data/baseline_weekday/bottlenecks/key map.png" alt="Bottlenecks key map" class="pm-bottlenecks-key-img" />
+          </div>
+          <div class="pm-bottlenecks-routes">
+            <h3 class="pm-bottlenecks-routes-title">Route names</h3>
+            <ul class="pm-bottlenecks-route-list" id="pmBottlenecksRouteList">
+              <li><button type="button" class="pm-route-btn" data-route="1">1. I-610 West Loop (I-69 to S Post Oak Rd)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop (S Post Oak Rd to Kirby Dr)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="3">3. I-610 South Loop (Kirby Dr to Scott St)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="4">4. SH 288 (I-610 South Loop to I-69)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="5">5. I-610 West Loop (I-69 to Woodway Dr)</button></li>
+            </ul>
+          </div>
+        </div>
+        <div id="pmBottlenecksRouteDetailView" class="pm-bottlenecks-detail-view" style="display: none;">
+          <button type="button" class="pm-bottlenecks-back-btn" id="pmBottlenecksBackBtn">← Back to route list</button>
+          <div class="pm-bottlenecks-detail-grid" id="pmBottlenecksDetailGrid">
+            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgA" src="" alt="" /></div>
+            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgB" src="" alt="" /></div>
+            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgC" src="" alt="" /></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Default content: map, charts, route selectors -->
       <div id="pmDefaultContent" class="map-card">
         <div class="map-toolbar">
@@ -432,28 +465,28 @@
       },
       tdm_scenario: {
         label: 'TDM Scenario',
-        children: {
-          tdm_baseline_weekday_weekend: {
-            label: 'Baseline Weekday & Weekend',
-            value: 'tdm_baseline_weekday_weekend'
-          },
-          tdm_goal_based: {
-            label: 'Goal Based Scenario',
-            value: 'tdm_goal_based'
-          }
-        }
+        // children: {
+        //   tdm_baseline_weekday_weekend: {
+        //     label: 'Baseline Weekday & Weekend',
+        //     value: 'tdm_baseline_weekday_weekend'
+        //   },
+        //   tdm_goal_based: {
+        //     label: 'Goal Based Scenario',
+        //     value: 'tdm_goal_based'
+        //   }
+        // }
       },
       transit_scenario: {
         label: 'Transit Scenario',
-        children: {
-          transit_scenario: { label: 'Transit Scenario', value: 'transit_scenario' }
-        }
+        // children: {
+        //   transit_scenario: { label: 'Transit Scenario', value: 'transit_scenario' }
+        // }
       },
       recommendations: {
         label: 'Recommendations',
-        children: {
-          recommendations: { label: 'Recommendations', value: 'recommendations' }
-        }
+        // children: {
+        //   recommendations: { label: 'Recommendations', value: 'recommendations' }
+        // }
       }
     };
 
@@ -728,21 +761,34 @@
     function handlePerformanceMeasureChange(value) {
       const pmWcTripFlowImages = document.getElementById('pmWcTripFlowImages');
       const pmRouteTravelImages = document.getElementById('pmRouteTravelImages');
+      const pmBottlenecks = document.getElementById('pmBottlenecks');
       const pmDefaultContent = document.getElementById('pmDefaultContent');
       const pmDefaultStack = document.getElementById('pmDefaultStack');
       const pmBreadcrumbTrailWc = document.getElementById('pmBreadcrumbTrailWc');
       const pmBreadcrumbTrailRouteTravel = document.getElementById('pmBreadcrumbTrailRouteTravel');
+      const pmBreadcrumbTrailBottlenecks = document.getElementById('pmBreadcrumbTrailBottlenecks');
 
       const isWcTripFlow = value === 'baseline_weekday_wc_trips';
       const isRouteTravel = value === 'baseline_weekday_route_travel';
-      const isImagePanel = isWcTripFlow || isRouteTravel;
+      const isBottlenecks = value === 'baseline_weekday_bottlenecks';
+      const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks;
 
       if (pmWcTripFlowImages) pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
       if (pmRouteTravelImages) pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
+      if (pmBottlenecks) {
+        pmBottlenecks.style.display = isBottlenecks ? 'block' : 'none';
+        if (isBottlenecks) {
+          const keyView = document.getElementById('pmBottlenecksKeyMapView');
+          const detailView = document.getElementById('pmBottlenecksRouteDetailView');
+          if (keyView) keyView.style.display = '';
+          if (detailView) detailView.style.display = 'none';
+        }
+      }
       if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';
       if (pmDefaultStack) pmDefaultStack.style.display = isImagePanel ? 'none' : 'block';
       if (pmBreadcrumbTrailWc) pmBreadcrumbTrailWc.textContent = isWcTripFlow ? ' / Baseline Weekday / WC Trips Flow Patterns' : '';
       if (pmBreadcrumbTrailRouteTravel) pmBreadcrumbTrailRouteTravel.textContent = isRouteTravel ? ' / Baseline Weekday / Route Travel Time' : '';
+      if (pmBreadcrumbTrailBottlenecks) pmBreadcrumbTrailBottlenecks.textContent = isBottlenecks ? ' / Baseline Weekday / Bottlenecks – Typical and Game Day' : '';
 
       if (isImagePanel) return;
 
@@ -808,6 +854,33 @@
 
     // Initial render of main column when page loads so hover works immediately
     renderMainColumn();
+
+    // Bottlenecks: route list click → show 3 images; Back → show key map + list
+    const bottlenecksBase = 'data/baseline_weekday/bottlenecks/';
+    document.getElementById('pmBottlenecksRouteList')?.addEventListener('click', function(e) {
+      const btn = e.target.closest('.pm-route-btn');
+      if (!btn) return;
+      const routeNum = btn.getAttribute('data-route');
+      if (!routeNum) return;
+      const keyView = document.getElementById('pmBottlenecksKeyMapView');
+      const detailView = document.getElementById('pmBottlenecksRouteDetailView');
+      const imgA = document.getElementById('pmBottlenecksImgA');
+      const imgB = document.getElementById('pmBottlenecksImgB');
+      const imgC = document.getElementById('pmBottlenecksImgC');
+      const routeLabel = btn.textContent.trim();
+      if (keyView) keyView.style.display = 'none';
+      if (detailView) detailView.style.display = '';
+      const prefix = bottlenecksBase + 'Route ' + routeNum + '_';
+      if (imgA) { imgA.src = prefix + 'a.png'; imgA.alt = routeLabel + ' (a)'; }
+      if (imgB) { imgB.src = prefix + 'b.png'; imgB.alt = routeLabel + ' (b)'; }
+      if (imgC) { imgC.src = prefix + 'c.png'; imgC.alt = routeLabel + ' (c)'; }
+    });
+    document.getElementById('pmBottlenecksBackBtn')?.addEventListener('click', function() {
+      const keyView = document.getElementById('pmBottlenecksKeyMapView');
+      const detailView = document.getElementById('pmBottlenecksRouteDetailView');
+      if (keyView) keyView.style.display = '';
+      if (detailView) detailView.style.display = 'none';
+    });
 
     // Handle query parameter from other pages
     const urlParams = new URLSearchParams(window.location.search);
