@@ -285,6 +285,56 @@
         </div>
       </div>
 
+      <!-- Performance measure: Baseline Weekday → Corridor Volume -->
+      <div id="pmCorridorVolume" class="map-card pm-wc-flow-panel" style="display: none;">
+        <div class="map-toolbar">
+          <div class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrailCorridor"></span>
+          </div>
+        </div>
+        <div id="pmCorridorKeyMapView" class="pm-bottlenecks-key-view">
+          <div class="pm-bottlenecks-key-map-wrap">
+            <img src="data/baseline_weekday/corridor_volume/key map.png" alt="Corridor volume key map" class="pm-bottlenecks-key-img" />
+          </div>
+          <div class="pm-bottlenecks-routes">
+            <h3 class="pm-bottlenecks-routes-title">Corridor names</h3>
+            <ul class="pm-bottlenecks-route-list" id="pmCorridorRouteList">
+              <li><button type="button" class="pm-route-btn" data-route="1">1. Main St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop Frontage Rd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="3">3. Buffalo Speedway</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="4">4. Kirby Dr</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="5">5. Fannin St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="6">6. Almeda Road</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="7">7. Greenbriar Dr</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="8">8. Cambridge St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="9">9. Old Spanish Trl</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="10">10. W Bellfort Ave</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="11">11. N Braeswood Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="12">12. S Braeswood Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="13">13. Bellaire Blvd/ W Holcombe Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="14">14. Holcombe Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="15">15. Harrisburg Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="16">16. Hirsch Rd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="17">17. Scott St/York St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="18">18. Elysian St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="19">19. Emancipation Ave</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="20">20. Texas Ave</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="21">21. Congress St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="22">22. Chartres St</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="23">23. Caroline St</button></li>
+            </ul>
+          </div>
+        </div>
+        <div id="pmCorridorDetailView" class="pm-bottlenecks-detail-view" style="display: none;">
+          <button type="button" class="pm-bottlenecks-back-btn" id="pmCorridorBackBtn">← Back to corridor list</button>
+          <div class="pm-bottlenecks-detail-grid" id="pmCorridorDetailGrid">
+            <div class="pm-wc-flow-cell"><img id="pmCorridorImgA" src="" alt="" /></div>
+            <div class="pm-wc-flow-cell"><img id="pmCorridorImgB" src="" alt="" /></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Default content: map, charts, route selectors -->
       <div id="pmDefaultContent" class="map-card">
         <div class="map-toolbar">
@@ -762,16 +812,19 @@
       const pmWcTripFlowImages = document.getElementById('pmWcTripFlowImages');
       const pmRouteTravelImages = document.getElementById('pmRouteTravelImages');
       const pmBottlenecks = document.getElementById('pmBottlenecks');
+      const pmCorridorVolume = document.getElementById('pmCorridorVolume');
       const pmDefaultContent = document.getElementById('pmDefaultContent');
       const pmDefaultStack = document.getElementById('pmDefaultStack');
       const pmBreadcrumbTrailWc = document.getElementById('pmBreadcrumbTrailWc');
       const pmBreadcrumbTrailRouteTravel = document.getElementById('pmBreadcrumbTrailRouteTravel');
       const pmBreadcrumbTrailBottlenecks = document.getElementById('pmBreadcrumbTrailBottlenecks');
+      const pmBreadcrumbTrailCorridor = document.getElementById('pmBreadcrumbTrailCorridor');
 
       const isWcTripFlow = value === 'baseline_weekday_wc_trips';
       const isRouteTravel = value === 'baseline_weekday_route_travel';
       const isBottlenecks = value === 'baseline_weekday_bottlenecks';
-      const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks;
+      const isCorridorVolume = value === 'baseline_weekday_corridor';
+      const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks || isCorridorVolume;
 
       if (pmWcTripFlowImages) pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
       if (pmRouteTravelImages) pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
@@ -784,11 +837,21 @@
           if (detailView) detailView.style.display = 'none';
         }
       }
+      if (pmCorridorVolume) {
+        pmCorridorVolume.style.display = isCorridorVolume ? 'block' : 'none';
+        if (isCorridorVolume) {
+          const keyView = document.getElementById('pmCorridorKeyMapView');
+          const detailView = document.getElementById('pmCorridorDetailView');
+          if (keyView) keyView.style.display = '';
+          if (detailView) detailView.style.display = 'none';
+        }
+      }
       if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';
       if (pmDefaultStack) pmDefaultStack.style.display = isImagePanel ? 'none' : 'block';
       if (pmBreadcrumbTrailWc) pmBreadcrumbTrailWc.textContent = isWcTripFlow ? ' / Baseline Weekday / WC Trips Flow Patterns' : '';
       if (pmBreadcrumbTrailRouteTravel) pmBreadcrumbTrailRouteTravel.textContent = isRouteTravel ? ' / Baseline Weekday / Route Travel Time' : '';
       if (pmBreadcrumbTrailBottlenecks) pmBreadcrumbTrailBottlenecks.textContent = isBottlenecks ? ' / Baseline Weekday / Bottlenecks – Typical and Game Day' : '';
+      if (pmBreadcrumbTrailCorridor) pmBreadcrumbTrailCorridor.textContent = isCorridorVolume ? ' / Baseline Weekday / Corridor Volume' : '';
 
       if (isImagePanel) return;
 
@@ -878,6 +941,31 @@
     document.getElementById('pmBottlenecksBackBtn')?.addEventListener('click', function() {
       const keyView = document.getElementById('pmBottlenecksKeyMapView');
       const detailView = document.getElementById('pmBottlenecksRouteDetailView');
+      if (keyView) keyView.style.display = '';
+      if (detailView) detailView.style.display = 'none';
+    });
+
+    // Corridor Volume: corridor list click → show 2 images; Back → show key map + list
+    const corridorBase = 'data/baseline_weekday/corridor_volume/';
+    document.getElementById('pmCorridorRouteList')?.addEventListener('click', function(e) {
+      const btn = e.target.closest('.pm-route-btn');
+      if (!btn) return;
+      const routeNum = btn.getAttribute('data-route');
+      if (!routeNum) return;
+      const keyView = document.getElementById('pmCorridorKeyMapView');
+      const detailView = document.getElementById('pmCorridorDetailView');
+      const imgA = document.getElementById('pmCorridorImgA');
+      const imgB = document.getElementById('pmCorridorImgB');
+      const routeLabel = btn.textContent.trim();
+      if (keyView) keyView.style.display = 'none';
+      if (detailView) detailView.style.display = '';
+      const prefix = corridorBase + 'Route ' + routeNum + '_';
+      if (imgA) { imgA.src = prefix + 'a.png'; imgA.alt = routeLabel + ' (a)'; }
+      if (imgB) { imgB.src = prefix + 'b.png'; imgB.alt = routeLabel + ' (b)'; }
+    });
+    document.getElementById('pmCorridorBackBtn')?.addEventListener('click', function() {
+      const keyView = document.getElementById('pmCorridorKeyMapView');
+      const detailView = document.getElementById('pmCorridorDetailView');
       if (keyView) keyView.style.display = '';
       if (detailView) detailView.style.display = 'none';
     });
