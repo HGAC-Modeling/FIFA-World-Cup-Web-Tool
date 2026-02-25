@@ -335,6 +335,23 @@
         </div>
       </div>
 
+      <!-- Performance measure: Incident Scenarios – show 3 images per scenario -->
+      <div id="pmIncidentImages" class="map-card pm-wc-flow-panel" style="display: none;">
+        <div class="map-toolbar">
+          <div class="pm-breadcrumb">
+            <strong>Performance Measures</strong>
+            <span id="pmBreadcrumbTrailIncident"></span>
+          </div>
+        </div>
+        <div class="pm-bottlenecks-detail-view">
+          <div class="pm-bottlenecks-detail-grid">
+            <div class="pm-wc-flow-cell"><img id="pmIncidentImgA" src="" alt="" /></div>
+            <div class="pm-wc-flow-cell"><img id="pmIncidentImgB" src="" alt="" /></div>
+            <div class="pm-wc-flow-cell"><img id="pmIncidentImgC" src="" alt="" /></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Default content: map, charts, route selectors -->
       <div id="pmDefaultContent" class="map-card">
         <div class="map-toolbar">
@@ -508,9 +525,9 @@
           //     }
           //   }
           // },
-          incident_location_1: { label: 'Incident Scenario 1', value: 'incident_location_2' },
-          incident_location_2: { label: 'Incident Scenario 2', value: 'incident_location_2' },
-          incident_location_3: { label: 'Incident Scenario 3', value: 'incident_location_3' }
+          incident_location_1: { label: 'Incident Scenario 1', value: 'incident_scenario_1' },
+          incident_location_2: { label: 'Incident Scenario 2', value: 'incident_scenario_2' },
+          incident_location_3: { label: 'Incident Scenario 3', value: 'incident_scenario_3' }
         }
       },
       tdm_scenario: {
@@ -813,18 +830,24 @@
       const pmRouteTravelImages = document.getElementById('pmRouteTravelImages');
       const pmBottlenecks = document.getElementById('pmBottlenecks');
       const pmCorridorVolume = document.getElementById('pmCorridorVolume');
+      const pmIncidentImages = document.getElementById('pmIncidentImages');
       const pmDefaultContent = document.getElementById('pmDefaultContent');
       const pmDefaultStack = document.getElementById('pmDefaultStack');
       const pmBreadcrumbTrailWc = document.getElementById('pmBreadcrumbTrailWc');
       const pmBreadcrumbTrailRouteTravel = document.getElementById('pmBreadcrumbTrailRouteTravel');
       const pmBreadcrumbTrailBottlenecks = document.getElementById('pmBreadcrumbTrailBottlenecks');
       const pmBreadcrumbTrailCorridor = document.getElementById('pmBreadcrumbTrailCorridor');
+      const pmBreadcrumbTrailIncident = document.getElementById('pmBreadcrumbTrailIncident');
 
       const isWcTripFlow = value === 'baseline_weekday_wc_trips';
       const isRouteTravel = value === 'baseline_weekday_route_travel';
       const isBottlenecks = value === 'baseline_weekday_bottlenecks';
       const isCorridorVolume = value === 'baseline_weekday_corridor';
-      const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks || isCorridorVolume;
+      const isIncidentScenario =
+        value === 'incident_scenario_1' ||
+        value === 'incident_scenario_2' ||
+        value === 'incident_scenario_3';
+      const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks || isCorridorVolume || isIncidentScenario;
 
       if (pmWcTripFlowImages) pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
       if (pmRouteTravelImages) pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
@@ -846,12 +869,37 @@
           if (detailView) detailView.style.display = 'none';
         }
       }
+      if (pmIncidentImages) {
+        pmIncidentImages.style.display = isIncidentScenario ? 'block' : 'none';
+        if (isIncidentScenario) {
+          const imgA = document.getElementById('pmIncidentImgA');
+          const imgB = document.getElementById('pmIncidentImgB');
+          const imgC = document.getElementById('pmIncidentImgC');
+          let scenarioNum = '1';
+          if (value === 'incident_scenario_2') scenarioNum = '2';
+          else if (value === 'incident_scenario_3') scenarioNum = '3';
+          const base = 'data/incident_scenario/incident_scenario_' + scenarioNum + '/incident_' + scenarioNum;
+          if (imgA) { imgA.src = base + 'a.png'; imgA.alt = 'Incident Scenario ' + scenarioNum + ' (a)'; }
+          if (imgB) { imgB.src = base + 'b.png'; imgB.alt = 'Incident Scenario ' + scenarioNum + ' (b)'; }
+          if (imgC) { imgC.src = base + 'c.png'; imgC.alt = 'Incident Scenario ' + scenarioNum + ' (c)'; }
+        }
+      }
       if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';
       if (pmDefaultStack) pmDefaultStack.style.display = isImagePanel ? 'none' : 'block';
       if (pmBreadcrumbTrailWc) pmBreadcrumbTrailWc.textContent = isWcTripFlow ? ' / Baseline Weekday / WC Trips Flow Patterns' : '';
       if (pmBreadcrumbTrailRouteTravel) pmBreadcrumbTrailRouteTravel.textContent = isRouteTravel ? ' / Baseline Weekday / Route Travel Time' : '';
       if (pmBreadcrumbTrailBottlenecks) pmBreadcrumbTrailBottlenecks.textContent = isBottlenecks ? ' / Baseline Weekday / Bottlenecks – Typical and Game Day' : '';
       if (pmBreadcrumbTrailCorridor) pmBreadcrumbTrailCorridor.textContent = isCorridorVolume ? ' / Baseline Weekday / Corridor Volume' : '';
+      if (pmBreadcrumbTrailIncident) {
+        if (isIncidentScenario) {
+          let label = 'Incident Scenario 1';
+          if (value === 'incident_scenario_2') label = 'Incident Scenario 2';
+          else if (value === 'incident_scenario_3') label = 'Incident Scenario 3';
+          pmBreadcrumbTrailIncident.textContent = ' / Incident Scenario / ' + label;
+        } else {
+          pmBreadcrumbTrailIncident.textContent = '';
+        }
+      }
 
       if (isImagePanel) return;
 
