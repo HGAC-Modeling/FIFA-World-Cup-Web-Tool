@@ -219,7 +219,7 @@
 
   <main>
     <div class="grid">
-      <!-- Performance measure: Baseline Weekday → WC Trips Flow Patterns: show 4 images -->
+      <!-- Performance measure: Baseline Weekday / Baseline Weekend → WC Trips Flow Patterns: dropdown + single large image -->
       <div id="pmWcTripFlowImages" class="map-card pm-wc-flow-panel" style="display: none;">
         <div class="map-toolbar">
           <div id="pmBreadcrumbWc" class="pm-breadcrumb">
@@ -227,15 +227,23 @@
             <span id="pmBreadcrumbTrailWc"></span>
           </div>
         </div>
-        <div class="pm-wc-flow-grid">
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_ingress.png" alt="Traffic Flow Pattern of WC Event Trips: Ingress" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_egress.png" alt="Traffic Flow Pattern of WC Event Trips: Egress" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_fan_ingress.png" alt="Traffic Flow Pattern of Fan Fest Trips: Ingress" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_fan_egress.png" alt="Traffic Flow Pattern of Fan Fest Trips: Egress" /></div>
+        <div class="pm-wc-single">
+          <div class="pm-wc-single-controls">
+            <label for="pmWcSelect">Select WC trips view</label>
+            <select id="pmWcSelect">
+              <option value="wc_ingress">WC Event Trips – Ingress</option>
+              <option value="wc_egress">WC Event Trips – Egress</option>
+              <option value="fan_ingress">Fan Fest Trips – Ingress</option>
+              <option value="fan_egress">Fan Fest Trips – Egress</option>
+            </select>
+          </div>
+          <div class="pm-wc-single-image">
+            <img id="pmWcSingleImg" src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_ingress.png" alt="WC Event Trips – Ingress" />
+          </div>
         </div>
       </div>
 
-      <!-- Performance measure: Baseline Weekday → Route Travel Time: show images -->
+      <!-- Performance measure: Baseline Weekday → Route Travel Time: dropdown + 3-column row -->
       <div id="pmRouteTravelImages" class="map-card pm-wc-flow-panel" style="display: none;">
         <div class="map-toolbar">
           <div class="pm-breadcrumb">
@@ -243,16 +251,81 @@
             <span id="pmBreadcrumbTrailRouteTravel"></span>
           </div>
         </div>
-        <div class="pm-wc-flow-grid">
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/1.png" alt="Route Travel Time 1" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/2.png" alt="Route Travel Time 2" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/3.png" alt="Route Travel Time 3" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/4.png" alt="Route Travel Time 4" /></div>
-          <div class="pm-wc-flow-cell"><img src="data/baseline_weekday/route_travel_time/5.png" alt="Route Travel Time 4" /></div>
+        <div class="pm-wc-single-controls pm-route-controls">
+          <label for="pmRouteSelect">Select route</label>
+          <select id="pmRouteSelect">
+            <option value="1">Route 1 – Galleria to/from NRG</option>
+            <option value="2">Route 2 – Downtown to/from NRG</option>
+            <option value="3">Route 3 – Hobby Area to/from NRG</option>
+            <option value="4">Route 4 – Southwest Freeway to/from NRG</option>
+            <option value="5">Route 5 – US 290 to/from NRG</option>
+          </select>
+        </div>
+        <div class="pm-route-travel-grid">
+          <!-- Row 1: 1a, 1b, 1c -->
+          <div class="pm-route-row" data-route="1">
+            <div class="pm-route-panel pm-route-panel-a">
+              <img id="pmRouteImg1a" src="data/baseline_weekday/route_travel_time/1a.png" alt="Route 1 – Route map" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-b">
+              <img id="pmRouteImg1b" src="data/baseline_weekday/route_travel_time/1b.png" alt="Route 1 – Ingress travel time comparison" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-c">
+              <img id="pmRouteImg1c" src="data/baseline_weekday/route_travel_time/1c.png" alt="Route 1 – Egress travel time comparison" />
+            </div>
+          </div>
+          <!-- Row 2: 2a, 2b, 2c -->
+          <div class="pm-route-row" data-route="2">
+            <div class="pm-route-panel pm-route-panel-a">
+              <img id="pmRouteImg2a" src="data/baseline_weekday/route_travel_time/2a.png" alt="Route 2 – Route map" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-b">
+              <img id="pmRouteImg2b" src="data/baseline_weekday/route_travel_time/2b.png" alt="Route 2 – Ingress travel time comparison" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-c">
+              <img id="pmRouteImg2c" src="data/baseline_weekday/route_travel_time/2c.png" alt="Route 2 – Egress travel time comparison" />
+            </div>
+          </div>
+          <!-- Row 3: 3a, 3b, 3c -->
+          <div class="pm-route-row" data-route="3">
+            <div class="pm-route-panel pm-route-panel-a">
+              <img id="pmRouteImg3a" src="data/baseline_weekday/route_travel_time/3a.png" alt="Route 3 – Route map" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-b">
+              <img id="pmRouteImg3b" src="data/baseline_weekday/route_travel_time/3b.png" alt="Route 3 – Ingress travel time comparison" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-c">
+              <img id="pmRouteImg3c" src="data/baseline_weekday/route_travel_time/3c.png" alt="Route 3 – Egress travel time comparison" />
+            </div>
+          </div>
+          <!-- Row 4: 4a, 4b, 4c -->
+          <div class="pm-route-row" data-route="4">
+            <div class="pm-route-panel pm-route-panel-a">
+              <img id="pmRouteImg4a" src="data/baseline_weekday/route_travel_time/4a.png" alt="Route 4 – Route map" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-b">
+              <img id="pmRouteImg4b" src="data/baseline_weekday/route_travel_time/4b.png" alt="Route 4 – Ingress travel time comparison" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-c">
+              <img id="pmRouteImg4c" src="data/baseline_weekday/route_travel_time/4c.png" alt="Route 4 – Egress travel time comparison" />
+            </div>
+          </div>
+          <!-- Row 5: 5a, 5b, 5c -->
+          <div class="pm-route-row" data-route="5">
+            <div class="pm-route-panel pm-route-panel-a">
+              <img id="pmRouteImg5a" src="data/baseline_weekday/route_travel_time/5a.png" alt="Route 5 – Route map" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-b">
+              <img id="pmRouteImg5b" src="data/baseline_weekday/route_travel_time/5b.png" alt="Route 5 – Ingress travel time comparison" />
+            </div>
+            <div class="pm-route-panel pm-route-panel-c">
+              <img id="pmRouteImg5c" src="data/baseline_weekday/route_travel_time/5c.png" alt="Route 5 – Egress travel time comparison" />
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Performance measure: Baseline Weekday → Bottlenecks – Typical and Game Day -->
+      <!-- Performance measure: Baseline Weekday → Freeway-Bottlenecks -->
       <div id="pmBottlenecks" class="map-card pm-wc-flow-panel" style="display: none;">
         <div class="map-toolbar">
           <div class="pm-breadcrumb">
@@ -262,7 +335,7 @@
         </div>
         <div id="pmBottlenecksKeyMapView" class="pm-bottlenecks-key-view">
           <div class="pm-bottlenecks-key-map-wrap">
-            <img src="data/baseline_weekday/bottlenecks/key map.png" alt="Bottlenecks key map" class="pm-bottlenecks-key-img" />
+            <img id="pmBottlenecksKeyImg" src="data/baseline_weekday/bottlenecks/key map.png" alt="Bottlenecks key map" class="pm-bottlenecks-key-img" />
           </div>
           <div class="pm-bottlenecks-routes">
             <h3 class="pm-bottlenecks-routes-title">Route names</h3>
@@ -272,20 +345,49 @@
               <li><button type="button" class="pm-route-btn" data-route="3">3. I-610 South Loop (Kirby Dr to Scott St)</button></li>
               <li><button type="button" class="pm-route-btn" data-route="4">4. SH 288 (I-610 South Loop to I-69)</button></li>
               <li><button type="button" class="pm-route-btn" data-route="5">5. I-610 West Loop (I-69 to Woodway Dr)</button></li>
+              <br>
+              <h4 class="pm-bottlenecks-routes-title">Notes</h4>
+              <ul class="pm-route-notes">
+                <li>Placeholder bullet 1</li>
+                <li>Placeholder bullet 2</li>
+                <li>Placeholder bullet 3</li>
+                <li>Placeholder bullet 4</li>
+                <li>Placeholder bullet 5</li>
+                <li>Placeholder bullet 6</li>
+                <li>Placeholder bullet 7</li>
+                <li>Placeholder bullet 8</li>
+              </ul>
             </ul>
+            
+            
           </div>
         </div>
         <div id="pmBottlenecksRouteDetailView" class="pm-bottlenecks-detail-view" style="display: none;">
           <button type="button" class="pm-bottlenecks-back-btn" id="pmBottlenecksBackBtn">← Back to route list</button>
-          <div class="pm-bottlenecks-detail-grid" id="pmBottlenecksDetailGrid">
-            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgA" src="" alt="" /></div>
-            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgB" src="" alt="" /></div>
-            <div class="pm-wc-flow-cell"><img id="pmBottlenecksImgC" src="" alt="" /></div>
+          <div class="pm-bottlenecks-map-wrap">
+            <img id="pmBottlenecksImgA" src="" alt="" />
+          </div>
+          <div class="pm-bottlenecks-time-row">
+            <div class="pm-bottlenecks-slider-track">
+              <input type="range" id="pmBottlenecksTimeSlider" min="0" max="5" step="1" value="0" />
+              <div class="pm-bottlenecks-slider-ticks">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="pm-bottlenecks-time-labels" id="pmBottlenecksTimeLabels">
+              <span>9:00 AM</span><span>10:00 AM</span><span>11:00 AM</span><span>2:00 PM</span><span>3:00 PM</span><span>4:00 PM</span>
+            </div>
+          </div>
+          <div class="pm-bottlenecks-legend-wrap">
+            <img id="pmBottlenecksLegendImg" src="data/baseline_weekday/bottlenecks/legend.png" alt="Bottlenecks legend" class="pm-bottlenecks-legend-img" />
+          </div>
+          <div class="pm-bottlenecks-c-wrap">
+            <img id="pmBottlenecksImgC" src="" alt="" />
           </div>
         </div>
       </div>
 
-      <!-- Performance measure: Baseline Weekday → Corridor Volume -->
+      <!-- Performance measure: Baseline Weekday → Key-Arterials -->
       <div id="pmCorridorVolume" class="map-card pm-wc-flow-panel" style="display: none;">
         <div class="map-toolbar">
           <div class="pm-breadcrumb">
@@ -295,7 +397,7 @@
         </div>
         <div id="pmCorridorKeyMapView" class="pm-bottlenecks-key-view">
           <div class="pm-bottlenecks-key-map-wrap">
-            <img src="data/baseline_weekday/corridor_volume/key map.png" alt="Corridor volume key map" class="pm-bottlenecks-key-img" />
+            <img id="pmCorridorKeyImg" src="data/baseline_weekday/corridor_volume/key map.png" alt="Key-Arterials key map" class="pm-bottlenecks-key-img" />
           </div>
           <div class="pm-bottlenecks-routes">
             <h3 class="pm-bottlenecks-routes-title">Corridor names</h3>
@@ -335,7 +437,7 @@
         </div>
       </div>
 
-      <!-- Performance measure: Incident Scenarios – show 3 images per scenario -->
+      <!-- Performance measure: Incident Scenarios – sticky left panel + scrollable images -->
       <div id="pmIncidentImages" class="map-card pm-wc-flow-panel" style="display: none;">
         <div class="map-toolbar">
           <div class="pm-breadcrumb">
@@ -343,11 +445,29 @@
             <span id="pmBreadcrumbTrailIncident"></span>
           </div>
         </div>
-        <div class="pm-bottlenecks-detail-view">
-          <div class="pm-bottlenecks-detail-grid">
-            <div class="pm-wc-flow-cell"><img id="pmIncidentImgA" src="" alt="" /></div>
-            <div class="pm-wc-flow-cell"><img id="pmIncidentImgB" src="" alt="" /></div>
-            <div class="pm-wc-flow-cell"><img id="pmIncidentImgC" src="" alt="" /></div>
+        <div class="pm-incident-layout">
+          <aside class="pm-incident-panel">
+            <h3 class="pm-incident-title">Incident Scenario details</h3>
+            <p class="pm-incident-text">
+              Use this panel to review how an incident and the associated traffic management strategy
+              affect diversion patterns and Key-Arterials around NRG Park.
+            </p>
+            <ul class="pm-incident-list">
+              <li>Top image: location and extent of the incident.</li>
+              <li>Middle image: diverted routes used by traffic.</li>
+              <li>Bottom image: change in traffic volume on those diverted routes.</li>
+            </ul>
+            <p class="pm-incident-footnote">
+              Switch between Incident Scenario 1, 2, and 3 in the Performance Measures menu to compare
+              different locations and diversion strategies.
+            </p>
+          </aside>
+          <div class="pm-incident-images">
+            <div class="pm-bottlenecks-detail-grid">
+              <div class="pm-wc-flow-cell"><img id="pmIncidentImgA" src="" alt="" /></div>
+              <div class="pm-wc-flow-cell"><img id="pmIncidentImgB" src="" alt="" /></div>
+              <div class="pm-wc-flow-cell"><img id="pmIncidentImgC" src="" alt="" /></div>
+            </div>
           </div>
         </div>
       </div>
@@ -469,6 +589,14 @@
     </div>
   </footer>
 
+  <!-- Enlarged image modal (Freeway-Bottlenecks time-based map) -->
+  <div class="modal pm-image-modal" id="pmBottlenecksImageModal" role="dialog" aria-modal="true" aria-label="Enlarged map view">
+    <div class="pm-image-modal-content" onclick="event.stopPropagation()">
+      <button type="button" class="pm-image-modal-close" id="pmBottlenecksImageModalClose" aria-label="Close">&times;</button>
+      <img id="pmBottlenecksImageModalImg" src="" alt="" />
+    </div>
+  </div>
+
   <script src="js/traffic-analysis-summary.js"></script>
   <script>
     // Mega-menu style Performance Measures menu (3-level cascade)
@@ -495,18 +623,18 @@
         label: 'Baseline Weekday',
         children: {
           baseline_weekday_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekday_wc_trips' },
-          baseline_weekday_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekday_bottlenecks' },
+          baseline_weekday_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekday_bottlenecks' },
           baseline_weekday_route_travel: { label: 'Route Travel Time', value: 'baseline_weekday_route_travel' },
-          baseline_weekday_corridor: { label: 'Corridor Volume', value: 'baseline_weekday_corridor' }
+          baseline_weekday_corridor: { label: 'Key-Arterials', value: 'baseline_weekday_corridor' }
         }
       },
       baseline_weekend: {
         label: 'Baseline Weekend',
         children: {
           baseline_weekend_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekend_wc_trips' },
-          baseline_weekend_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekend_bottlenecks' },
+          baseline_weekend_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekend_bottlenecks' },
           baseline_weekend_route_travel: { label: 'Route Travel Time', value: 'baseline_weekend_route_travel' },
-          baseline_weekend_corridor: { label: 'Corridor Volume', value: 'baseline_weekend_corridor' }
+          baseline_weekend_corridor: { label: 'Key-Arterials', value: 'baseline_weekend_corridor' }
         }
       },
       incident_scenario: {
@@ -839,23 +967,79 @@
       const pmBreadcrumbTrailCorridor = document.getElementById('pmBreadcrumbTrailCorridor');
       const pmBreadcrumbTrailIncident = document.getElementById('pmBreadcrumbTrailIncident');
 
-      const isWcTripFlow = value === 'baseline_weekday_wc_trips';
-      const isRouteTravel = value === 'baseline_weekday_route_travel';
-      const isBottlenecks = value === 'baseline_weekday_bottlenecks';
-      const isCorridorVolume = value === 'baseline_weekday_corridor';
+      const isWcTripFlowWeekday = value === 'baseline_weekday_wc_trips';
+      const isWcTripFlowWeekend = value === 'baseline_weekend_wc_trips';
+      const isRouteTravelWeekday = value === 'baseline_weekday_route_travel';
+      const isRouteTravelWeekend = value === 'baseline_weekend_route_travel';
+      const isBottlenecksWeekday = value === 'baseline_weekday_bottlenecks';
+      const isBottlenecksWeekend = value === 'baseline_weekend_bottlenecks';
+      const isCorridorVolumeWeekday = value === 'baseline_weekday_corridor';
+      const isCorridorVolumeWeekend = value === 'baseline_weekend_corridor';
+
+      const isWcTripFlow = isWcTripFlowWeekday || isWcTripFlowWeekend;
+      const isRouteTravel = isRouteTravelWeekday || isRouteTravelWeekend;
+      const isBottlenecks = isBottlenecksWeekday || isBottlenecksWeekend;
+      const isCorridorVolume = isCorridorVolumeWeekday || isCorridorVolumeWeekend;
       const isIncidentScenario =
         value === 'incident_scenario_1' ||
         value === 'incident_scenario_2' ||
         value === 'incident_scenario_3';
       const isImagePanel = isWcTripFlow || isRouteTravel || isBottlenecks || isCorridorVolume || isIncidentScenario;
 
-      if (pmWcTripFlowImages) pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
-      if (pmRouteTravelImages) pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
+      if (pmWcTripFlowImages) {
+        pmWcTripFlowImages.style.display = isWcTripFlow ? 'block' : 'none';
+        if (isWcTripFlow) {
+          currentWcBase = isWcTripFlowWeekend
+            ? 'data/baseline_weekend/WC_trip_flow_pattern/'
+            : 'data/baseline_weekday/WC_trip_flow_pattern/';
+          const select = document.getElementById('pmWcSelect');
+          if (select && !select.value) select.value = 'wc_ingress';
+          updateWcImage();
+        }
+      }
+      if (pmRouteTravelImages) {
+        pmRouteTravelImages.style.display = isRouteTravel ? 'block' : 'none';
+        if (isRouteTravel) {
+          const base = isRouteTravelWeekend
+            ? 'data/baseline_weekend/route_travel_time/'
+            : 'data/baseline_weekday/route_travel_time/';
+          const ids = [
+            'pmRouteImg1a','pmRouteImg1b','pmRouteImg1c',
+            'pmRouteImg2a','pmRouteImg2b','pmRouteImg2c',
+            'pmRouteImg3a','pmRouteImg3b','pmRouteImg3c',
+            'pmRouteImg4a','pmRouteImg4b','pmRouteImg4c',
+            'pmRouteImg5a','pmRouteImg5b','pmRouteImg5c'
+          ];
+          const files = [
+            '1a.png','1b.png','1c.png',
+            '2a.png','2b.png','2c.png',
+            '3a.png','3b.png','3c.png',
+            '4a.png','4b.png','4c.png',
+            '5a.png','5b.png','5c.png'
+          ];
+          ids.forEach((id, idx) => {
+            const el = document.getElementById(id);
+            if (el) el.src = base + files[idx];
+          });
+          const routeSelect = document.getElementById('pmRouteSelect');
+          if (routeSelect && !routeSelect.value) routeSelect.value = '1';
+          updateRouteTravelView();
+        }
+      }
       if (pmBottlenecks) {
         pmBottlenecks.style.display = isBottlenecks ? 'block' : 'none';
         if (isBottlenecks) {
           const keyView = document.getElementById('pmBottlenecksKeyMapView');
           const detailView = document.getElementById('pmBottlenecksRouteDetailView');
+          const keyImg = document.getElementById('pmBottlenecksKeyImg');
+          currentBottlenecksBase = isBottlenecksWeekend
+            ? 'data/baseline_weekend/bottlenecks/'
+            : 'data/baseline_weekday/bottlenecks/';
+          if (keyImg) {
+            keyImg.src = currentBottlenecksBase + 'key map.png';
+          }
+          const legendImg = document.getElementById('pmBottlenecksLegendImg');
+          if (legendImg) legendImg.src = currentBottlenecksBase + 'legend.png';
           if (keyView) keyView.style.display = '';
           if (detailView) detailView.style.display = 'none';
         }
@@ -865,6 +1049,13 @@
         if (isCorridorVolume) {
           const keyView = document.getElementById('pmCorridorKeyMapView');
           const detailView = document.getElementById('pmCorridorDetailView');
+          const keyImg = document.getElementById('pmCorridorKeyImg');
+          currentCorridorBase = isCorridorVolumeWeekend
+            ? 'data/baseline_weekend/corridor_volume/'
+            : 'data/baseline_weekday/corridor_volume/';
+          if (keyImg) {
+            keyImg.src = currentCorridorBase + 'key map.png';
+          }
           if (keyView) keyView.style.display = '';
           if (detailView) detailView.style.display = 'none';
         }
@@ -886,10 +1077,26 @@
       }
       if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';
       if (pmDefaultStack) pmDefaultStack.style.display = isImagePanel ? 'none' : 'block';
-      if (pmBreadcrumbTrailWc) pmBreadcrumbTrailWc.textContent = isWcTripFlow ? ' / Baseline Weekday / WC Trips Flow Patterns' : '';
-      if (pmBreadcrumbTrailRouteTravel) pmBreadcrumbTrailRouteTravel.textContent = isRouteTravel ? ' / Baseline Weekday / Route Travel Time' : '';
-      if (pmBreadcrumbTrailBottlenecks) pmBreadcrumbTrailBottlenecks.textContent = isBottlenecks ? ' / Baseline Weekday / Bottlenecks – Typical and Game Day' : '';
-      if (pmBreadcrumbTrailCorridor) pmBreadcrumbTrailCorridor.textContent = isCorridorVolume ? ' / Baseline Weekday / Corridor Volume' : '';
+      if (pmBreadcrumbTrailWc) {
+        if (isWcTripFlowWeekday) pmBreadcrumbTrailWc.textContent = ' / Baseline Weekday / WC Trips Flow Patterns';
+        else if (isWcTripFlowWeekend) pmBreadcrumbTrailWc.textContent = ' / Baseline Weekend / WC Trips Flow Patterns';
+        else pmBreadcrumbTrailWc.textContent = '';
+      }
+      if (pmBreadcrumbTrailRouteTravel) {
+        if (isRouteTravelWeekday) pmBreadcrumbTrailRouteTravel.textContent = ' / Baseline Weekday / Route Travel Time';
+        else if (isRouteTravelWeekend) pmBreadcrumbTrailRouteTravel.textContent = ' / Baseline Weekend / Route Travel Time';
+        else pmBreadcrumbTrailRouteTravel.textContent = '';
+      }
+      if (pmBreadcrumbTrailBottlenecks) {
+        if (isBottlenecksWeekday) pmBreadcrumbTrailBottlenecks.textContent = ' / Baseline Weekday / Freeway-Bottlenecks';
+        else if (isBottlenecksWeekend) pmBreadcrumbTrailBottlenecks.textContent = ' / Baseline Weekend / Freeway-Bottlenecks';
+        else pmBreadcrumbTrailBottlenecks.textContent = '';
+      }
+      if (pmBreadcrumbTrailCorridor) {
+        if (isCorridorVolumeWeekday) pmBreadcrumbTrailCorridor.textContent = ' / Baseline Weekday / Key-Arterials';
+        else if (isCorridorVolumeWeekend) pmBreadcrumbTrailCorridor.textContent = ' / Baseline Weekend / Key-Arterials';
+        else pmBreadcrumbTrailCorridor.textContent = '';
+      }
       if (pmBreadcrumbTrailIncident) {
         if (isIncidentScenario) {
           let label = 'Incident Scenario 1';
@@ -909,10 +1116,10 @@
         'baseline_weekday_bottlenecks': 'model_scenario_1',
         'baseline_weekday_route_travel': 'model_scenario_1',
         'baseline_weekday_corridor': 'model_scenario_1',
-        'baseline_weekend_wc_trips': 'baseline_scenario',
-        'baseline_weekend_bottlenecks': 'baseline_scenario',
-        'baseline_weekend_route_travel': 'baseline_scenario',
-        'baseline_weekend_corridor': 'baseline_scenario',
+        'baseline_weekend_wc_trips': 'model_scenario_1',
+        'baseline_weekend_bottlenecks': 'model_scenario_1',
+        'baseline_weekend_route_travel': 'model_scenario_1',
+        'baseline_weekend_corridor': 'model_scenario_1',
         'incident_location_1_alternate_routes': 'model_scenario_1',
         'incident_location_1_snapshot': 'model_scenario_1',
         'incident_location_2': 'model_scenario_1',
@@ -963,28 +1170,94 @@
       }
     }
 
+    // Helper for WC Trips Flow Patterns dropdown
+    function updateWcImage() {
+      const select = document.getElementById('pmWcSelect');
+      const img = document.getElementById('pmWcSingleImg');
+      if (!select || !img) return;
+      const option = select.value;
+      const config = {
+        wc_ingress: { file: 'trip_flow_WC_ingress.png', alt: 'WC Event Trips – Ingress' },
+        wc_egress:  { file: 'trip_flow_WC_egress.png',  alt: 'WC Event Trips – Egress' },
+        fan_ingress:{ file: 'trip_flow_fan_ingress.png',alt: 'Fan Fest Trips – Ingress' },
+        fan_egress: { file: 'trip_flow_fan_egress.png', alt: 'Fan Fest Trips – Egress' }
+      }[option] || { file: 'trip_flow_WC_ingress.png', alt: 'WC Event Trips – Ingress' };
+      img.src = currentWcBase + config.file;
+      img.alt = config.alt;
+    }
+
+    // Helper for Route Travel Time dropdown (show one row at a time)
+    function updateRouteTravelView() {
+      const select = document.getElementById('pmRouteSelect');
+      const rows = document.querySelectorAll('.pm-route-row');
+      if (!select || !rows.length) return;
+      const value = select.value || '1';
+      rows.forEach(row => {
+        const r = row.getAttribute('data-route');
+        row.style.display = (r === value) ? 'grid' : 'none';
+      });
+    }
+
     // Initial render of main column when page loads so hover works immediately
     renderMainColumn();
 
-    // Bottlenecks: route list click → show 3 images; Back → show key map + list
-    const bottlenecksBase = 'data/baseline_weekday/bottlenecks/';
+    // WC Trips Flow Patterns: track current image base (weekday vs weekend)
+    let currentWcBase = 'data/baseline_weekday/WC_trip_flow_pattern/';
+
+    // Bottlenecks: time slider maps to Route N_a-{time}.jpg
+    const BOTTLENECK_TIMES = [
+      { value: '9am', label: '9:00 AM' },
+      { value: '10am', label: '10:00 AM' },
+      { value: '11am', label: '11:00 AM' },
+      { value: '2pm', label: '2:00 PM' },
+      { value: '3pm', label: '3:00 PM' },
+      { value: '4pm', label: '4:00 PM' }
+    ];
+    let currentBottlenecksBase = 'data/baseline_weekday/bottlenecks/';
+    let currentBottlenecksRoute = '1';
+
+    function updateBottlenecksTimeImage() {
+      const slider = document.getElementById('pmBottlenecksTimeSlider');
+      const imgA = document.getElementById('pmBottlenecksImgA');
+      const labelsEl = document.getElementById('pmBottlenecksTimeLabels');
+      if (!slider || !imgA) return;
+      const idx = Math.min(parseInt(slider.value, 10) || 0, BOTTLENECK_TIMES.length - 1);
+      const t = BOTTLENECK_TIMES[idx];
+      imgA.src = currentBottlenecksBase + 'Route ' + currentBottlenecksRoute + '_a-' + t.value + '.jpg';
+      if (labelsEl) {
+        const spans = labelsEl.querySelectorAll('span');
+        spans.forEach((s, i) => { s.classList.toggle('active', i === idx); });
+      }
+    }
+
     document.getElementById('pmBottlenecksRouteList')?.addEventListener('click', function(e) {
       const btn = e.target.closest('.pm-route-btn');
       if (!btn) return;
       const routeNum = btn.getAttribute('data-route');
       if (!routeNum) return;
+      currentBottlenecksRoute = routeNum;
       const keyView = document.getElementById('pmBottlenecksKeyMapView');
       const detailView = document.getElementById('pmBottlenecksRouteDetailView');
       const imgA = document.getElementById('pmBottlenecksImgA');
-      const imgB = document.getElementById('pmBottlenecksImgB');
       const imgC = document.getElementById('pmBottlenecksImgC');
       const routeLabel = btn.textContent.trim();
       if (keyView) keyView.style.display = 'none';
       if (detailView) detailView.style.display = '';
-      const prefix = bottlenecksBase + 'Route ' + routeNum + '_';
-      if (imgA) { imgA.src = prefix + 'a.png'; imgA.alt = routeLabel + ' (a)'; }
-      if (imgB) { imgB.src = prefix + 'b.png'; imgB.alt = routeLabel + ' (b)'; }
-      if (imgC) { imgC.src = prefix + 'c.png'; imgC.alt = routeLabel + ' (c)'; }
+      const prefix = currentBottlenecksBase + 'Route ' + routeNum + '_';
+      const slider = document.getElementById('pmBottlenecksTimeSlider');
+      if (slider) slider.value = 0;
+      if (imgA) { imgA.alt = routeLabel + ' – ' + BOTTLENECK_TIMES[0].label; updateBottlenecksTimeImage(); }
+      if (imgC) { imgC.src = prefix + 'c.png'; imgC.alt = routeLabel + ' – Mitigation Strategies'; }
+    });
+    document.getElementById('pmBottlenecksTimeSlider')?.addEventListener('input', function() {
+      updateBottlenecksTimeImage();
+      const imgA = document.getElementById('pmBottlenecksImgA');
+      const slider = document.getElementById('pmBottlenecksTimeSlider');
+      const routeBtn = document.querySelector('#pmBottlenecksRouteList .pm-route-btn[data-route="' + currentBottlenecksRoute + '"]');
+      if (imgA && slider) {
+        const t = BOTTLENECK_TIMES[Math.min(parseInt(slider.value, 10) || 0, BOTTLENECK_TIMES.length - 1)];
+        imgA.alt = (routeBtn ? routeBtn.textContent.trim() : 'Route ' + currentBottlenecksRoute) + ' – ' + t.label;
+      }
     });
     document.getElementById('pmBottlenecksBackBtn')?.addEventListener('click', function() {
       const keyView = document.getElementById('pmBottlenecksKeyMapView');
@@ -993,8 +1266,25 @@
       if (detailView) detailView.style.display = 'none';
     });
 
-    // Corridor Volume: corridor list click → show 2 images; Back → show key map + list
-    const corridorBase = 'data/baseline_weekday/corridor_volume/';
+    // Bottlenecks: click time-based map to open enlarged modal
+    const pmBottlenecksImageModal = document.getElementById('pmBottlenecksImageModal');
+    const pmBottlenecksImageModalImg = document.getElementById('pmBottlenecksImageModalImg');
+    const pmBottlenecksImageModalClose = document.getElementById('pmBottlenecksImageModalClose');
+    function closeBottlenecksImageModal() {
+      if (pmBottlenecksImageModal) pmBottlenecksImageModal.classList.remove('show');
+    }
+    document.querySelector('.pm-bottlenecks-map-wrap')?.addEventListener('click', function() {
+      const imgA = document.getElementById('pmBottlenecksImgA');
+      if (!imgA || !imgA.src) return;
+      if (pmBottlenecksImageModalImg) { pmBottlenecksImageModalImg.src = imgA.src; pmBottlenecksImageModalImg.alt = imgA.alt || 'Enlarged map'; }
+      if (pmBottlenecksImageModal) pmBottlenecksImageModal.classList.add('show');
+    });
+    pmBottlenecksImageModalClose?.addEventListener('click', closeBottlenecksImageModal);
+    pmBottlenecksImageModal?.addEventListener('click', function(e) { if (e.target === pmBottlenecksImageModal) closeBottlenecksImageModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && pmBottlenecksImageModal?.classList.contains('show')) closeBottlenecksImageModal(); });
+
+    // Key-Arterials: corridor list click → show 2 images; Back → show key map + list
+    let currentCorridorBase = 'data/baseline_weekday/corridor_volume/';
     document.getElementById('pmCorridorRouteList')?.addEventListener('click', function(e) {
       const btn = e.target.closest('.pm-route-btn');
       if (!btn) return;
@@ -1007,7 +1297,7 @@
       const routeLabel = btn.textContent.trim();
       if (keyView) keyView.style.display = 'none';
       if (detailView) detailView.style.display = '';
-      const prefix = corridorBase + 'Route ' + routeNum + '_';
+      const prefix = currentCorridorBase + 'Route ' + routeNum + '_';
       if (imgA) { imgA.src = prefix + 'a.png'; imgA.alt = routeLabel + ' (a)'; }
       if (imgB) { imgB.src = prefix + 'b.png'; imgB.alt = routeLabel + ' (b)'; }
     });
@@ -1017,6 +1307,12 @@
       if (keyView) keyView.style.display = '';
       if (detailView) detailView.style.display = 'none';
     });
+
+    // WC Trips Flow Patterns dropdown
+    document.getElementById('pmWcSelect')?.addEventListener('change', updateWcImage);
+
+    // Route Travel Time dropdown
+    document.getElementById('pmRouteSelect')?.addEventListener('change', updateRouteTravelView);
 
     // Handle query parameter from other pages
     const urlParams = new URLSearchParams(window.location.search);

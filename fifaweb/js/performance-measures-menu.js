@@ -25,71 +25,42 @@
     let subHoverTimer = null;
     let pmOpen = false;
 
-    // Hierarchical data structure
+    // Hierarchical data structure (shared across all tabs; matches traffic-analysis-summary.html)
     const PM_TREE = {
       baseline_weekday: {
         label: 'Baseline Weekday',
         children: {
           baseline_weekday_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekday_wc_trips' },
-          baseline_weekday_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekday_bottlenecks' },
+          baseline_weekday_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekday_bottlenecks' },
           baseline_weekday_route_travel: { label: 'Route Travel Time', value: 'baseline_weekday_route_travel' },
-          baseline_weekday_corridor: { label: 'Corridor Volume', value: 'baseline_weekday_corridor' }
+          baseline_weekday_corridor: { label: 'Key-Arterials', value: 'baseline_weekday_corridor' }
         }
       },
       baseline_weekend: {
         label: 'Baseline Weekend',
         children: {
           baseline_weekend_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekend_wc_trips' },
-          baseline_weekend_bottlenecks: { label: 'Bottlenecks – Typical and Game Day', value: 'baseline_weekend_bottlenecks' },
+          baseline_weekend_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekend_bottlenecks' },
           baseline_weekend_route_travel: { label: 'Route Travel Time', value: 'baseline_weekend_route_travel' },
-          baseline_weekend_corridor: { label: 'Corridor Volume', value: 'baseline_weekend_corridor' }
+          baseline_weekend_corridor: { label: 'Key-Arterials', value: 'baseline_weekend_corridor' }
         }
       },
       incident_scenario: {
         label: 'Incident Scenario',
         children: {
-          incident_location_1: {
-            label: 'Location 1',
-            children: {
-              incident_location_1_alternate_routes: {
-                label: 'Alternate Routes',
-                value: 'incident_location_1_alternate_routes'
-              },
-              incident_location_1_snapshot: {
-                label: 'Snapshot of alternate travel time',
-                value: 'incident_location_1_snapshot'
-              }
-            }
-          },
-          incident_location_2: { label: 'Location 2', value: 'incident_location_2' },
-          incident_location_3: { label: 'Location 3', value: 'incident_location_3' },
-          incident_location_n: { label: 'Location n', value: 'incident_location_n' }
+          incident_location_1: { label: 'Incident Scenario 1', value: 'incident_scenario_1' },
+          incident_location_2: { label: 'Incident Scenario 2', value: 'incident_scenario_2' },
+          incident_location_3: { label: 'Incident Scenario 3', value: 'incident_scenario_3' }
         }
       },
       tdm_scenario: {
-        label: 'TDM Scenario',
-        children: {
-          tdm_baseline_weekday_weekend: {
-            label: 'Baseline Weekday & Weekend',
-            value: 'tdm_baseline_weekday_weekend'
-          },
-          tdm_goal_based: {
-            label: 'Goal Based Scenario',
-            value: 'tdm_goal_based'
-          }
-        }
+        label: 'TDM Scenario'
       },
       transit_scenario: {
-        label: 'Transit Scenario',
-        children: {
-          transit_scenario: { label: 'Transit Scenario', value: 'transit_scenario' }
-        }
+        label: 'Transit Scenario'
       },
       recommendations: {
-        label: 'Recommendations',
-        children: {
-          recommendations: { label: 'Recommendations', value: 'recommendations' }
-        }
+        label: 'Recommendations'
       }
     };
 
