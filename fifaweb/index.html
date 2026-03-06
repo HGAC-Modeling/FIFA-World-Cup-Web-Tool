@@ -6,6 +6,212 @@
   <title>H-GAC - Scenario Planning and Event Evaluation Dashboard</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/d3.v7.min.js"></script>
+  <style>
+    /* Performance Measures mega-menu (cascading) */
+    .pm-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tabs .tab .pm-container {
+      position: relative;
+    }
+
+    .pm-trigger {
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .pm-trigger:hover,
+    .pm-trigger[aria-expanded="true"] {
+      opacity: 0.8;
+    }
+
+    .tabs .tab .pm-trigger {
+      color: inherit;
+    }
+
+    .pm-trigger-icon {
+      font-size: 11px;
+    }
+
+    .pm-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      padding: 8px 0;
+      display: none;
+      min-width: 240px;
+      transition: min-width 0.2s ease;
+    }
+
+    .pm-menu.open {
+      display: block;
+    }
+
+    .pm-columns {
+      position: relative;
+      display: block;
+      height: 320px;
+      padding: 4px 0;
+    }
+
+    .pm-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      overflow-y: auto;
+      padding: 4px 0;
+      box-sizing: border-box;
+    }
+
+    .pm-column-main { left: 0; border-right: 1px solid #f0f0f0; }
+    .pm-column-sub { 
+      left: 240px; 
+      border-right: 1px solid #f0f0f0; 
+      display: none;
+    }
+    .pm-column-subsub { 
+      left: 480px; 
+      display: none;
+    }
+    .pm-column-sub.visible { display: block; }
+    .pm-column-subsub.visible { display: block; }
+
+    .pm-column-title {
+      padding: 6px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #999;
+    }
+
+    .pm-item {
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .pm-item:hover,
+    .pm-item.pm-hover {
+      background: #f3f7ef;
+    }
+
+    .pm-item.pm-selected-leaf {
+      background: #2d5016;
+      color: #fff;
+    }
+
+    .pm-item-label {
+      flex: 1;
+    }
+
+    .pm-item-chevron {
+      font-size: 10px;
+      color: #999;
+      margin-left: 8px;
+    }
+
+    .pm-item.has-children .pm-item-chevron {
+      display: inline-block;
+    }
+
+    .pm-item:not(.has-children) .pm-item-chevron {
+      display: none;
+    }
+
+    .pm-item:focus-visible {
+      outline: 2px solid var(--accent, #4A90E2);
+      outline-offset: -2px;
+    }
+
+    @media (max-width: 900px) {
+      .pm-menu {
+        min-width: 100%;
+        right: auto;
+      }
+    }
+
+    /* Hero section with FIFA image */
+    .hero-section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .hero-image-container {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .hero-image-container img {
+      max-width: 350px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .hero-image-container {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        margin-bottom: 20px;
+      }
+
+      .hero-image-container img {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .hero-content {
+        position: relative;
+      }
+    }
+  </style>
 
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
@@ -21,9 +227,32 @@
     <div class="tabs">
       <div class="tab active">Overview</div>
       <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
-      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Scenario</a></div>
-      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Scenario</a></div>
-      <div class="tab"><a href="traffic-analysis-summary.html" style="color: inherit; text-decoration: none;">Performance Measures</a></div>
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a></div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Inputs</a></div>
+      <div class="tab">
+        <div class="pm-container">
+          <button id="pmTrigger" class="pm-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span>Performance Measures</span>
+            <span class="pm-trigger-icon">▾</span>
+          </button>
+          <div id="pmMenu" class="pm-menu" role="menu" aria-label="Performance Measures menu">
+            <div class="pm-columns">
+              <div class="pm-column pm-column-main">
+                <div class="pm-column-title">Main Category</div>
+                <div id="pmMainList"></div>
+              </div>
+              <div class="pm-column pm-column-sub">
+                <div class="pm-column-title">Subcategory</div>
+                <div id="pmSubList"></div>
+              </div>
+              <div class="pm-column pm-column-subsub">
+                <div class="pm-column-title">Detail</div>
+                <div id="pmSubSubList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
     </div>
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
@@ -32,6 +261,9 @@
   <main>
     <!-- Hero Section -->
     <div class="hero-section">
+      <div class="hero-image-container">
+        <img src="assets/FIFA.png" alt="FIFA World Cup" />
+      </div>
       <div class="hero-content">
         <h1 class="hero-title">Scenario Planning and Event Evaluation Dashboard</h1>
         <h2 class="hero-subtitle">SPEED</h2>
@@ -59,8 +291,8 @@
 
       <div class="nav-card" onclick="window.location.href='demand-scenario.html'">
         <div class="nav-icon">🎯</div>
-        <h3>Demand Scenario</h3>
-        <p>Create and model transportation demand scenarios for upcoming events. Configure arrival/departure profiles, mode shares, and event parameters for planning purposes.</p>
+        <h3>Demand Inputs</h3>
+        <p>Create and model transportation demand inputs for upcoming events. Configure arrival/departure profiles, mode shares, and event parameters for planning purposes.</p>
         <div class="nav-features">
           <span class="feature-tag">Scenario Planning</span>
           <span class="feature-tag">Mode Share</span>
@@ -70,8 +302,8 @@
 
       <div class="nav-card" onclick="window.location.href='tmp-scenario.html'">
         <div class="nav-icon">🚦</div>
-        <h3>Supply Scenario</h3>
-        <p>Transportation Management Plan scenario modeling with traffic flow analysis, route performance evaluation, and congestion impact assessment.</p>
+        <h3>Supply Inputs</h3>
+        <p>Transportation Management Plan supply inputs with traffic flow analysis, route performance evaluation, and congestion impact assessment.</p>
         <div class="nav-features">
           <span class="feature-tag">Traffic Management</span>
           <span class="feature-tag">Route Analysis</span>
@@ -116,15 +348,15 @@
         <div class="step">
           <div class="step-number">2</div>
           <div class="step-content">
-            <h4>Create Demand Scenarios</h4>
-            <p>Use the <strong>Demand Scenario</strong> tool to model transportation demand for your upcoming event with custom parameters.</p>
+            <h4>Create Demand Inputs</h4>
+            <p>Use the <strong>Demand Inputs</strong> tool to model transportation demand for your upcoming event with custom parameters.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-number">3</div>
           <div class="step-content">
             <h4>Plan Transportation Management</h4>
-            <p>Develop Supply scenarios using the <strong>Supply Scenario</strong> tool to optimize traffic flow and minimize congestion.</p>
+            <p>Develop Supply inputs using the <strong>Supply Inputs</strong> tool to optimize traffic flow and minimize congestion.</p>
           </div>
         </div>
         <div class="step">
@@ -175,5 +407,7 @@
       <a href="#" class="soc">▶</a>
     </div>
   </footer>
+
+  <script src="js/performance-measures-menu.js"></script>
 </body>
 </html>
