@@ -25,6 +25,7 @@ header{background:var(--bg);color:#fff;display:flex;align-items:center;justify-c
 main{padding:20px}
 .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
 .map-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;height:1350px}
+.map-card img{max-width:100%;height:auto;object-fit:contain;display:block}
 
 /* WC Trips Flow Patterns: full-width layout, fill viewport */
 .pm-wc-flow-panel{grid-column:1/-1;height:auto;min-height:calc(100vh - 180px);flex:1 1 auto}
