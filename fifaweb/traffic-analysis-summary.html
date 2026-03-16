@@ -450,14 +450,14 @@
         <div class="pm-incident-layout">
           <aside class="pm-incident-panel">
             <h3 class="pm-incident-title">Incident Scenario details</h3>
-            <p class="pm-incident-text">
-              Use this panel to review how an incident and the associated traffic management strategy
-              affect diversion patterns and Key-Arterials around NRG Park.
+            <p class="pm-incident-text" id="pmIncidentText">
+              Incident Scenario 1 describes a major capacity reduction on the I-610 South Loop, affecting
+              game-day traffic approaching NRG Park.
             </p>
-            <ul class="pm-incident-list">
-              <li>Top image: location and extent of the incident.</li>
-              <li>Middle image: diverted routes used by traffic.</li>
-              <li>Bottom image: change in traffic volume on those diverted routes.</li>
+            <ul class="pm-incident-list" id="pmIncidentDetails">
+              <li>1. I-610 SB, south of I-69</li>
+              <li>2. Partial lane closures: 60% capacity reduction</li>
+              <li>3. Closure duration: 10:00 AM – 12:00 PM</li>
             </ul>
             <p class="pm-incident-footnote">
               Switch between Incident Scenario 1, 2, and 3 in the Performance Measures menu to compare
@@ -1071,6 +1071,8 @@
           const imgA = document.getElementById('pmIncidentImgA');
           const imgB = document.getElementById('pmIncidentImgB');
           const imgC = document.getElementById('pmIncidentImgC');
+          const incidentText = document.getElementById('pmIncidentText');
+          const incidentList = document.getElementById('pmIncidentDetails');
           let scenarioNum = '1';
           if (value === 'incident_scenario_2') scenarioNum = '2';
           else if (value === 'incident_scenario_3') scenarioNum = '3';
@@ -1078,6 +1080,27 @@
           if (imgA) { imgA.src = base + 'a.png'; imgA.alt = 'Incident Scenario ' + scenarioNum + ' (a)'; }
           if (imgB) { imgB.src = base + 'b.png'; imgB.alt = 'Incident Scenario ' + scenarioNum + ' (b)'; }
           if (imgC) { imgC.src = base + 'c.png'; imgC.alt = 'Incident Scenario ' + scenarioNum + ' (c)'; }
+          if (incidentText && incidentList) {
+            if (scenarioNum === '1') {
+              incidentText.textContent = 'Incident Scenario 1 describes a major capacity reduction on the I-610 South Loop, affecting game-day traffic approaching NRG Park.';
+              incidentList.innerHTML = ''
+                + '<li>1. I-610 SB, south of I-69</li>'
+                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
+                + '<li>3. Closure duration: 10:00 AM – 12:00 PM</li>';
+            } else if (scenarioNum === '2') {
+              incidentText.textContent = 'Incident Scenario 2 reflects a major northbound capacity reduction on SH 288 north of the I-610 South Loop.';
+              incidentList.innerHTML = ''
+                + '<li>1. SH 288 NB, north of I-610 south loop</li>'
+                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
+                + '<li>3. Closure duration: 2:00 – 4:00 PM</li>';
+            } else if (scenarioNum === '3') {
+              incidentText.textContent = 'Incident Scenario 3 captures a capacity reduction on the Sidney Sherman Bridge along I-610 southbound.';
+              incidentList.innerHTML = ''
+                + '<li>1. Sidney Sherman Bridge on I-610 SB</li>'
+                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
+                + '<li>3. Closure duration: 10:00 AM – 12:00 PM</li>';
+            }
+          }
         }
       }
       if (pmDefaultContent) pmDefaultContent.style.display = isImagePanel ? 'none' : 'block';

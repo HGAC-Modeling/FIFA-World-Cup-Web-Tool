@@ -9,6 +9,7 @@ let fanfestClosuresMap = null;
 let priorityRoutesMap = null;
 let plannedConstructionMap = null;
 let transitSupplyMap = null;
+let hotelsMap = null;
 
 // Priority routes data for table
 let priorityRoutesData = [];
@@ -370,6 +371,12 @@ async function initializeMaps() {
     'transitSupplyMap',
     'data/transit_supply_map_circles.geojson'
   );
+
+  // Hotels map using converted WGS84 GeoJSON
+  hotelsMap = await createHotelsMap(
+    'hotelsMap',
+    'data/hotels/Hotel.json'
+  );
 }
 
 /**
@@ -713,6 +720,65 @@ function toggleRoutesTable() {
       button.innerHTML = '<span id="toggleIcon">▼</span> Show Routes Table';
     }
   }
+}
+
+/**
+ * Creates a hotels map with point markers and hotel name tooltips
+ * @param {string} containerId - The ID of the HTML element to contain the map
+ * @param {string} geojsonPath - Path to the GeoJSON file
+ * @returns {object} Leaflet map instance
+ */
+async function createHotelsMap(containerId, geojsonPath) {
+  const map = L.map(containerId, {
+    scrollWheelZoom: true,
+    zoomControl: true
+  });
+
+  // Esri satellite imagery, consistent with other maps
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+    maxZoom: 19
+  }).addTo(map);
+
+  try {
+    const response = await fetch(geojsonPath);
+    const geojsonData = await response.json();
+
+    const hotelsLayer = L.geoJSON(geojsonData, {
+      pointToLayer: function(feature, latlng) {
+        return L.circleMarker(latlng, {
+          radius: 5,
+          fillColor: '#e11d48',
+          color: '#ffffff',
+          weight: 1,
+          opacity: 1,
+          fillOpacity: 0.9
+        });
+      },
+      onEachFeature: function(feature, layer) {
+        if (feature.properties && feature.properties.name) {
+          layer.bindTooltip(feature.properties.name, {
+            permanent: false,
+            sticky: true,
+            className: 'road-closure-tooltip',
+            maxWidth: 260
+          });
+        }
+      }
+    }).addTo(map);
+
+    const bounds = hotelsLayer.getBounds();
+    if (bounds.isValid()) {
+      map.fitBounds(bounds, { padding: [30, 30] });
+    } else {
+      map.setView([29.7604, -95.3698], 10);
+    }
+  } catch (error) {
+    console.error('Error loading Hotels GeoJSON:', error);
+    map.setView([29.7604, -95.3698], 10);
+  }
+
+  return map;
 }
 
 /**

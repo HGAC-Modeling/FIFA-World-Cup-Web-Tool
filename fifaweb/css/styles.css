@@ -107,9 +107,9 @@ body[data-page="big-data-analysis"] main{max-width:100%;margin:0}
 /* Incident Scenario: sticky left panel, scrollable images on the right */
 .pm-incident-layout{display:flex;flex:1;min-height:0;gap:24px;padding:20px;align-items:stretch}
 .pm-incident-panel{flex:0 0 280px;max-width:320px;background:#f9fafb;border-radius:var(--radius);border:1px solid #eee;padding:16px;position:sticky;top:120px;height:calc(100vh - 160px);box-shadow:0 1px 3px rgba(0,0,0,0.06)}
-.pm-incident-title{margin:0 0 8px;font-size:1.05rem}
-.pm-incident-text{margin:0 0 8px;font-size:13px;color:var(--muted)}
-.pm-incident-list{margin:0 0 8px 18px;padding:0;font-size:13px;color:var(--muted)}
+.pm-incident-title{margin:0 0 8px;font-size:1.1rem}
+.pm-incident-text{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.pm-incident-list{margin:0 0 8px 18px;padding:0;font-size:14px;color:var(--muted)}
 .pm-incident-footnote{margin:0;font-size:12px;color:var(--muted)}
 .pm-incident-images{flex:1;min-height:0;overflow-y:auto}
 .pm-incident-images .pm-bottlenecks-detail-grid{max-width:100%;margin:0}
