@@ -203,7 +203,7 @@
       <!-- Import Section -->
       <div class="section">
         <div class="import-section">
-          <button class="import-btn" id="btnImportScenario">Import Scenario</button>
+          <!-- <button class="import-btn" id="btnImportScenario">Import Scenario</button> -->
           <select class="select-input" id="importMethodSelect" style="display: none; margin-top: 10px;">
             <option value="">-- Select Import Method --</option>
             <optgroup label="Select Prebuilt Scenario">
@@ -249,19 +249,19 @@
             <div class="control-row">
               <div class="control-group">
                 <label class="control-label">International / Domestic Split</label>
-                <input type="range" id="internationalSplit" class="slider" min="0" max="100" step="1" value="75">
+                <input type="range" id="internationalSplit" class="slider" min="0" max="100" step="1" value="30">
                 <div class="split-value">
-                  <span>International: <span id="internationalValue">75</span>%</span>
-                  <span>Domestic: <span id="domesticValue">25</span>%</span>
+                  <span>International: <span id="internationalValue">30</span>%</span>
+                  <span>Domestic: <span id="domesticValue">70</span>%</span>
                 </div>
               </div>
 
               <div class="control-group">
                 <label class="control-label">Outside Region / Inside Region Split</label>
-                <input type="range" id="regionSplit" class="slider" min="0" max="100" step="1" value="80">
+                <input type="range" id="regionSplit" class="slider" min="0" max="100" step="1" value="50">
                 <div class="split-value">
-                  <span>Outside Region: <span id="outsideRegionValue">80</span>%</span>
-                  <span>Inside Region: <span id="insideRegionValue">20</span>%</span>
+                  <span>Outside Region: <span id="outsideRegionValue">50</span>%</span>
+                  <span>Inside Region: <span id="insideRegionValue">50</span>%</span>
                 </div>
               </div>
             </div>
@@ -271,8 +271,8 @@
             <div class="control-group">
               <label class="control-label">Travel Demand Management (TDM)</label>
               <label class="control-label" style="font-size: 13px; font-weight: 500; margin-top: 6px;">Background Traffic Reduction</label>
-              <input type="range" id="tdmReduction" class="slider" min="0" max="30" step="1" value="0">
-              <div class="slider-value"><span id="tdmReductionValue">0</span>%</div>
+              <input type="range" id="tdmReduction" class="slider" min="0" max="30" step="1" value="5">
+              <div class="slider-value"><span id="tdmReductionValue">5</span>%</div>
             </div>
           </div>
         </div>
@@ -331,8 +331,8 @@
             <!-- NRG Attendance -->
             <div class="control-group">
               <label class="control-label">Event Attendance - NRG Stadium</label>
-              <input type="range" id="nrg_attendance" class="slider" min="0" max="73000" step="5000" value="75000">
-              <div class="slider-value"><span id="nrg_attendanceValue">75,000</span></div>
+              <input type="range" id="nrg_attendance" class="slider" min="0" max="75000" step="5000" value="72000">
+              <div class="slider-value"><span id="nrg_attendanceValue">72,000</span></div>
             </div>
 
             <div class="section-divider"></div>
@@ -349,8 +349,8 @@
 
               <div class="control-group">
                 <label class="control-label">NRG Stadium - FIFA Constituent Groups</label>
-                <input type="range" id="nrg_fifaConstituent" class="slider" min="0" max="17000" step="1000" value="17000">
-                <div class="slider-value"><span id="nrg_fifaConstituentValue">17,000</span></div>
+                <input type="range" id="nrg_fifaConstituent" class="slider" min="0" max="17000" step="1000" value="14000">
+                <div class="slider-value"><span id="nrg_fifaConstituentValue">14,000</span></div>
               </div>
             </div>
 
@@ -363,22 +363,22 @@
                 <div class="mode-share-grid">
                   <div class="mode-item">
                     <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="nrg_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="nrg_ingressTransitValue">20</span>%</div>
+                    <input type="range" id="nrg_ingressTransit" class="slider" min="0" max="50" step="1" value="21">
+                    <div class="slider-value"><span id="nrg_ingressTransitValue">21</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="nrg_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="nrg_ingressTNCValue">9</span>%</div>
+                    <input type="range" id="nrg_ingressTNC" class="slider" min="0" max="30" step="1" value="16">
+                    <div class="slider-value"><span id="nrg_ingressTNCValue">16</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="nrg_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="nrg_ingressWalkBikeValue">1</span>%</div>
+                    <input type="range" id="nrg_ingressWalkBike" class="slider" min="0" max="5" step="1" value="2">
+                    <div class="slider-value"><span id="nrg_ingressWalkBikeValue">2</span>%</div>
                   </div>
                   <div class="mode-item readonly">
                     <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="nrg_ingressAutoValue">70</span>%</div>
+                    <div class="auto-value"><span id="nrg_ingressAutoValue">61</span>%</div>
                   </div>
                 </div>
               </div>
@@ -388,22 +388,22 @@
                 <div class="mode-share-grid">
                   <div class="mode-item">
                     <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="nrg_egressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="nrg_egressTransitValue">20</span>%</div>
+                    <input type="range" id="nrg_egressTransit" class="slider" min="0" max="50" step="1" value="21">
+                    <div class="slider-value"><span id="nrg_egressTransitValue">21</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="nrg_egressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="nrg_egressTNCValue">9</span>%</div>
+                    <input type="range" id="nrg_egressTNC" class="slider" min="0" max="30" step="1" value="16">
+                    <div class="slider-value"><span id="nrg_egressTNCValue">16</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="nrg_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="nrg_egressWalkBikeValue">1</span>%</div>
+                    <input type="range" id="nrg_egressWalkBike" class="slider" min="0" max="5" step="1" value="2">
+                    <div class="slider-value"><span id="nrg_egressWalkBikeValue">2</span>%</div>
                   </div>
                   <div class="mode-item readonly">
                     <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="nrg_egressAutoValue">70</span>%</div>
+                    <div class="auto-value"><span id="nrg_egressAutoValue">61</span>%</div>
                   </div>
                 </div>
               </div>
@@ -744,9 +744,9 @@
         </div>
       </div>
 
-      <div class="section">
+      <!-- <div class="section">
         <button class="save-scenario-btn" id="btnSaveScenario">Save Scenario</button>
-      </div>
+      </div> -->
     </div>
 
     <!-- Calendar Modal -->
@@ -807,13 +807,16 @@
   </main>
 
   <footer>
-    <div>Houston-Galveston Area Council • 3555 Timmons Ln, Houston, TX 77027</div>
-    <div class="socials">
-      <a href="#" class="soc">f</a>
-      <a href="#" class="soc">x</a>
-      <a href="#" class="soc">i</a>
-      <a href="#" class="soc">in</a>
-      <a href="#" class="soc">▶</a>
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Phone: 713-627-3200</p>
+      </div>
+      <div class="footer-org">
+        <strong>Houston-Galveston Area Council</strong><br>
+        3555 Timmons Ln.<br>
+        Houston, TX 77027
+      </div>
     </div>
   </footer>
 

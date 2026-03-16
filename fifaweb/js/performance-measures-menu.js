@@ -283,7 +283,18 @@
       }
     });
 
+    // Close the Performance Measures menu when navigating via header tabs (e.g., Supply Inputs)
+    document.querySelectorAll('.tabs .tab a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (pmOpen) {
+          closeMenu();
+        }
+      });
+    });
+
     // Initial render
     renderMainColumn();
   }
+
+  // (No extra ready hook needed; handled above)
 })();
