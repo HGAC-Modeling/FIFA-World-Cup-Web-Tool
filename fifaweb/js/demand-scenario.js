@@ -17,7 +17,7 @@ const state = {
   // PART 2: MODEL-SPECIFIC PARAMETERS
   nrg: {
     gameStartTime: '11:00',
-    gameDuration: 90,
+    gameDuration: 150,
     attendance: 75000,
     spectator: 58000,
     fifaConstituent: 17000,
