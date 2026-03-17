@@ -197,11 +197,11 @@
           <div id="pmMenu" class="pm-menu" role="menu" aria-label="Performance Measures menu">
             <div class="pm-columns">
               <div class="pm-column pm-column-main">
-                <div class="pm-column-title">Main Category</div>
+                <div class="pm-column-title"></div>
                 <div id="pmMainList"></div>
               </div>
               <div class="pm-column pm-column-sub">
-                <div class="pm-column-title">Subcategory</div>
+                <div class="pm-column-title"></div>
                 <div id="pmSubList"></div>
               </div>
               <div class="pm-column pm-column-subsub">
@@ -1382,7 +1382,7 @@
           if (value === 'incident_scenario_2') scenarioNum = '2';
           else if (value === 'incident_scenario_3') scenarioNum = '3';
           const base = 'data/incident_scenario/incident_scenario_' + scenarioNum + '/incident_' + scenarioNum;
-          if (imgA) { imgA.src = base + 'a.png'; imgA.alt = 'Incident Scenario ' + scenarioNum + ' (a)'; }
+          if (imgA) { imgA.src = base + 'a.jpg'; imgA.alt = 'Incident Scenario ' + scenarioNum + ' (a)'; }
           if (imgB) { imgB.src = base + 'b.png'; imgB.alt = 'Incident Scenario ' + scenarioNum + ' (b)'; }
           if (imgC) { imgC.src = base + 'c.png'; imgC.alt = 'Incident Scenario ' + scenarioNum + ' (c)'; }
           if (incidentText && incidentList) {
