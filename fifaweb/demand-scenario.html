@@ -283,7 +283,6 @@
         <div class="event-selector">
           <button class="event-btn active" id="btnNRG">NRG Stadium</button>
           <button class="event-btn" id="btnFanFest">Fan Fest</button>
-          <button class="event-btn" id="btnAirports">Airports</button>
         </div>
       </div>
 
@@ -532,8 +531,8 @@
             <!-- Fan Fest Attendance -->
             <div class="control-group">
               <label class="control-label">Event Attendance - Fan Fest</label>
-              <input type="range" id="fanfest_attendance" class="slider" min="0" max="50000" step="5000" value="50000">
-              <div class="slider-value"><span id="fanfest_attendanceValue">50,000</span></div>
+              <input type="range" id="fanfest_attendance" class="slider" min="0" max="50000" step="5000" value="20000">
+              <div class="slider-value"><span id="fanfest_attendanceValue">20,000</span></div>
             </div>
 
             <div class="section-divider"></div>
@@ -545,22 +544,22 @@
                 <div class="mode-share-grid">
                   <div class="mode-item">
                     <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="fanfest_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="fanfest_ingressTransitValue">20</span>%</div>
+                    <input type="range" id="fanfest_ingressTransit" class="slider" min="0" max="50" step="1" value="38">
+                    <div class="slider-value"><span id="fanfest_ingressTransitValue">38</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="fanfest_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="fanfest_ingressTNCValue">9</span>%</div>
+                    <input type="range" id="fanfest_ingressTNC" class="slider" min="0" max="30" step="1" value="7">
+                    <div class="slider-value"><span id="fanfest_ingressTNCValue">7</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="fanfest_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="fanfest_ingressWalkBikeValue">1</span>%</div>
+                    <input type="range" id="fanfest_ingressWalkBike" class="slider" min="0" max="5" step="1" value="5">
+                    <div class="slider-value"><span id="fanfest_ingressWalkBikeValue">5</span>%</div>
                   </div>
                   <div class="mode-item readonly">
                     <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="fanfest_ingressAutoValue">70</span>%</div>
+                    <div class="auto-value"><span id="fanfest_ingressAutoValue">50</span>%</div>
                   </div>
                 </div>
               </div>
@@ -570,22 +569,22 @@
                 <div class="mode-share-grid">
                   <div class="mode-item">
                     <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="fanfest_egressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="fanfest_egressTransitValue">20</span>%</div>
+                    <input type="range" id="fanfest_egressTransit" class="slider" min="0" max="50" step="1" value="38">
+                    <div class="slider-value"><span id="fanfest_egressTransitValue">38</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="fanfest_egressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="fanfest_egressTNCValue">9</span>%</div>
+                    <input type="range" id="fanfest_egressTNC" class="slider" min="0" max="30" step="1" value="7">
+                    <div class="slider-value"><span id="fanfest_egressTNCValue">7</span>%</div>
                   </div>
                   <div class="mode-item">
                     <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="fanfest_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="fanfest_egressWalkBikeValue">1</span>%</div>
+                    <input type="range" id="fanfest_egressWalkBike" class="slider" min="0" max="5" step="1" value="5">
+                    <div class="slider-value"><span id="fanfest_egressWalkBikeValue">5</span>%</div>
                   </div>
                   <div class="mode-item readonly">
                     <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="fanfest_egressAutoValue">70</span>%</div>
+                    <div class="auto-value"><span id="fanfest_egressAutoValue">50</span>%</div>
                   </div>
                 </div>
               </div>
@@ -683,66 +682,7 @@
         </div>
       </div>
 
-      <!-- AIRPORTS SECTION (midnight-midnight profiles) -->
-      <div class="section" id="airportsSection" style="display: none;">
-        <div class="card">
-          <div class="hd">Model-Specific Parameters - Airports</div>
-          <div class="bd">
-            <!-- Mode Share -->
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Ingress Mode Share</label>
-                <div class="mode-share-grid">
-                  <div class="mode-item">
-                    <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="airports_ingressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="airports_ingressTransitValue">20</span>%</div>
-                  </div>
-                  <div class="mode-item">
-                    <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="airports_ingressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="airports_ingressTNCValue">9</span>%</div>
-                  </div>
-                  <div class="mode-item">
-                    <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="airports_ingressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="airports_ingressWalkBikeValue">1</span>%</div>
-                  </div>
-                  <div class="mode-item readonly">
-                    <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="airports_ingressAutoValue">70</span>%</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label">Egress Mode Share</label>
-                <div class="mode-share-grid">
-                  <div class="mode-item">
-                    <span class="mode-label">Transit (0-50%)</span>
-                    <input type="range" id="airports_egressTransit" class="slider" min="0" max="50" step="1" value="20">
-                    <div class="slider-value"><span id="airports_egressTransitValue">20</span>%</div>
-                  </div>
-                  <div class="mode-item">
-                    <span class="mode-label">TNC (0-30%)</span>
-                    <input type="range" id="airports_egressTNC" class="slider" min="0" max="30" step="1" value="9">
-                    <div class="slider-value"><span id="airports_egressTNCValue">9</span>%</div>
-                  </div>
-                  <div class="mode-item">
-                    <span class="mode-label">Walk/Bike (0-5%)</span>
-                    <input type="range" id="airports_egressWalkBike" class="slider" min="0" max="5" step="1" value="1">
-                    <div class="slider-value"><span id="airports_egressWalkBikeValue">1</span>%</div>
-                  </div>
-                  <div class="mode-item readonly">
-                    <span class="mode-label">Auto</span>
-                    <div class="auto-value"><span id="airports_egressAutoValue">70</span>%</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- Airports section removed -->
 
       <!-- <div class="section">
         <button class="save-scenario-btn" id="btnSaveScenario">Save Scenario</button>

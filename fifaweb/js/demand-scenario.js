@@ -35,28 +35,17 @@ const state = {
   },
 
   fanfest: {
-    attendance: 50000,
-    ingressTransit: 20,
-    ingressTNC: 9,
-    ingressWalkBike: 1,
-    ingressAuto: 70,
-    egressTransit: 20,
-    egressTNC: 9,
-    egressWalkBike: 1,
-    egressAuto: 70,
+    attendance: 20000,
+    ingressTransit: 38,
+    ingressTNC: 7,
+    ingressWalkBike: 5,
+    ingressAuto: 50,
+    egressTransit: 38,
+    egressTNC: 7,
+    egressWalkBike: 5,
+    egressAuto: 50,
     ingressProfile: null, // 18 hours: 6am-11pm
     egressProfile: null,
-  },
-
-  airports: {
-    ingressTransit: 20,
-    ingressTNC: 9,
-    ingressWalkBike: 1,
-    ingressAuto: 70,
-    egressTransit: 20,
-    egressTNC: 9,
-    egressWalkBike: 1,
-    egressAuto: 70,
   }
 };
 
@@ -94,10 +83,8 @@ const tdmReductionValue = document.getElementById('tdmReductionValue');
 // Model Selector Buttons
 const btnNRG = document.getElementById('btnNRG');
 const btnFanFest = document.getElementById('btnFanFest');
-const btnAirports = document.getElementById('btnAirports');
 const nrgSection = document.getElementById('nrgSection');
 const fanfestSection = document.getElementById('fanfestSection');
-const airportsSection = document.getElementById('airportsSection');
 
 // Import/Export
 const btnImportScenario = document.getElementById('btnImportScenario');
@@ -115,19 +102,17 @@ const btnCancelSave = document.getElementById('btnCancelSave');
 const btnConfirmSave = document.getElementById('btnConfirmSave');
 const scenarioNameInput = document.getElementById('scenarioNameInput');
 
-// Switch between model tabs (NRG, Fan Fest, Airports)
+// Switch between model tabs (NRG, Fan Fest)
 function switchModel(model) {
   state.activeModel = model;
 
   // Update button states
   btnNRG.classList.toggle('active', model === 'nrg');
   btnFanFest.classList.toggle('active', model === 'fanfest');
-  btnAirports.classList.toggle('active', model === 'airports');
 
   // Show/hide sections
   nrgSection.style.display = model === 'nrg' ? 'block' : 'none';
   fanfestSection.style.display = model === 'fanfest' ? 'block' : 'none';
-  airportsSection.style.display = model === 'airports' ? 'block' : 'none';
 
   // Initialize profile chart for the active model
   if (model === 'nrg') {
@@ -192,28 +177,12 @@ function initializeSliders() {
   updateSliderBackground(fanfestEgressTransit);
   updateSliderBackground(fanfestEgressTNC);
   updateSliderBackground(fanfestEgressWalkBike);
-
-  // Airports sliders
-  const airportsIngressTransit = document.getElementById('airports_ingressTransit');
-  const airportsIngressTNC = document.getElementById('airports_ingressTNC');
-  const airportsIngressWalkBike = document.getElementById('airports_ingressWalkBike');
-  const airportsEgressTransit = document.getElementById('airports_egressTransit');
-  const airportsEgressTNC = document.getElementById('airports_egressTNC');
-  const airportsEgressWalkBike = document.getElementById('airports_egressWalkBike');
-
-  updateSliderBackground(airportsIngressTransit);
-  updateSliderBackground(airportsIngressTNC);
-  updateSliderBackground(airportsIngressWalkBike);
-  updateSliderBackground(airportsEgressTransit);
-  updateSliderBackground(airportsEgressTNC);
-  updateSliderBackground(airportsEgressWalkBike);
 }
 
 function setupEventListeners() {
   // ========== MODEL SELECTOR BUTTONS ==========
   btnNRG.addEventListener('click', () => switchModel('nrg'));
   btnFanFest.addEventListener('click', () => switchModel('fanfest'));
-  btnAirports.addEventListener('click', () => switchModel('airports'));
 
   // ========== PART 1: GENERAL PARAMETERS ==========
 
@@ -325,9 +294,6 @@ function setupEventListeners() {
 
   // ========== PART 2: FAN FEST MODEL-SPECIFIC PARAMETERS ==========
   setupFanFestListeners();
-
-  // ========== PART 2: AIRPORTS MODEL-SPECIFIC PARAMETERS ==========
-  setupAirportsListeners();
 
   // ========== IMPORT/EXPORT BUTTONS ==========
   // Import scenario button - toggle dropdown
@@ -1040,8 +1006,49 @@ function generateDefaultProfilesFanFest() {
   }
 
   // Round to 1 decimal place
-  state.fanfest.ingressProfile = ingressProfile.map(v => Math.round(v * 10) / 10);
-  state.fanfest.egressProfile = egressProfile.map(v => Math.round(v * 10) / 10);
+  // Ingress: use specified default profile (6:00–23:00), already summing to 100%
+  state.fanfest.ingressProfile = [
+    0.0,  // 6:00
+    4.0,  // 7:00
+    13.0, // 8:00
+    17.0, // 9:00
+    15.0, // 10:00
+    11.0, // 11:00
+    7.0,  // 12:00
+    6.0,  // 13:00
+    6.0,  // 14:00
+    7.0,  // 15:00
+    5.0,  // 16:00
+    3.0,  // 17:00
+    3.0,  // 18:00
+    3.0,  // 19:00
+    0.0,  // 20:00
+    0.0,  // 21:00
+    0.0,  // 22:00
+    0.0   // 23:00
+  ];
+
+  // Egress: use specified default profile (6:00–23:00), already summing to 100%
+  state.fanfest.egressProfile = [
+    0.0, // 6:00
+    0.0, // 7:00
+    2.0, // 8:00
+    4.0, // 9:00
+    5.0, // 10:00
+    6.0, // 11:00
+    8.0, // 12:00
+    10.0,// 13:00
+    12.0,// 14:00
+    13.0,// 15:00
+    12.0,// 16:00
+    10.0,// 17:00
+    8.0, // 18:00
+    5.0, // 19:00
+    3.0, // 20:00
+    2.0, // 21:00
+    0.0, // 22:00
+    0.0  // 23:00
+  ];
 
   // Final adjustment to ensure exactly 100%
   const finalIngressSum = state.fanfest.ingressProfile.reduce((a, b) => a + b, 0);
