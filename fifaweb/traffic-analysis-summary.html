@@ -599,14 +599,19 @@
 
           <section>
             <h4 style="margin:0 0 6px;">How TDM Works</h4>
-            <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-              <li><strong>Work From Home</strong> – Telecommuting eliminates the daily commute trip entirely, providing the single largest lever for reducing peak period vehicle demand.</li>
-              <li><strong>Flexible Timing</strong> – Staggering start and end times spreads demand across the day, reducing the sharp spike that creates gridlock during peak windows.</li>
-              <li><strong>Avoid Busy Areas</strong> – Routing around congestion hotspots like Downtown, NRG Stadium, and the Galleria distributes vehicle loads more evenly across the network.</li>
-              <li><strong>Alternative Modes</strong> – Public transit, carpooling, biking, and walking move more people per lane — reducing vehicle trips while maintaining overall mobility.</li>
-              <li><strong>Plan Ahead</strong> – Advance trip planning using real-time data allows travelers to choose optimal routes, modes, and departure times.</li>
-              <li><strong>Make Fewer Trips</strong> – Combining errands, trip chaining, and online alternatives reduce the total number of vehicle trips generated.</li>
-            </ul>
+            <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr);gap:18px;align-items:center;">
+              <div style="display:flex;justify-content:center;">
+                <img id="pmTdmHexImg" src="data/TDM Scenario/TDM image.png" alt="TDM strategy hexagon diagram" style="max-width:340px;width:100%;height:auto;display:block;cursor:pointer;" />
+              </div>
+              <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                <li><strong>Work From Home</strong> – Telecommuting eliminates the daily commute trip entirely, providing the single largest lever for reducing peak period vehicle demand.</li>
+                <li><strong>Flexible Timing</strong> – Staggering start and end times spreads demand across the day, reducing the sharp spike that creates gridlock during peak windows.</li>
+                <li><strong>Avoid Busy Areas</strong> – Routing around congestion hotspots like Downtown, NRG Stadium, and the Galleria distributes vehicle loads more evenly across the network.</li>
+                <li><strong>Alternative Modes</strong> – Public transit, carpooling, biking, and walking move more people per lane — reducing vehicle trips while maintaining overall mobility.</li>
+                <li><strong>Plan Ahead</strong> – Advance trip planning using real-time data allows travelers to choose optimal routes, modes, and departure times.</li>
+                <li><strong>Make Fewer Trips</strong> – Combining errands, trip chaining, and online alternatives reduce the total number of vehicle trips generated.</li>
+              </ul>
+            </div>
           </section>
 
           <section>
@@ -1645,6 +1650,9 @@
       openImageInModal(this);
     });
     document.getElementById('pmTdmVmtVht')?.addEventListener('click', function() {
+      openImageInModal(this);
+    });
+    document.getElementById('pmTdmHexImg')?.addEventListener('click', function() {
       openImageInModal(this);
     });
     pmBottlenecksImageModalClose?.addEventListener('click', closeBottlenecksImageModal);
