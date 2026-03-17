@@ -54,7 +54,8 @@
         }
       },
       tdm_scenario: {
-        label: 'TDM Scenario'
+        label: 'TDM Scenario',
+        value: 'tdm_scenario'
       },
       transit_scenario: {
         label: 'Transit Scenario'
@@ -214,6 +215,11 @@
       const node = PM_TREE[mainKey];
       if (node && node.children && Object.keys(node.children).length > 0) {
         renderSubColumn(mainKey);
+        return;
+      }
+      // Allow main-level leaf nodes (like TDM Scenario)
+      if (node && node.value) {
+        handleLeafSelection(mainKey, null, null);
       }
     }
 
@@ -246,7 +252,7 @@
       const subNode = subKey ? mainNode.children[subKey] : null;
       const leafNode = subSubKey
         ? mainNode.children[subKey].children[subSubKey]
-        : subNode;
+        : (subNode || mainNode);
 
       if (!leafNode || !leafNode.value) return;
 

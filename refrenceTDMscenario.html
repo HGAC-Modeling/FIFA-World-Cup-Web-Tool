@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Demand Management — FIFA World Cup Houston 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E05A1A;
+    --orange-light: #F47340;
+    --orange-pale: #FDF0E8;
+    --dark: #111111;
+    --mid: #2A2A2A;
+    --muted: #6B6B6B;
+    --light: #F5F5F3;
+    --white: #FFFFFF;
+    --border: #E8E4DF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(224,90,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(224,90,26,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-nav .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--white);
+  }
+
+  .hero-nav .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--orange-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(224,90,26,0.4);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    max-width: 900px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-title span {
+    color: var(--orange);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    font-weight: 300;
+  }
+
+  .hero-footer {
+    display: flex;
+    gap: 3rem;
+    padding: 2.5rem 4rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hero-stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .hero-stat .num span { color: var(--orange); }
+
+  .hero-stat .lbl {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+    font-weight: 300;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    right: 4rem;
+    bottom: 3rem;
+    writing-mode: vertical-rl;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    z-index: 2;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--orange);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--dark);
+    margin-bottom: 3rem;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    background: var(--white);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .how-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .how-card:hover { background: var(--orange-pale); }
+
+  .how-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.25s;
+  }
+
+  .how-card:hover .num { color: rgba(224,90,26,0.2); }
+
+  .how-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--dark);
+  }
+
+  .how-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .how-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .how-icon svg { width: 18px; height: 18px; fill: white; }
+
+  /* ── MOBILITY ── */
+  .mobility {
+    background: var(--dark);
+    color: white;
+  }
+
+  .mobility .section-title { color: white; }
+
+  .mobility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .mob-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2.2rem;
+    border-radius: 4px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .mob-card:hover {
+    border-color: rgba(224,90,26,0.4);
+    background: rgba(224,90,26,0.05);
+  }
+
+  .mob-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    color: var(--orange-light);
+  }
+
+  .mob-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .mob-card li {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.65);
+    padding-left: 1.2rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .mob-card li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 0.7rem;
+    top: 0.1em;
+  }
+
+  /* ── WHY TDM ── */
+  .why {
+    background: var(--light);
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .why-intro p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .why-intro p strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .benefit-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    transition: padding-left 0.2s;
+  }
+
+  .benefit-item:hover { padding-left: 0.5rem; }
+  .benefit-item:first-child { border-top: 1px solid var(--border); }
+
+  .benefit-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+  }
+
+  .benefit-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .benefit-item p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── STRATEGY ── */
+  .strategy {
+    background: var(--white);
+  }
+
+  .strategy-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    counter-reset: step;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    counter-increment: step;
+    align-items: flex-start;
+  }
+
+  .step:first-child { border-top: 1px solid var(--border); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2rem;
+    text-align: center;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+    padding-top: 0.1rem;
+  }
+
+  .step p strong { color: var(--dark); font-weight: 600; }
+
+  .target-box {
+    background: var(--orange);
+    padding: 2.5rem;
+    color: white;
+  }
+
+  .target-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+
+  .target-group {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    align-items: flex-start;
+  }
+
+  .target-group:last-child { border-bottom: none; }
+
+  .tg-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: rgba(255,255,255,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .tg-info h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.2rem;
+  }
+
+  .tg-info p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── MODEL SCENARIO ── */
+  .model {
+    background: var(--light);
+  }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .model-stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .model-stat-card:hover::after { transform: scaleX(1); }
+
+  .model-stat-card .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .model-stat-card .label {
+    font-size: 0.85rem;
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .model-stat-card .sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .model-desc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .model-desc-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .model-desc-card h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .model-desc-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── TRAVEL TIME TABLE ── */
+  .results {
+    background: var(--dark);
+    color: white;
+  }
+
+  .results .section-title { color: white; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .result-table caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    padding-bottom: 1rem;
+  }
+
+  .result-table th {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding: 0.75rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: left;
+  }
+
+  .result-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  .result-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .result-table .pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--orange-light);
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  /* ── SUMMARY ── */
+  .summary {
+    background: var(--white);
+  }
+
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  .sum-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+
+  .sum-card:hover { background: var(--orange-pale); }
+
+  .sum-card .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .sum-card h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .sum-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  footer .arcadis {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label { animation: fadeUp 0.6s ease both; }
+  .hero-title { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-desc { animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-footer { animation: fadeUp 0.7s 0.3s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    section { padding: 4rem 2rem; }
+    .hero-nav { padding: 1.5rem 2rem; }
+    .hero-body { padding: 3rem 2rem 1.5rem; }
+    .hero-footer { padding: 1.5rem 2rem; gap: 2rem; flex-wrap: wrap; }
+    .hero-scroll { display: none; }
+    .how-grid { grid-template-columns: 1fr 1fr; }
+    .mobility-grid { grid-template-columns: 1fr; }
+    .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .strategy-layout { grid-template-columns: 1fr; }
+    .model-grid { grid-template-columns: 1fr 1fr; }
+    .model-desc { grid-template-columns: 1fr; }
+    .tables-grid { grid-template-columns: 1fr; }
+    .summary-cards { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 580px) {
+    .how-grid { grid-template-columns: 1fr; }
+    .model-grid { grid-template-columns: 1fr; }
+    .summary-cards { grid-template-columns: 1fr; }
+    .hero-title { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <nav class="hero-nav">
+    <div class="brand">TDM / Houston 2026</div>
+    <div class="tag">Arcadis × H-GAC</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-label">FIFA World Cup Scenario Planning</div>
+    <h1 class="hero-title">Travel<br>Demand<br><span>Management</span></h1>
+    <p class="hero-desc">Strategies and policies to enhance transportation system efficiency by reducing overall travel demand — keeping Houston moving during the world's biggest sporting event.</p>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-stat">
+      <div class="num">2.84<span>M</span></div>
+      <div class="lbl">Households Served</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">200<span>M</span></div>
+      <div class="lbl">VMT on a typical weekday</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">27.3<span>M</span></div>
+      <div class="lbl">Person trips daily</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">5–10<span>%</span></div>
+      <div class="lbl">Target trip reduction</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+
+<!-- ── HOW TDM WORKS ── -->
+<section class="how">
+  <div class="section-label">Core Strategies</div>
+  <h2 class="section-title">How TDM Works</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="num">01</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <h3>Work From Home</h3>
+      <p>Telecommuting eliminates the daily commute trip entirely, providing the single largest lever for reducing peak period vehicle demand.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">02</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+      </div>
+      <h3>Flexible Timing</h3>
+      <p>Staggering start and end times spreads demand across the day, reducing the sharp spike that creates gridlock during peak windows.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">03</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3>Avoid Busy Areas</h3>
+      <p>Routing around congestion hotspots like Downtown, NRG Stadium, and the Galleria distributes vehicle loads more evenly across the network.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">04</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>
+      </div>
+      <h3>Alternative Modes</h3>
+      <p>Public transit, carpooling, biking, and walking move more people per lane — reducing vehicle trips while maintaining overall mobility.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">05</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+      </div>
+      <h3>Plan Ahead</h3>
+      <p>Advance trip planning using real-time data allows travelers to make smarter decisions — choosing optimal routes, modes, and departure times.</p>
+    </div>
+    <div class="how-card">
+      <div class="num">06</div>
+      <div class="how-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <h3>Make Fewer Trips</h3>
+      <p>Combining errands, trip chaining, and online alternatives reduce the total number of vehicle trips generated — less demand means less congestion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── MOBILITY IN THE REGION ── -->
+<section class="mobility">
+  <div class="section-label">Context</div>
+  <h2 class="section-title">Mobility in the Region</h2>
+  <div class="mobility-grid">
+    <div class="mob-card">
+      <h3>Houston Today</h3>
+      <ul>
+        <li>One of the most developed highway transportation systems in the world</li>
+        <li>Serves 2.84 million households (8-county estimate for 2026)</li>
+        <li>27.3 million person trips and 21.7 million vehicle trips on a typical weekday</li>
+        <li>200 million vehicle miles traveled daily</li>
+        <li>High recurring congestion on I-610, BW 8, I-10, I-45, I-69, SH 288, US 290 &amp; SH 6</li>
+      </ul>
+    </div>
+    <div class="mob-card">
+      <h3>FIFA World Cup Impact</h3>
+      <ul>
+        <li>Thousands of international and domestic visitors arriving, staying, and departing during the event</li>
+        <li>Increased traffic in and around NRG Stadium, Fan Fest, airports and tourist hotspots (Downtown, Galleria, NASA)</li>
+        <li>High demand for hotels, restaurants, flights, transit, and rideshare</li>
+        <li>World Cup demand overlaps directly with the region's highest congestion areas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY TDM ── -->
+<section class="why">
+  <div class="why-layout">
+    <div class="why-intro">
+      <div class="section-label">The Case</div>
+      <h2 class="section-title">Why TDM</h2>
+      <p>As any Houstonian knows, it doesn't take much for traffic to break down during peak hours on key roadways on a typical day.</p>
+      <p>During FIFA World Cup, an <strong>already saturated transportation system</strong> will experience significant additional demand.</p>
+      <p>Effective TDM can help reduce background traffic so the system handles World Cup demand at a <strong>similar level of service as a typical day</strong>.</p>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom: 1.5rem;">TDM Benefits</div>
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="benefit-dot"></div>
+          <div>
+            <h4>Reduce Peak Period Congestion</h4>
+            <p>Lowers vehicle demand during both peak and peak-shoulder periods, creating measurable relief on the most congested corridors.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-dot"></div>
+          <div>
+            <h4>Improve Travel Time Reliability</h4>
+            <p>Especially critical before game start (9:00–11:00 AM) and after game end (2:00–4:00 PM) — when most event trips occur.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-dot"></div>
+          <div>
+            <h4>Reduce Congestion at Fan Fest</h4>
+            <p>Decreases vehicle trips and parking pressure in Downtown and EaDo during Fan Festival activities throughout the tournament.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-dot"></div>
+          <div>
+            <h4>Buffer for Non-Recurring Events</h4>
+            <p>Creates headroom to absorb incidents, accidents, and weather-related disruptions that would otherwise cascade into gridlock.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRATEGY ── -->
+<section class="strategy">
+  <div class="section-label">Approach</div>
+  <h2 class="section-title">Recommended TDM Strategy</h2>
+  <div class="strategy-layout">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p><strong>Keep the excitement alive.</strong> Messaging must maintain the thrill of the World Cup — never create panic or anxiety about travel conditions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p><strong>Communication is the key.</strong> Keep people informed so they can make good decisions. Provide timely information to nudge behavior in the right direction.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p><strong>Use personas to simplify.</strong> E.g. "If you're a resident in Katy who wants to visit Fan Fest, here's what you need to know." Make guidance personal and actionable.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p><strong>Target significant trip reduction.</strong> Effective TDM needs especially strong results inside and around I-610. Goal: <strong>5–10% reduction in total daily trips</strong>.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <p><strong>Smart commute options.</strong> Coordinate with Game Plan — Commute Solutions for employer engagement and carpool/transit incentive programs.</p>
+      </div>
+    </div>
+
+    <div class="target-box">
+      <h3>Target Groups for TDM Outreach</h3>
+      <div class="target-group">
+        <div class="tg-rank">1</div>
+        <div class="tg-info">
+          <h4>Flexible Residents & Workers</h4>
+          <p>Can adjust travel times or routes based on accurate, timely information. Highest TDM impact.</p>
+        </div>
+      </div>
+      <div class="target-group">
+        <div class="tg-rank">2</div>
+        <div class="tg-info">
+          <h4>Event-Related Travellers</h4>
+          <p>Visitors and local participants generating extra demand. Can be guided to optimal arrival windows and modes.</p>
+        </div>
+      </div>
+      <div class="target-group">
+        <div class="tg-rank">3</div>
+        <div class="tg-info">
+          <h4>Fixed Schedule Commuters</h4>
+          <p>Workers and residents who cannot change or delay trips. Benefit from route guidance and transit alternatives.</p>
+        </div>
+      </div>
+      <div class="target-group">
+        <div class="tg-rank">4</div>
+        <div class="tg-info">
+          <h4>Essential Service Providers</h4>
+          <p>Must travel to deliver critical services. Require priority routing and real-time incident information.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODEL SCENARIO ── -->
+<section class="model">
+  <div class="section-label">Analysis</div>
+  <h2 class="section-title">TDM Model Scenario</h2>
+
+  <div class="model-grid">
+    <div class="model-stat-card">
+      <div class="big">20%</div>
+      <div class="label">Reduction in HBW Trips</div>
+      <div class="sub">Home-based work trips where destination is inside BW 8, excluding Texas Medical Center.</div>
+    </div>
+    <div class="model-stat-card">
+      <div class="big">1,760</div>
+      <div class="label">Traffic Analysis Zones</div>
+      <div class="sub">Out of 5,217 regional TAZs — representing approximately 40% of total regional employment.</div>
+    </div>
+    <div class="model-stat-card">
+      <div class="big">40%</div>
+      <div class="label">Regional Employment Covered</div>
+      <div class="sub">Selected TAZs inside BW 8 represent the highest-density employment core of the Houston region.</div>
+    </div>
+  </div>
+
+  <div class="model-desc">
+    <div class="model-desc-card">
+      <h4>Baseline Scenario</h4>
+      <p>Typical weekday trips combined with additional game day trips to NRG Stadium and Fan Fest. Represents the "do nothing" case — business as usual with World Cup overlay.</p>
+    </div>
+    <div class="model-desc-card">
+      <h4>TDM Scenario</h4>
+      <p>A 20% reduction applied to home-based work trips inside BW 8, focused solely on telecommuting. Both scenarios were modeled in the H-GAC regional travel demand model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS ── -->
+<section class="results">
+  <div class="section-label">Findings</div>
+  <h2 class="section-title">Origin-Destination Travel Time</h2>
+
+  <div class="tables-grid">
+    <div class="table-wrap">
+      <table class="result-table">
+        <caption>AM Peak Period (6 AM – 9 AM) — Average Inbound Travel Time</caption>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Baseline</th>
+            <th>TDM</th>
+            <th>Savings</th>
+            <th>Improv.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I-69</td>
+            <td>Sugar Land</td>
+            <td>Downtown</td>
+            <td>34.9 min</td>
+            <td>33.3 min</td>
+            <td>1.6 min</td>
+            <td><span class="pct">5%</span></td>
+          </tr>
+          <tr>
+            <td>Westpark Tollway &amp; I-69</td>
+            <td>Alief</td>
+            <td>Downtown</td>
+            <td>26.6 min</td>
+            <td>25.1 min</td>
+            <td>1.5 min</td>
+            <td><span class="pct">6%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="result-table">
+        <caption>PM Peak Period (3 PM – 7 PM) — Average Outbound Travel Time</caption>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Baseline</th>
+            <th>TDM</th>
+            <th>Savings</th>
+            <th>Improv.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I-69</td>
+            <td>Downtown</td>
+            <td>Sugar Land</td>
+            <td>42.0 min</td>
+            <td>40.3 min</td>
+            <td>1.8 min</td>
+            <td><span class="pct">4%</span></td>
+          </tr>
+          <tr>
+            <td>Westpark Tollway &amp; I-69</td>
+            <td>Downtown</td>
+            <td>Alief</td>
+            <td>32.4 min</td>
+            <td>30.7 min</td>
+            <td>1.6 min</td>
+            <td><span class="pct">5%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUMMARY ── -->
+<section class="summary">
+  <div class="section-label">Scenario Summary</div>
+  <h2 class="section-title">TDM Scenario Summary</h2>
+  <div class="summary-cards">
+    <div class="sum-card">
+      <div class="big">9%</div>
+      <h4>AM Travel Time Improvement</h4>
+      <p>Average travel time improvement on and inside I-610 during the AM peak period.</p>
+    </div>
+    <div class="sum-card">
+      <div class="big">6%</div>
+      <h4>PM Travel Time Improvement</h4>
+      <p>Average travel time improvement on and inside I-610 during the PM peak period.</p>
+    </div>
+    <div class="sum-card">
+      <div class="big">25%</div>
+      <h4>Max Savings on Congested Routes</h4>
+      <p>For peak hour and severely congested routes, travel time savings can be as high as 25%.</p>
+    </div>
+    <div class="sum-card">
+      <div class="big">5–10%</div>
+      <h4>Most Roadways Improved</h4>
+      <p>Most key roadways with recurring congestion show a speed improvement of 5–10% or more across peak periods.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="brand">TDM / Houston 2026</div>
+  <p>Prepared by Arcadis in partnership with H-GAC for FIFA World Cup scenario planning.</p>
+  <div class="arcadis">Arcadis</div>
+</footer>
+
+</body>
+</html>
