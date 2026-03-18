@@ -14,7 +14,8 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;font:14px/1.4 Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink)}
+html{height:100%;scrollbar-gutter:stable}
+body{margin:0;font:14px/1.4 Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;overflow-y:scroll}
 
 header{background:var(--bg);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
 .tabs{display:flex;gap:20px;align-items:center}
@@ -22,11 +23,11 @@ header{background:var(--bg);color:#fff;display:flex;align-items:center;justify-c
 .tab.active{background:#fff;color:var(--bg);font-weight:bold}
 .logo{height:50px}
 
-main{padding:20px;max-width:90vw;margin:0 auto}
+main{padding:20px;max-width:90vw;margin:0 auto;flex:1 0 auto}
 body[data-page="big-data-analysis"] main{max-width:100%;margin:0}
 .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
 .map-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;height:1350px}
-.pm-tdm-card{height:auto;max-height:calc(100vh - 220px);overflow:auto;background:linear-gradient(180deg,#f4f3ff 0,#ffffff 35%,#fff3e6 100%)}
+.pm-tdm-card{height:auto;max-height:calc(100vh - 132px);overflow-x:hidden;overflow-y:scroll;scrollbar-gutter:stable;background:linear-gradient(180deg,#f4f3ff 0,#ffffff 35%,#fff3e6 100%)}
 .pm-tdm-card h3,.pm-tdm-card h4{color:var(--accent)}
 .pm-tdm-card section{border-radius:12px;padding:12px 14px;background:rgba(255,255,255,0.96);box-shadow:0 10px 24px rgba(15,23,42,0.08);border:1px solid rgba(148,163,184,0.4)}
 .pm-tdm-card section:first-of-type{border-left:5px solid var(--accent)}
@@ -38,6 +39,19 @@ body[data-page="big-data-analysis"] main{max-width:100%;margin:0}
 .pm-tdm-card table caption{color:var(--muted)}
 .pm-tdm-card section:nth-of-type(6) .card .bd{background:linear-gradient(145deg,#fef3c7,#fffbeb)}
 .pm-tdm-card section:last-of-type .card .bd{background:linear-gradient(145deg,#e0f2fe,#eff6ff)}
+.pm-tdm-layout{display:grid;grid-template-columns:240px clamp(1060px,72vw,1530px);gap:20px;align-items:flex-start;width:100%}
+.pm-tdm-tabs{display:flex;flex-direction:column;gap:8px;padding:8px 0;position:sticky;top:0;align-self:flex-start;max-height:calc(100vh - 280px);overflow-x:hidden;overflow-y:scroll;scrollbar-gutter:stable;overscroll-behavior:contain}
+.pm-tdm-panels{min-width:0;width:100%}
+.pm-tdm-tab{border:none;border-radius:999px;padding:8px 14px;text-align:left;font-size:14px;font-weight:600;color:var(--muted);background:transparent;cursor:pointer;transition:background .15s ease,color .15s ease,transform .1s ease}
+.pm-tdm-tab:hover{background:rgba(79,70,229,0.06);color:var(--ink);transform:translateX(1px)}
+.pm-tdm-tab.pm-tdm-tab-active{background:linear-gradient(90deg,var(--accent),#4f46e5);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,0.35);transform:translateX(2px)}
+.pm-tdm-panels{display:flex;flex-direction:column;gap:18px;min-height:260px;min-width:0;width:100%;max-width:100%;contain:layout paint}
+.pm-tdm-panel{display:none;flex-direction:column;gap:18px}
+.pm-tdm-panel.pm-tdm-panel-active{display:flex}
+@media (max-width: 900px){
+  .pm-tdm-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .pm-tdm-tabs{flex-direction:row;flex-wrap:wrap}
+}
 .map-card img{max-width:100%;height:auto;object-fit:contain;display:block}
 
 /* WC Trips Flow Patterns: full-width layout, fill viewport */
@@ -153,7 +167,7 @@ th,td{padding:6px;border-bottom:1px solid #eee;text-align:left}
 svg.chart{width:100%;height:160px}
 /* Profile Analysis Charts - Increased height */
 #arrivalChart.chart, #departureChart.chart{height:275px}
-footer{background:var(--bg);color:#fff;padding:20px 20px;margin-top:40px}
+footer{background:var(--bg);color:#fff;padding:20px 20px;margin-top:auto}
 .footer-inner{max-width:90vw;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .footer-contact h4{margin:0 0 4px;font-size:16px}
 .footer-contact p{margin:0;font-size:14px}

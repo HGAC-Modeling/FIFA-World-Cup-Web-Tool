@@ -8,14 +8,13 @@ let nrgClosuresMap = null;
 let fanfestClosuresMap = null;
 let priorityRoutesMap = null;
 let plannedConstructionMap = null;
-let transitSupplyMap = null;
 let hotelsMap = null;
 
 // Priority routes data for table
 let priorityRoutesData = [];
 
 // Tab state
-let activeTab = 'roadNetwork'; // 'roadNetwork', 'transitService', or 'parkingRideshare'
+let activeTab = 'roadNetwork'; // 'roadNetwork' or 'parkingRideshare'
 
 /**
  * Switch between category tabs
@@ -26,22 +25,18 @@ function switchTab(tab) {
 
   // Get tab buttons
   const btnRoadNetwork = document.getElementById('btnRoadNetwork');
-  const btnTransitService = document.getElementById('btnTransitService');
   const btnParkingRideshare = document.getElementById('btnParkingRideshare');
 
   // Get sections
   const roadNetworkSection = document.getElementById('roadNetworkSection');
-  const transitServiceSection = document.getElementById('transitServiceSection');
   const parkingRideshareSection = document.getElementById('parkingRideshareSection');
 
   // Update button states
   btnRoadNetwork.classList.toggle('active', tab === 'roadNetwork');
-  btnTransitService.classList.toggle('active', tab === 'transitService');
   btnParkingRideshare.classList.toggle('active', tab === 'parkingRideshare');
 
   // Show/hide sections
   roadNetworkSection.style.display = tab === 'roadNetwork' ? 'block' : 'none';
-  transitServiceSection.style.display = tab === 'transitService' ? 'block' : 'none';
   parkingRideshareSection.style.display = tab === 'parkingRideshare' ? 'block' : 'none';
 
   // Re-invalidate maps when switching tabs to ensure proper rendering
@@ -51,10 +46,6 @@ function switchTab(tab) {
       if (fanfestClosuresMap) fanfestClosuresMap.invalidateSize();
       if (priorityRoutesMap) priorityRoutesMap.invalidateSize();
       if (plannedConstructionMap) plannedConstructionMap.invalidateSize();
-    }, 100);
-  } else if (tab === 'transitService') {
-    setTimeout(() => {
-      if (transitSupplyMap) transitSupplyMap.invalidateSize();
     }, 100);
   }
 }
@@ -252,90 +243,6 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
 }
 
 /**
- * Creates a transit supply map with GeoJSON circle polygons
- * @param {string} containerId - The ID of the HTML element to contain the map
- * @param {string} geojsonPath - Path to the GeoJSON file
- * @returns {object} Leaflet map instance
- */
-async function createTransitSupplyMap(containerId, geojsonPath) {
-  // Initialize the map with basic settings
-  const map = L.map(containerId, {
-    scrollWheelZoom: true,
-    zoomControl: true
-  });
-
-  // Add Esri satellite imagery tile layer
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
-    maxZoom: 19
-  }).addTo(map);
-
-  try {
-    // Fetch the GeoJSON data
-    const response = await fetch(geojsonPath);
-    const geojsonData = await response.json();
-
-    // Color mapping for each category
-    const colorMap = {
-      'High Visitor Locations': '#ef4444',      // Red
-      'Park & Ride Locations': '#22c55e',       // Green
-      'First / Last Mile': '#f59e0b'            // Orange
-    };
-
-    // Find the Park & Ride feature to center on it
-    let parkRideFeature = null;
-    geojsonData.features.forEach(feature => {
-      if (feature.properties.description === 'Park & Ride Locations') {
-        parkRideFeature = feature;
-      }
-    });
-
-    // Add GeoJSON layer to the map
-    const geojsonLayer = L.geoJSON(geojsonData, {
-      style: function(feature) {
-        const description = feature.properties.description;
-        const color = colorMap[description] || '#666666';
-
-        return {
-          color: color,
-          weight: 5,
-          opacity: 1,
-          fillOpacity: 0
-        };
-      },
-      onEachFeature: function(feature, layer) {
-        // Add tooltip with description on mouseover
-        if (feature.properties && feature.properties.description) {
-          layer.bindTooltip(feature.properties.description, {
-            permanent: false,
-            sticky: true,
-            className: 'transit-supply-tooltip'
-          });
-        }
-      }
-    }).addTo(map);
-
-    // Center on Park & Ride feature and fit to its bounds with zoom limit
-    if (parkRideFeature) {
-      const parkRideLayer = L.geoJSON(parkRideFeature);
-      const bounds = parkRideLayer.getBounds();
-      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 11 });
-    } else {
-      // Fallback: fit all features
-      const bounds = geojsonLayer.getBounds();
-      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
-    }
-
-  } catch (error) {
-    console.error('Error loading GeoJSON:', error);
-    // Set a default view if GeoJSON loading fails
-    map.setView([29.7604, -95.3698], 10);
-  }
-
-  return map;
-}
-
-/**
  * Initialize all maps on the page
  */
 async function initializeMaps() {
@@ -366,12 +273,6 @@ async function initializeMaps() {
   // Planned Construction Map (placeholder)
   plannedConstructionMap = createPlaceholderMap('plannedConstructionMap', 'Planned Construction Map');
 
-  // Transit Supply Map with GeoJSON circle polygons
-  transitSupplyMap = await createTransitSupplyMap(
-    'transitSupplyMap',
-    'data/transit_supply_map_circles.geojson'
-  );
-
   // Hotels map using converted WGS84 GeoJSON
   hotelsMap = await createHotelsMap(
     'hotelsMap',
@@ -391,111 +292,6 @@ function updateSliderGradient(slider) {
 
   // Apply gradient background: gradient to the left of thumb, gray to the right
   slider.style.background = `linear-gradient(to right, #5b6cf8 0%, #9333ea ${percentage}%, #e0e0e0 ${percentage}%, #e0e0e0 100%)`;
-}
-
-/**
- * Initialize holistic transit outlook sliders and event listeners
- */
-function initializeHolisticTransit() {
-  // List of all holistic transit categories
-  const categories = [
-    'firstlast',
-    'highvisitor',
-    'parkride'
-  ];
-
-  // Function to calculate and update total holistic capacity
-  function updateTotalHolisticCapacity() {
-    let total = 0;
-    categories.forEach(category => {
-      const slider = document.getElementById(`holistic_${category}`);
-      if (slider) {
-        total += parseInt(slider.value);
-      }
-    });
-
-    // Update the display
-    const totalDisplay = document.getElementById('totalHolisticCapacity');
-    if (totalDisplay) {
-      totalDisplay.textContent = total.toLocaleString();
-    }
-  }
-
-  // Set up event listeners for each category slider
-  categories.forEach(category => {
-    const slider = document.getElementById(`holistic_${category}`);
-    const valueDisplay = document.getElementById(`holistic_${category}Value`);
-
-    if (slider && valueDisplay) {
-      // Initialize gradient
-      updateSliderGradient(slider);
-
-      // Update display, gradient, and total when slider changes
-      slider.addEventListener('input', function() {
-        valueDisplay.textContent = parseInt(this.value).toLocaleString();
-        updateSliderGradient(this);
-        updateTotalHolisticCapacity();
-      });
-    }
-  });
-
-  // Initial calculation
-  updateTotalHolisticCapacity();
-}
-
-/**
- * Initialize transit service sliders and event listeners
- */
-function initializeTransitService() {
-  // List of all transit agencies
-  const agencies = [
-    'galveston',
-    'harris',
-    'brazos',
-    'conroe',
-    'colorado',
-    'gulfcoast',
-    'fortbend',
-    'woodlands'
-  ];
-
-  // Function to calculate and update total transit capacity
-  function updateTotalTransitCapacity() {
-    let total = 0;
-    agencies.forEach(agency => {
-      const slider = document.getElementById(`transit_${agency}`);
-      if (slider) {
-        total += parseInt(slider.value);
-      }
-    });
-
-    // Update the display
-    const totalDisplay = document.getElementById('totalTransitCapacity');
-    if (totalDisplay) {
-      totalDisplay.textContent = total.toLocaleString();
-    }
-  }
-
-  // Set up event listeners for each agency slider
-  agencies.forEach(agency => {
-    const slider = document.getElementById(`transit_${agency}`);
-    const valueDisplay = document.getElementById(`transit_${agency}Value`);
-
-    if (slider && valueDisplay) {
-      // Initialize gradient
-      updateSliderGradient(slider);
-
-      // Update display, gradient, and total when slider changes
-      slider.addEventListener('input', function() {
-        valueDisplay.textContent = parseInt(this.value).toLocaleString();
-        updateSliderGradient(this);
-        updateTotalTransitCapacity();
-      });
-    }
-  });
-
-  // Initial calculation
-  updateTotalTransitCapacity();
 }
 
 /**
@@ -671,12 +467,6 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize all placeholder maps
   initializeMaps();
 
-  // Initialize holistic transit functionality
-  initializeHolisticTransit();
-
-  // Initialize transit service functionality
-  initializeTransitService();
-
   // Initialize parking functionality
   initializeParkingNRG();
   initializeParkingFanFest();
@@ -687,15 +477,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Set up tab switching event listeners
   const btnRoadNetwork = document.getElementById('btnRoadNetwork');
-  const btnTransitService = document.getElementById('btnTransitService');
   const btnParkingRideshare = document.getElementById('btnParkingRideshare');
 
   if (btnRoadNetwork) {
     btnRoadNetwork.addEventListener('click', () => switchTab('roadNetwork'));
-  }
-
-  if (btnTransitService) {
-    btnTransitService.addEventListener('click', () => switchTab('transitService'));
   }
 
   if (btnParkingRideshare) {
