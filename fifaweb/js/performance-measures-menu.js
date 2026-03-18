@@ -60,10 +60,6 @@
       transit_scenario: {
         label: 'Transit Scenario',
         value: 'transit_scenario'
-      },
-      recommendations: {
-        label: 'Recommendations',
-        value: 'recommendations'
       }
     };
 
