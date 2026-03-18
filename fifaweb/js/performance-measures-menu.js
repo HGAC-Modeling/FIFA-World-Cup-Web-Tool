@@ -58,10 +58,12 @@
         value: 'tdm_scenario'
       },
       transit_scenario: {
-        label: 'Transit Scenario'
+        label: 'Transit Scenario',
+        value: 'transit_scenario'
       },
       recommendations: {
-        label: 'Recommendations'
+        label: 'Recommendations',
+        value: 'recommendations'
       }
     };
 

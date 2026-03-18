@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office"
+  xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,7 +69,7 @@
       z-index: 1000;
       background: #ffffff;
       border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
       padding: 8px 0;
       display: none;
       min-width: 240px;
@@ -95,18 +97,29 @@
       box-sizing: border-box;
     }
 
-    .pm-column-main { left: 0; border-right: 1px solid #f0f0f0; }
-    .pm-column-sub { 
-      left: 240px; 
-      border-right: 1px solid #f0f0f0; 
+    .pm-column-main {
+      left: 0;
+      border-right: 1px solid #f0f0f0;
+    }
+
+    .pm-column-sub {
+      left: 240px;
+      border-right: 1px solid #f0f0f0;
       display: none;
     }
-    .pm-column-subsub { 
-      left: 480px; 
+
+    .pm-column-subsub {
+      left: 480px;
       display: none;
     }
-    .pm-column-sub.visible { display: block; }
-    .pm-column-subsub.visible { display: block; }
+
+    .pm-column-sub.visible {
+      display: block;
+    }
+
+    .pm-column-subsub.visible {
+      display: block;
+    }
 
     .pm-column-title {
       padding: 6px 16px;
@@ -171,7 +184,7 @@
     }
   </style>
 
-<!--[if gte mso 9]><xml>
+  <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
 <mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1499</mso:_dlc_DocId>
 <mso:_dlc_DocIdItemGuid msdt:dt="string">ff3bfc59-fd95-44c5-b7ce-27310ad41d97</mso:_dlc_DocIdItemGuid>
@@ -179,15 +192,19 @@
 </mso:CustomDocumentProperties>
 </xml><![endif]-->
 </head>
+
 <body>
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
       <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
-      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
-      
-      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a></div>
-      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Inputs</a></div>
+      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events
+          Analysis</a></div>
+
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a>
+      </div>
+      <div class="tab"><a href="tmp-scenario.html" style="color: inherit; text-decoration: none;">Supply Inputs</a>
+      </div>
       <div class="tab active">
         <div class="pm-container">
           <button id="pmTrigger" class="pm-trigger" type="button" aria-haspopup="true" aria-expanded="false">
@@ -212,7 +229,9 @@
           </div>
         </div>
       </div>
-      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+      <div class="tab"><a href="game-plan.html" style="color: inherit; text-decoration: none;">Game Plan</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event
+          Analysis</a></div>
     </div>
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
   </header>
@@ -238,7 +257,8 @@
             </select>
           </div>
           <div class="pm-wc-single-image">
-            <img id="pmWcSingleImg" src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_ingress.png" alt="WC Event Trips – Ingress" />
+            <img id="pmWcSingleImg" src="data/baseline_weekday/WC_trip_flow_pattern/trip_flow_WC_ingress.png"
+              alt="WC Event Trips – Ingress" />
           </div>
         </div>
       </div>
@@ -269,10 +289,12 @@
             </div>
             <div class="pm-route-right">
               <div class="pm-route-panel pm-route-panel-b">
-                <img id="pmRouteImg1b" src="data/baseline_weekday/route_travel_time/1b.png" alt="Route 1 – Ingress travel time comparison" />
+                <img id="pmRouteImg1b" src="data/baseline_weekday/route_travel_time/1b.png"
+                  alt="Route 1 – Ingress travel time comparison" />
               </div>
               <div class="pm-route-panel pm-route-panel-c">
-                <img id="pmRouteImg1c" src="data/baseline_weekday/route_travel_time/1c.png" alt="Route 1 – Egress travel time comparison" />
+                <img id="pmRouteImg1c" src="data/baseline_weekday/route_travel_time/1c.png"
+                  alt="Route 1 – Egress travel time comparison" />
               </div>
             </div>
           </div>
@@ -283,10 +305,12 @@
             </div>
             <div class="pm-route-right">
               <div class="pm-route-panel pm-route-panel-b">
-                <img id="pmRouteImg2b" src="data/baseline_weekday/route_travel_time/2b.png" alt="Route 2 – Ingress travel time comparison" />
+                <img id="pmRouteImg2b" src="data/baseline_weekday/route_travel_time/2b.png"
+                  alt="Route 2 – Ingress travel time comparison" />
               </div>
               <div class="pm-route-panel pm-route-panel-c">
-                <img id="pmRouteImg2c" src="data/baseline_weekday/route_travel_time/2c.png" alt="Route 2 – Egress travel time comparison" />
+                <img id="pmRouteImg2c" src="data/baseline_weekday/route_travel_time/2c.png"
+                  alt="Route 2 – Egress travel time comparison" />
               </div>
             </div>
           </div>
@@ -297,10 +321,12 @@
             </div>
             <div class="pm-route-right">
               <div class="pm-route-panel pm-route-panel-b">
-                <img id="pmRouteImg3b" src="data/baseline_weekday/route_travel_time/3b.png" alt="Route 3 – Ingress travel time comparison" />
+                <img id="pmRouteImg3b" src="data/baseline_weekday/route_travel_time/3b.png"
+                  alt="Route 3 – Ingress travel time comparison" />
               </div>
               <div class="pm-route-panel pm-route-panel-c">
-                <img id="pmRouteImg3c" src="data/baseline_weekday/route_travel_time/3c.png" alt="Route 3 – Egress travel time comparison" />
+                <img id="pmRouteImg3c" src="data/baseline_weekday/route_travel_time/3c.png"
+                  alt="Route 3 – Egress travel time comparison" />
               </div>
             </div>
           </div>
@@ -311,10 +337,12 @@
             </div>
             <div class="pm-route-right">
               <div class="pm-route-panel pm-route-panel-b">
-                <img id="pmRouteImg4b" src="data/baseline_weekday/route_travel_time/4b.png" alt="Route 4 – Ingress travel time comparison" />
+                <img id="pmRouteImg4b" src="data/baseline_weekday/route_travel_time/4b.png"
+                  alt="Route 4 – Ingress travel time comparison" />
               </div>
               <div class="pm-route-panel pm-route-panel-c">
-                <img id="pmRouteImg4c" src="data/baseline_weekday/route_travel_time/4c.png" alt="Route 4 – Egress travel time comparison" />
+                <img id="pmRouteImg4c" src="data/baseline_weekday/route_travel_time/4c.png"
+                  alt="Route 4 – Egress travel time comparison" />
               </div>
             </div>
           </div>
@@ -325,10 +353,12 @@
             </div>
             <div class="pm-route-right">
               <div class="pm-route-panel pm-route-panel-b">
-                <img id="pmRouteImg5b" src="data/baseline_weekday/route_travel_time/5b.png" alt="Route 5 – Ingress travel time comparison" />
+                <img id="pmRouteImg5b" src="data/baseline_weekday/route_travel_time/5b.png"
+                  alt="Route 5 – Ingress travel time comparison" />
               </div>
               <div class="pm-route-panel pm-route-panel-c">
-                <img id="pmRouteImg5c" src="data/baseline_weekday/route_travel_time/5c.png" alt="Route 5 – Egress travel time comparison" />
+                <img id="pmRouteImg5c" src="data/baseline_weekday/route_travel_time/5c.png"
+                  alt="Route 5 – Egress travel time comparison" />
               </div>
             </div>
           </div>
@@ -345,16 +375,22 @@
         </div>
         <div id="pmBottlenecksKeyMapView" class="pm-bottlenecks-key-view">
           <div class="pm-bottlenecks-key-map-wrap">
-            <img id="pmBottlenecksKeyImg" src="data/baseline_weekday/bottlenecks/key map.png" alt="Bottlenecks key map" class="pm-bottlenecks-key-img" />
+            <img id="pmBottlenecksKeyImg" src="data/baseline_weekday/bottlenecks/key map.png" alt="Bottlenecks key map"
+              class="pm-bottlenecks-key-img" />
           </div>
           <div class="pm-bottlenecks-routes">
             <h3 class="pm-bottlenecks-routes-title">Route names</h3>
             <ul class="pm-bottlenecks-route-list" id="pmBottlenecksRouteList">
-              <li><button type="button" class="pm-route-btn" data-route="1">1. I-610 West Loop (I-69 to S Post Oak Rd)</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop (S Post Oak Rd to Kirby Dr)</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="3">3. I-610 South Loop (Kirby Dr to Scott St)</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="4">4. SH 288 (I-610 South Loop to I-69)</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="5">5. I-610 West Loop (I-69 to Woodway Dr)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="1">1. I-610 West Loop (I-69 to S Post Oak
+                  Rd)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop (S Post Oak Rd to Kirby
+                  Dr)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="3">3. I-610 South Loop (Kirby Dr to Scott
+                  St)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="4">4. SH 288 (I-610 South Loop to
+                  I-69)</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="5">5. I-610 West Loop (I-69 to Woodway
+                  Dr)</button></li>
             </ul>
           </div>
         </div>
@@ -372,16 +408,23 @@
               </div>
             </div>
             <div class="pm-bottlenecks-time-labels" id="pmBottlenecksTimeLabels">
-              <span class="pm-time-label"><span class="pm-time-main">9:00</span><span class="pm-time-ampm">AM</span></span>
-              <span class="pm-time-label"><span class="pm-time-main">10:00</span><span class="pm-time-ampm">AM</span></span>
-              <span class="pm-time-label"><span class="pm-time-main">11:00</span><span class="pm-time-ampm">AM</span></span>
-              <span class="pm-time-label"><span class="pm-time-main">2:00</span><span class="pm-time-ampm">PM</span></span>
-              <span class="pm-time-label"><span class="pm-time-main">3:00</span><span class="pm-time-ampm">PM</span></span>
-              <span class="pm-time-label"><span class="pm-time-main">4:00</span><span class="pm-time-ampm">PM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">9:00</span><span
+                  class="pm-time-ampm">AM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">10:00</span><span
+                  class="pm-time-ampm">AM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">11:00</span><span
+                  class="pm-time-ampm">AM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">2:00</span><span
+                  class="pm-time-ampm">PM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">3:00</span><span
+                  class="pm-time-ampm">PM</span></span>
+              <span class="pm-time-label"><span class="pm-time-main">4:00</span><span
+                  class="pm-time-ampm">PM</span></span>
             </div>
           </div>
           <div class="pm-bottlenecks-legend-wrap">
-            <img id="pmBottlenecksLegendImg" src="data/baseline_weekday/bottlenecks/legend.png" alt="Bottlenecks legend" class="pm-bottlenecks-legend-img" />
+            <img id="pmBottlenecksLegendImg" src="data/baseline_weekday/bottlenecks/legend.png" alt="Bottlenecks legend"
+              class="pm-bottlenecks-legend-img" />
           </div>
           <div class="pm-bottlenecks-c-wrap">
             <img id="pmBottlenecksImgC" src="" alt="" />
@@ -399,13 +442,15 @@
         </div>
         <div id="pmCorridorKeyMapView" class="pm-bottlenecks-key-view">
           <div class="pm-bottlenecks-key-map-wrap">
-            <img id="pmCorridorKeyImg" src="data/baseline_weekday/corridor_volume/key map.png" alt="Key-Arterials key map" class="pm-bottlenecks-key-img" />
+            <img id="pmCorridorKeyImg" src="data/baseline_weekday/corridor_volume/key map.png"
+              alt="Key-Arterials key map" class="pm-bottlenecks-key-img" />
           </div>
           <div class="pm-bottlenecks-routes">
             <h3 class="pm-bottlenecks-routes-title">Corridor names</h3>
             <ul class="pm-bottlenecks-route-list" id="pmCorridorRouteList">
               <li><button type="button" class="pm-route-btn" data-route="1">1. Main St</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop Frontage Rd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="2">2. I-610 South Loop Frontage Rd</button>
+              </li>
               <li><button type="button" class="pm-route-btn" data-route="3">3. Buffalo Speedway</button></li>
               <li><button type="button" class="pm-route-btn" data-route="4">4. Kirby Dr</button></li>
               <li><button type="button" class="pm-route-btn" data-route="5">5. Fannin St</button></li>
@@ -416,7 +461,8 @@
               <li><button type="button" class="pm-route-btn" data-route="10">10. W Bellfort Ave</button></li>
               <li><button type="button" class="pm-route-btn" data-route="11">11. N Braeswood Blvd</button></li>
               <li><button type="button" class="pm-route-btn" data-route="12">12. S Braeswood Blvd</button></li>
-              <li><button type="button" class="pm-route-btn" data-route="13">13. Bellaire Blvd/ W Holcombe Blvd</button></li>
+              <li><button type="button" class="pm-route-btn" data-route="13">13. Bellaire Blvd/ W Holcombe Blvd</button>
+              </li>
               <li><button type="button" class="pm-route-btn" data-route="14">14. Holcombe Blvd</button></li>
               <li><button type="button" class="pm-route-btn" data-route="15">15. Harrisburg Blvd</button></li>
               <li><button type="button" class="pm-route-btn" data-route="16">16. Hirsch Rd</button></li>
@@ -483,8 +529,9 @@
           </div>
         </div>
 
-        <iframe id="mapFrame" class="map" src="https://felt.com/embed/map/Weekday-Baseline-Scenario-ISglh3tVSYq77SCNvd7ZID?loc=40.402,-111.859,14z"></iframe>
-        
+        <iframe id="mapFrame" class="map"
+          src="https://felt.com/embed/map/Weekday-Baseline-Scenario-ISglh3tVSYq77SCNvd7ZID?loc=40.402,-111.859,14z"></iframe>
+
         <!-- Analysis cards aligned with bottom of map -->
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px">
           <div class="card">
@@ -502,7 +549,8 @@
         <div class="card">
           <div class="hd">Hourly Travel Time Reliability for Key Routes</div>
           <div class="bd">
-            <div style="display:grid; gap:12px; padding:10px; grid-template-columns: repeat(3, minmax(200px,1fr)); align-items:end;">
+            <div
+              style="display:grid; gap:12px; padding:10px; grid-template-columns: repeat(3, minmax(200px,1fr)); align-items:end;">
               <div style="display:flex; flex-direction:column; gap:6px;">
                 <label for="originSelect" style="font-weight:600;">Origin</label>
                 <select id="originSelect" style="padding:6px 10px; border:1px solid #ccc; border-radius:6px;">
@@ -523,11 +571,15 @@
               </div>
             </div>
             <div id="routeResults" style="padding:10px; overflow:auto;">
-              <div style="text-align:center; color:#666; padding:20px;">Select origin, destination, and hour to view scenario performance.</div>
+              <div style="text-align:center; color:#666; padding:20px;">Select origin, destination, and hour to view
+                scenario performance.</div>
             </div>
-            <div id="routeMap" style="margin-top:16px; height:300px; border:1px solid #ddd; border-radius:6px; display:none;">
-              <div style="padding:10px; background:#f5f5f5; border-bottom:1px solid #ddd; font-weight:600;">Route Map</div>
-              <div id="mapContainer" style="height:260px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; color:#666;">
+            <div id="routeMap"
+              style="margin-top:16px; height:300px; border:1px solid #ddd; border-radius:6px; display:none;">
+              <div style="padding:10px; background:#f5f5f5; border-bottom:1px solid #ddd; font-weight:600;">Route Map
+              </div>
+              <div id="mapContainer"
+                style="height:260px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; color:#666;">
                 Select a route to view map
               </div>
             </div>
@@ -544,15 +596,15 @@
           </div>
         </div>
 
-          <!-- <div class="bd">
+        <!-- <div class="bd">
             <p>Under Development</p>
           </div> -->
 
 
-        </div>
+      </div>
 
 
-        <!-- <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+      <!-- <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
           <div>
             <div class="hd" style="border-right: 1px solid #eee;">Performance Metrics</div>
             <div class="bd" style="border-right: 1px solid #eee;">
@@ -565,7 +617,7 @@
               <p>Under Development</p>
             </div> -->
 
-          <!-- </div>
+      <!-- </div>
           <div>
             <div class="hd">Performance Metrics</div>
             <div class="bd">
@@ -573,550 +625,630 @@
               <p>Active Share: 7%</p>
               <p>Walk Edge Time: 50 mins</p>
               <!-- <p>Under Development</p> -->
-            </div>
-          </div> -->
-        </div> -->
+    </div>
+    </div> -->
+    </div> -->
+    </div>
+
+    <!-- TDM Scenario content -->
+    <div id="pmTdmContent" class="map-card pm-tdm-card" style="display:none;">
+      <div class="map-toolbar">
+        <div class="pm-breadcrumb">
+          <strong>Performance Measures</strong>
+          <span style="margin-left:4px; color:var(--muted); font-weight:500;">TDM Scenario</span>
+        </div>
       </div>
 
-      <!-- TDM Scenario content -->
-      <div id="pmTdmContent" class="map-card pm-tdm-card" style="display:none;">
-        <div class="map-toolbar">
-          <div class="pm-breadcrumb">
-            <strong>Performance Measures</strong>
-            <span style="margin-left:4px; color:var(--muted); font-weight:500;">TDM Scenario</span>
-          </div>
-        </div>
+      <div style="padding:20px; display:flex; flex-direction:column; gap:24px;">
+        <div class="pm-tdm-layout">
+          <nav class="pm-tdm-tabs">
+            <button type="button" class="pm-tdm-tab pm-tdm-tab-active" data-tdm-tab-button="overview">Travel Demand
+              Management (TDM)</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="mobility">Mobility in the Region</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="why">Why TDM</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="strategy">Recommended TDM Strategy</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="model">TDM Model Scenario</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="speed">Link-Level Speed</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="od">Origin–Destination Travel Time
+              Results</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="vmtvht">Subarea Network VMT and VHT</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="summary">TDM Scenario Summary</button>
+          </nav>
+          <div class="pm-tdm-panels">
+            <!-- 1. Travel Demand Management (TDM) -->
+            <div class="pm-tdm-panel pm-tdm-panel-active" data-tdm-tab="overview">
+              <section>
+                <h3 style="margin:0 0 8px; font-size:1.25rem;">Travel Demand Management (TDM)</h3>
+                <p style="margin:0 0 8px; line-height:1.6; color:var(--muted);">
+                  Travel Demand Management (TDM) is a coordinated package of strategies that reduces and reshapes
+                  background
+                  travel demand so that the roadway, transit, and active transportation networks can absorb World Cup
+                  trips
+                  while maintaining a level of service similar to a typical day.
+                </p>
+              </section>
 
-        <div style="padding:20px; display:flex; flex-direction:column; gap:24px;">
-          <div class="pm-tdm-layout">
-            <nav class="pm-tdm-tabs">
-              <button type="button" class="pm-tdm-tab pm-tdm-tab-active" data-tdm-tab-button="overview">Travel Demand Management (TDM)</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="mobility">Mobility in the Region</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="why">Why TDM</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="strategy">Recommended TDM Strategy</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="model">TDM Model Scenario</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="speed">Link-Level Speed</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="od">Origin–Destination Travel Time Results</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="vmtvht">Subarea Network VMT and VHT</button>
-              <button type="button" class="pm-tdm-tab" data-tdm-tab-button="summary">TDM Scenario Summary</button>
-            </nav>
-            <div class="pm-tdm-panels">
-              <!-- 1. Travel Demand Management (TDM) -->
-              <div class="pm-tdm-panel pm-tdm-panel-active" data-tdm-tab="overview">
-                <section>
-                  <h3 style="margin:0 0 8px; font-size:1.25rem;">Travel Demand Management (TDM)</h3>
-                  <p style="margin:0 0 8px; line-height:1.6; color:var(--muted);">
-                    Travel Demand Management (TDM) is a coordinated package of strategies that reduces and reshapes background
-                    travel demand so that the roadway, transit, and active transportation networks can absorb World Cup trips
-                    while maintaining a level of service similar to a typical day.
-                  </p>
-                </section>
-
-                <section>
-                  <h4 style="margin:0 0 6px;">How TDM Works</h4>
-                  <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr);gap:18px;align-items:center;">
-                    <div style="display:flex;justify-content:center;">
-                      <img id="pmTdmHexImg" src="data/TDM Scenario/TDM image.png" alt="TDM strategy hexagon diagram" style="max-width:340px;width:100%;height:auto;display:block;cursor:pointer;" />
-                    </div>
-                    <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                      <li><strong>Work From Home</strong> – Telecommuting eliminates the daily commute trip entirely, providing the single largest lever for reducing peak period vehicle demand.</li>
-                      <li><strong>Flexible Timing</strong> – Staggering start and end times spreads demand across the day, reducing the sharp spike that creates gridlock during peak windows.</li>
-                      <li><strong>Avoid Busy Areas</strong> – Routing around congestion hotspots like Downtown, NRG Stadium, and the Galleria distributes vehicle loads more evenly across the network.</li>
-                      <li><strong>Alternative Modes</strong> – Public transit, carpooling, biking, and walking move more people per lane — reducing vehicle trips while maintaining overall mobility.</li>
-                      <li><strong>Plan Ahead</strong> – Advance trip planning using real-time data allows travelers to choose optimal routes, modes, and departure times.</li>
-                      <li><strong>Make Fewer Trips</strong> – Combining errands, trip chaining, and online alternatives reduce the total number of vehicle trips generated.</li>
-                    </ul>
+              <section>
+                <h4 style="margin:0 0 6px;">How TDM Works</h4>
+                <div
+                  style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr);gap:18px;align-items:center;">
+                  <div style="display:flex;justify-content:center;">
+                    <img id="pmTdmHexImg" src="data/TDM Scenario/TDM image.png" alt="TDM strategy hexagon diagram"
+                      style="max-width:340px;width:100%;height:auto;display:block;cursor:pointer;" />
                   </div>
-                </section>
-              </div>
-
-              <!-- 2. Mobility in the Region -->
-              <div class="pm-tdm-panel" data-tdm-tab="mobility">
-                <section>
-                  <h4 style="margin:0 0 6px;">Mobility in the Region</h4>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
-                    <div class="card" style="margin:0;">
-                      <div class="hd">Houston Today</div>
-                      <div class="bd">
-                        <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                          <li>One of the most developed highway transportation systems in the world.</li>
-                          <li>Serves 2.84 million households (8-county estimate for 2026).</li>
-                          <li>27.3 million person trips and 21.7 million vehicle trips on a typical weekday.</li>
-                          <li>200 million vehicle miles traveled daily.</li>
-                          <li>High recurring congestion on I-610, BW 8, I-10, I-45, I-69, SH 288, US 290 &amp; SH 6.</li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="hd">FIFA World Cup Impact</div>
-                      <div class="bd">
-                        <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                          <li>Thousands of international and domestic visitors arriving, staying, and departing during the event.</li>
-                          <li>Increased traffic in and around NRG Stadium, Fan Fest, airports and tourist hotspots (Downtown, Galleria, NASA).</li>
-                          <li>High demand for hotels, restaurants, flights, transit, and rideshare.</li>
-                          <li>World Cup demand overlaps directly with the region's highest congestion areas.</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              </div>
-
-              <!-- 3. Why TDM -->
-              <div class="pm-tdm-panel" data-tdm-tab="why">
-                <section>
-                  <h4 style="margin:0 0 6px;">Why TDM</h4>
-                  <p style="margin:0 0 6px; line-height:1.6; color:var(--muted);">
-                    As any Houstonian knows, it does not take much for traffic to break down during peak hours on key roadways on a typical day.
-                    During FIFA World Cup, an already saturated transportation system will experience significant additional demand.
-                    Effective TDM can help reduce background traffic so the system handles World Cup demand at a similar level of service as a typical day.
-                  </p>
-                  <h5 style="margin:8px 0 4px; font-size:0.95rem;">TDM Benefits</h5>
-                  <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                    <li><strong>Reduce Peak Period Congestion</strong> – Lowers vehicle demand during both peak and peak-shoulder periods, creating measurable relief on the most congested corridors.</li>
-                    <li><strong>Improve Travel Time Reliability</strong> – Especially critical before game start (9:00–11:00 AM) and after game end (2:00–4:00 PM) when most event trips occur.</li>
-                    <li><strong>Reduce Congestion at Fan Fest</strong> – Decreases vehicle trips and parking pressure in Downtown and EaDo during Fan Festival activities.</li>
-                    <li><strong>Buffer for Non-Recurring Events</strong> – Creates headroom to absorb incidents, accidents, and weather-related disruptions.</li>
+                  <ul
+                    style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                    <li><strong>Work From Home</strong> – Telecommuting eliminates the daily commute trip entirely,
+                      providing the single largest lever for reducing peak period vehicle demand.</li>
+                    <li><strong>Flexible Timing</strong> – Staggering start and end times spreads demand across the day,
+                      reducing the sharp spike that creates gridlock during peak windows.</li>
+                    <li><strong>Avoid Busy Areas</strong> – Routing around congestion hotspots like Downtown, NRG
+                      Stadium, and the Galleria distributes vehicle loads more evenly across the network.</li>
+                    <li><strong>Alternative Modes</strong> – Public transit, carpooling, biking, and walking move more
+                      people per lane — reducing vehicle trips while maintaining overall mobility.</li>
+                    <li><strong>Plan Ahead</strong> – Advance trip planning using real-time data allows travelers to
+                      choose optimal routes, modes, and departure times.</li>
+                    <li><strong>Make Fewer Trips</strong> – Combining errands, trip chaining, and online alternatives
+                      reduce the total number of vehicle trips generated.</li>
                   </ul>
-                </section>
-              </div>
+                </div>
+              </section>
+            </div>
 
-              <!-- 4. Recommended TDM Strategy -->
-              <div class="pm-tdm-panel" data-tdm-tab="strategy">
-                <section>
-                  <h4 style="margin:0 0 6px;">Recommended TDM Strategy</h4>
-                  <div style="display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; align-items:flex-start;">
-                    <div>
-                      <ol style="margin:0; padding-left:1.4rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                        <li><strong>Keep the excitement alive.</strong> Messaging must maintain the thrill of the World Cup — never create panic or anxiety about travel conditions.</li>
-                        <li><strong>Communication is the key.</strong> Keep people informed so they can make good decisions, with timely information to nudge behavior in the right direction.</li>
-                        <li><strong>Use personas to simplify.</strong> Example: “If you are a resident in Katy who wants to visit Fan Fest, here is what you need to know.”</li>
-                        <li><strong>Target significant trip reduction.</strong> Effective TDM needs especially strong results inside and around I-610, with a goal of 5–10% reduction in total daily trips.</li>
-                        <li><strong>Smart commute options.</strong> Coordinate with Game Plan — Commute Solutions for employer engagement and carpool/transit incentive programs.</li>
-                      </ol>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="hd">Target Groups for TDM Outreach</div>
-                      <div class="bd">
-                        <ul style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
-                          <li><strong>Flexible Residents &amp; Workers</strong> – Can adjust travel times or routes based on accurate, timely information.</li>
-                          <li><strong>Event-Related Travellers</strong> – Visitors and local participants generating extra demand; can be guided to optimal arrival windows and modes.</li>
-                          <li><strong>Fixed Schedule Commuters</strong> – Cannot change or delay trips; benefit from route guidance and transit alternatives.</li>
-                          <li><strong>Essential Service Providers</strong> – Must travel to deliver critical services; require priority routing and real-time incident information.</li>
-                        </ul>
-                      </div>
+            <!-- 2. Mobility in the Region -->
+            <div class="pm-tdm-panel" data-tdm-tab="mobility">
+              <section>
+                <h4 style="margin:0 0 6px;">Mobility in the Region</h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+                  <div class="card" style="margin:0;">
+                    <div class="hd">Houston Today</div>
+                    <div class="bd">
+                      <ul
+                        style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                        <li>One of the most developed highway transportation systems in the world.</li>
+                        <li>Serves 2.84 million households (8-county estimate for 2026).</li>
+                        <li>27.3 million person trips and 21.7 million vehicle trips on a typical weekday.</li>
+                        <li>200 million vehicle miles traveled daily.</li>
+                        <li>High recurring congestion on I-610, BW 8, I-10, I-45, I-69, SH 288, US 290 &amp; SH 6.</li>
+                      </ul>
                     </div>
                   </div>
-                </section>
-              </div>
-
-              <!-- 5. TDM Model Scenario -->
-              <div class="pm-tdm-panel" data-tdm-tab="model">
-                <section>
-                  <h4 style="margin:0 0 6px;">TDM Model Scenario</h4>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:8px;">
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.8rem; font-weight:700;">20%</div>
-                        <div style="font-weight:600;">Reduction in HBW Trips</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Home-based work trips where destination is inside BW 8, excluding Texas Medical Center.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.8rem; font-weight:700;">1,760</div>
-                        <div style="font-weight:600;">Traffic Analysis Zones</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Out of 5,217 regional TAZs — representing approximately 40% of total regional employment.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.8rem; font-weight:700;">40%</div>
-                        <div style="font-weight:600;">Regional Employment Covered</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Selected TAZs inside BW 8 represent the highest-density employment core of the region.</p>
-                      </div>
+                  <div class="card" style="margin:0;">
+                    <div class="hd">FIFA World Cup Impact</div>
+                    <div class="bd">
+                      <ul
+                        style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                        <li>Thousands of international and domestic visitors arriving, staying, and departing during the
+                          event.</li>
+                        <li>Increased traffic in and around NRG Stadium, Fan Fest, airports and tourist hotspots
+                          (Downtown, Galleria, NASA).</li>
+                        <li>High demand for hotels, restaurants, flights, transit, and rideshare.</li>
+                        <li>World Cup demand overlaps directly with the region's highest congestion areas.</li>
+                      </ul>
                     </div>
                   </div>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <h5 style="margin:0 0 4px; font-size:0.95rem;">Baseline Scenario</h5>
-                        <p style="margin:0; color:var(--muted);">Typical weekday trips combined with additional game day trips to NRG Stadium and Fan Fest. Represents the “do nothing” case — business as usual with World Cup overlay.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <h5 style="margin:0 0 4px; font-size:0.95rem;">TDM Scenario</h5>
-                        <p style="margin:0; color:var(--muted);">A 20% reduction applied to home-based work trips inside BW 8, focused solely on telecommuting. Both scenarios were modeled in the H-GAC regional travel demand model.</p>
-                      </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 3. Why TDM -->
+            <div class="pm-tdm-panel" data-tdm-tab="why">
+              <section>
+                <h4 style="margin:0 0 6px;">Why TDM</h4>
+                <p style="margin:0 0 6px; line-height:1.6; color:var(--muted);">
+                  As any Houstonian knows, it does not take much for traffic to break down during peak hours on key
+                  roadways on a typical day.
+                  During FIFA World Cup, an already saturated transportation system will experience significant
+                  additional demand.
+                  Effective TDM can help reduce background traffic so the system handles World Cup demand at a similar
+                  level of service as a typical day.
+                </p>
+                <h5 style="margin:8px 0 4px; font-size:0.95rem;">TDM Benefits</h5>
+                <ul
+                  style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                  <li><strong>Reduce Peak Period Congestion</strong> – Lowers vehicle demand during both peak and
+                    peak-shoulder periods, creating measurable relief on the most congested corridors.</li>
+                  <li><strong>Improve Travel Time Reliability</strong> – Especially critical before game start
+                    (9:00–11:00 AM) and after game end (2:00–4:00 PM) when most event trips occur.</li>
+                  <li><strong>Reduce Congestion at Fan Fest</strong> – Decreases vehicle trips and parking pressure in
+                    Downtown and EaDo during Fan Festival activities.</li>
+                  <li><strong>Buffer for Non-Recurring Events</strong> – Creates headroom to absorb incidents,
+                    accidents, and weather-related disruptions.</li>
+                </ul>
+              </section>
+            </div>
+
+            <!-- 4. Recommended TDM Strategy -->
+            <div class="pm-tdm-panel" data-tdm-tab="strategy">
+              <section>
+                <h4 style="margin:0 0 6px;">Recommended TDM Strategy</h4>
+                <div
+                  style="display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; align-items:flex-start;">
+                  <div>
+                    <ol
+                      style="margin:0; padding-left:1.4rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                      <li><strong>Keep the excitement alive.</strong> Messaging must maintain the thrill of the World
+                        Cup — never create panic or anxiety about travel conditions.</li>
+                      <li><strong>Communication is the key.</strong> Keep people informed so they can make good
+                        decisions, with timely information to nudge behavior in the right direction.</li>
+                      <li><strong>Use personas to simplify.</strong> Example: “If you are a resident in Katy who wants
+                        to visit Fan Fest, here is what you need to know.”</li>
+                      <li><strong>Target significant trip reduction.</strong> Effective TDM needs especially strong
+                        results inside and around I-610, with a goal of 5–10% reduction in total daily trips.</li>
+                      <li><strong>Smart commute options.</strong> Coordinate with Game Plan — Commute Solutions for
+                        employer engagement and carpool/transit incentive programs.</li>
+                    </ol>
+                  </div>
+                  <div class="card" style="margin:0;">
+                    <div class="hd">Target Groups for TDM Outreach</div>
+                    <div class="bd">
+                      <ul
+                        style="margin:0; padding-left:1.2rem; display:flex; flex-direction:column; gap:4px; color:var(--muted);">
+                        <li><strong>Flexible Residents &amp; Workers</strong> – Can adjust travel times or routes based
+                          on accurate, timely information.</li>
+                        <li><strong>Event-Related Travellers</strong> – Visitors and local participants generating extra
+                          demand; can be guided to optimal arrival windows and modes.</li>
+                        <li><strong>Fixed Schedule Commuters</strong> – Cannot change or delay trips; benefit from route
+                          guidance and transit alternatives.</li>
+                        <li><strong>Essential Service Providers</strong> – Must travel to deliver critical services;
+                          require priority routing and real-time incident information.</li>
+                      </ul>
                     </div>
                   </div>
-                </section>
-              </div>
+                </div>
+              </section>
+            </div>
 
-              <!-- 6. Link-Level Speed -->
-              <div class="pm-tdm-panel" data-tdm-tab="speed">
-                <section>
-                  <h4 style="margin:0 0 6px;">Link-Level Speed</h4>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; align-items:flex-start;">
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <img id="pmTdmMapAm" src="data/TDM Scenario/map 1.png" alt="AM peak period link-level speed change map" style="width:100%;height:auto;display:block;border-radius:8px;cursor:pointer;" />
-                        <div style="margin-top:6px;font-size:0.85rem;color:var(--muted);font-weight:500;">AM Speed Change – % Improvement (6 AM – 9 AM)</div>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <img id="pmTdmMapPm" src="data/TDM Scenario/map 2.png" alt="PM peak period link-level speed change map" style="width:100%;height:auto;display:block;border-radius:8px;cursor:pointer;" />
-                        <div style="margin-top:6px;font-size:0.85rem;color:var(--muted);font-weight:500;">PM Speed Change – % Improvement (4 PM – 7 PM)</div>
-                      </div>
-                    </div>
-                  </div>
-                  <p style="margin:8px 0 0; line-height:1.6; color:var(--muted);">
-                    The two figures show AM peak period (6 AM – 9 AM) and PM peak period (4 PM – 7 PM) average speed change at link level
-                    in the TDM scenario versus the baseline scenario. Most key roadways with recurring congestion show overall improvement
-                    of 5%–10% or more. In AM and PM peak hours, these should translate to average speed improvements of 10%–15% or more.
-                  </p>
-                </section>
-              </div>
-
-              <!-- 7. Origin–Destination Travel Time Results (incl. Key OD Routes) -->
-              <div class="pm-tdm-panel" data-tdm-tab="od">
-                <section>
-                  <h4 style="margin:0 0 6px;">Origin–Destination Travel Time Results</h4>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;">
-                    <div class="card" style="margin:0; overflow:auto;">
-                      <div class="bd">
-                        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
-                          <caption style="caption-side:top; font-weight:600; margin-bottom:4px; text-align:left;">
-                            AM Peak Period (6 AM – 9 AM) — Average Inbound Travel Time
-                          </caption>
-                          <thead>
-                            <tr>
-                              <th>Route</th>
-                              <th>Origin</th>
-                              <th>Destination</th>
-                              <th>Baseline</th>
-                              <th>TDM</th>
-                              <th>Savings</th>
-                              <th>Improv.</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td>I-69</td>
-                              <td>Sugar Land</td>
-                              <td>Downtown</td>
-                              <td>34.9 min</td>
-                              <td>33.3 min</td>
-                              <td>1.6 min</td>
-                              <td>5%</td>
-                            </tr>
-                            <tr>
-                              <td>Westpark Tollway &amp; I-69</td>
-                              <td>Alief</td>
-                              <td>Downtown</td>
-                              <td>26.6 min</td>
-                              <td>25.1 min</td>
-                              <td>1.5 min</td>
-                              <td>6%</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0; overflow:auto;">
-                      <div class="bd">
-                        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
-                          <caption style="caption-side:top; font-weight:600; margin-bottom:4px; text-align:left;">
-                            PM Peak Period (3 PM – 7 PM) — Average Outbound Travel Time
-                          </caption>
-                          <thead>
-                            <tr>
-                              <th>Route</th>
-                              <th>Origin</th>
-                              <th>Destination</th>
-                              <th>Baseline</th>
-                              <th>TDM</th>
-                              <th>Savings</th>
-                              <th>Improv.</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td>I-69</td>
-                              <td>Downtown</td>
-                              <td>Sugar Land</td>
-                              <td>42.0 min</td>
-                              <td>40.3 min</td>
-                              <td>1.8 min</td>
-                              <td>4%</td>
-                            </tr>
-                            <tr>
-                              <td>Westpark Tollway &amp; I-69</td>
-                              <td>Downtown</td>
-                              <td>Alief</td>
-                              <td>32.4 min</td>
-                              <td>30.7 min</td>
-                              <td>1.6 min</td>
-                              <td>5%</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <section>
-                  <h4 style="margin:12px 0 6px;">Key OD Routes</h4>
+            <!-- 5. TDM Model Scenario -->
+            <div class="pm-tdm-panel" data-tdm-tab="model">
+              <section>
+                <h4 style="margin:0 0 6px;">TDM Model Scenario</h4>
+                <div
+                  style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:8px;">
                   <div class="card" style="margin:0;">
                     <div class="bd">
-                      <img id="pmTdmOdMap" src="data/TDM Scenario/OD travel Time.png" alt="Representative OD routes between Sugar Land, Alief, and Downtown" style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;" />
+                      <div style="font-size:1.8rem; font-weight:700;">20%</div>
+                      <div style="font-weight:600;">Reduction in HBW Trips</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Home-based work trips where destination is inside
+                        BW 8, excluding Texas Medical Center.</p>
                     </div>
                   </div>
-                </section>
-              </div>
-
-              <!-- 8. Subarea Network VMT and VHT -->
-              <div class="pm-tdm-panel" data-tdm-tab="vmtvht">
-                <section>
-                  <h4 style="margin:0 0 6px;">Subarea Network VMT and VHT</h4>
                   <div class="card" style="margin:0;">
                     <div class="bd">
-                      <img id="pmTdmVmtVht" src="data/TDM Scenario/baseline vs tdm.png" alt="Baseline vs. TDM Scenario: Reduction in VMT and VHT" style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;background:#000;" />
+                      <div style="font-size:1.8rem; font-weight:700;">1,760</div>
+                      <div style="font-weight:600;">Traffic Analysis Zones</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Out of 5,217 regional TAZs — representing
+                        approximately 40% of total regional employment.</p>
                     </div>
                   </div>
-                </section>
-              </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <div style="font-size:1.8rem; font-weight:700;">40%</div>
+                      <div style="font-weight:600;">Regional Employment Covered</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Selected TAZs inside BW 8 represent the
+                        highest-density employment core of the region.</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <h5 style="margin:0 0 4px; font-size:0.95rem;">Baseline Scenario</h5>
+                      <p style="margin:0; color:var(--muted);">Typical weekday trips combined with additional game day
+                        trips to NRG Stadium and Fan Fest. Represents the “do nothing” case — business as usual with
+                        World Cup overlay.</p>
+                    </div>
+                  </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <h5 style="margin:0 0 4px; font-size:0.95rem;">TDM Scenario</h5>
+                      <p style="margin:0; color:var(--muted);">A 20% reduction applied to home-based work trips inside
+                        BW 8, focused solely on telecommuting. Both scenarios were modeled in the H-GAC regional travel
+                        demand model.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
 
-              <!-- 9. TDM Scenario Summary -->
-              <div class="pm-tdm-panel" data-tdm-tab="summary">
-                <section>
-                  <h4 style="margin:0 0 6px;">TDM Scenario Summary</h4>
-                  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px;">
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.5rem; font-weight:700;">9%</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Average travel time improvement on and inside I-610 during the AM peak period.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.5rem; font-weight:700;">6%</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Average travel time improvement on and inside I-610 during the PM peak period.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.5rem; font-weight:700;">25%</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">For peak hour and severely congested routes, travel time savings can be as high as 25%.</p>
-                      </div>
-                    </div>
-                    <div class="card" style="margin:0;">
-                      <div class="bd">
-                        <div style="font-size:1.5rem; font-weight:700;">5–10%</div>
-                        <p style="margin:4px 0 0; color:var(--muted);">Most key roadways with recurring congestion show a speed improvement of 5–10% or more across peak periods.</p>
-                      </div>
+            <!-- 6. Link-Level Speed -->
+            <div class="pm-tdm-panel" data-tdm-tab="speed">
+              <section>
+                <h4 style="margin:0 0 6px;">Link-Level Speed</h4>
+                <div
+                  style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; align-items:flex-start;">
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <img id="pmTdmMapAm" src="data/TDM Scenario/map 1.png"
+                        alt="AM peak period link-level speed change map"
+                        style="width:100%;height:auto;display:block;border-radius:8px;cursor:pointer;" />
+                      <div style="margin-top:6px;font-size:0.85rem;color:var(--muted);font-weight:500;">AM Speed Change
+                        – % Improvement (6 AM – 9 AM)</div>
                     </div>
                   </div>
-                </section>
-              </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <img id="pmTdmMapPm" src="data/TDM Scenario/map 2.png"
+                        alt="PM peak period link-level speed change map"
+                        style="width:100%;height:auto;display:block;border-radius:8px;cursor:pointer;" />
+                      <div style="margin-top:6px;font-size:0.85rem;color:var(--muted);font-weight:500;">PM Speed Change
+                        – % Improvement (4 PM – 7 PM)</div>
+                    </div>
+                  </div>
+                </div>
+                <p style="margin:8px 0 0; line-height:1.6; color:var(--muted);">
+                  The two figures show AM peak period (6 AM – 9 AM) and PM peak period (4 PM – 7 PM) average speed
+                  change at link level
+                  in the TDM scenario versus the baseline scenario. Most key roadways with recurring congestion show
+                  overall improvement
+                  of 5%–10% or more. In AM and PM peak hours, these should translate to average speed improvements of
+                  10%–15% or more.
+                </p>
+              </section>
+            </div>
+
+            <!-- 7. Origin–Destination Travel Time Results (incl. Key OD Routes) -->
+            <div class="pm-tdm-panel" data-tdm-tab="od">
+              <section>
+                <h4 style="margin:0 0 6px;">Origin–Destination Travel Time Results</h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;">
+                  <div class="card" style="margin:0; overflow:auto;">
+                    <div class="bd">
+                      <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <caption style="caption-side:top; font-weight:600; margin-bottom:4px; text-align:left;">
+                          AM Peak Period (6 AM – 9 AM) — Average Inbound Travel Time
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th>Route</th>
+                            <th>Origin</th>
+                            <th>Destination</th>
+                            <th>Baseline</th>
+                            <th>TDM</th>
+                            <th>Savings</th>
+                            <th>Improv.</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>I-69</td>
+                            <td>Sugar Land</td>
+                            <td>Downtown</td>
+                            <td>34.9 min</td>
+                            <td>33.3 min</td>
+                            <td>1.6 min</td>
+                            <td>5%</td>
+                          </tr>
+                          <tr>
+                            <td>Westpark Tollway &amp; I-69</td>
+                            <td>Alief</td>
+                            <td>Downtown</td>
+                            <td>26.6 min</td>
+                            <td>25.1 min</td>
+                            <td>1.5 min</td>
+                            <td>6%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="card" style="margin:0; overflow:auto;">
+                    <div class="bd">
+                      <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                        <caption style="caption-side:top; font-weight:600; margin-bottom:4px; text-align:left;">
+                          PM Peak Period (3 PM – 7 PM) — Average Outbound Travel Time
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th>Route</th>
+                            <th>Origin</th>
+                            <th>Destination</th>
+                            <th>Baseline</th>
+                            <th>TDM</th>
+                            <th>Savings</th>
+                            <th>Improv.</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>I-69</td>
+                            <td>Downtown</td>
+                            <td>Sugar Land</td>
+                            <td>42.0 min</td>
+                            <td>40.3 min</td>
+                            <td>1.8 min</td>
+                            <td>4%</td>
+                          </tr>
+                          <tr>
+                            <td>Westpark Tollway &amp; I-69</td>
+                            <td>Downtown</td>
+                            <td>Alief</td>
+                            <td>32.4 min</td>
+                            <td>30.7 min</td>
+                            <td>1.6 min</td>
+                            <td>5%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <h4 style="margin:12px 0 6px;">Key OD Routes</h4>
+                <div class="card" style="margin:0;">
+                  <div class="bd">
+                    <img id="pmTdmOdMap" src="data/TDM Scenario/OD travel Time.png"
+                      alt="Representative OD routes between Sugar Land, Alief, and Downtown"
+                      style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;" />
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 8. Subarea Network VMT and VHT -->
+            <div class="pm-tdm-panel" data-tdm-tab="vmtvht">
+              <section>
+                <h4 style="margin:0 0 6px;">Subarea Network VMT and VHT</h4>
+                <div class="card" style="margin:0;">
+                  <div class="bd">
+                    <img id="pmTdmVmtVht" src="data/TDM Scenario/baseline vs tdm.png"
+                      alt="Baseline vs. TDM Scenario: Reduction in VMT and VHT"
+                      style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;background:#000;" />
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- 9. TDM Scenario Summary -->
+            <div class="pm-tdm-panel" data-tdm-tab="summary">
+              <section>
+                <h4 style="margin:0 0 6px;">TDM Scenario Summary</h4>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px;">
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <div style="font-size:1.5rem; font-weight:700;">9%</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Average travel time improvement on and inside I-610
+                        during the AM peak period.</p>
+                    </div>
+                  </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <div style="font-size:1.5rem; font-weight:700;">6%</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Average travel time improvement on and inside I-610
+                        during the PM peak period.</p>
+                    </div>
+                  </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <div style="font-size:1.5rem; font-weight:700;">25%</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">For peak hour and severely congested routes, travel
+                        time savings can be as high as 25%.</p>
+                    </div>
+                  </div>
+                  <div class="card" style="margin:0;">
+                    <div class="bd">
+                      <div style="font-size:1.5rem; font-weight:700;">5–10%</div>
+                      <p style="margin:4px 0 0; color:var(--muted);">Most key roadways with recurring congestion show a
+                        speed improvement of 5–10% or more across peak periods.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Transit Scenario content (moved from Supply Inputs → Transit Service) -->
-      <div id="pmTransitContent" class="map-card" style="display:none;height:auto;">
-        <div class="map-toolbar">
-          <div class="pm-breadcrumb">
-            <strong>Performance Measures</strong>
-            <span style="margin-left:4px; color:var(--muted); font-weight:500;">Transit Scenario</span>
-          </div>
+    <!-- Transit Scenario content (moved from Supply Inputs → Transit Service) -->
+    <div id="pmTransitContent" class="map-card" style="display:none;height:auto;">
+      <div class="map-toolbar">
+        <div class="pm-breadcrumb">
+          <strong>Performance Measures</strong>
+          <span style="margin-left:4px; color:var(--muted); font-weight:500;">Transit Scenario</span>
         </div>
-        <div style="padding:20px;">
-          <!-- SECTION: TRANSIT SERVICE (unchanged markup/IDs from tmp-scenario.html) -->
-          <div class="section" id="transitServiceSection" style="display: none;">
-            <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Transit Service</h2>
+      </div>
+      <div style="padding:20px;">
+        <!-- SECTION: TRANSIT SERVICE (unchanged markup/IDs from tmp-scenario.html) -->
+        <div class="section" id="transitServiceSection" style="display: none;">
+          <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Transit Service</h2>
 
-            <!-- HOLISTIC TRANSIT OUTLOOK -->
-            <div class="card" style="margin-bottom: 20px;">
-              <div class="hd">Holistic Transit Outlook</div>
-              <div class="bd">
-                <p class="profile-note">Set the utilization for each transit service location.</p>
+          <!-- HOLISTIC TRANSIT OUTLOOK -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="hd">Holistic Transit Outlook</div>
+            <div class="bd">
+              <p class="profile-note">Set the utilization for each transit service location.</p>
 
-                <!-- Map and Transit Categories Side by Side -->
-                <div class="control-row" style="margin-bottom: 30px;">
-                  <!-- Transit Supply Map (Left) -->
-                  <div style="flex: 0 0 50%;">
-                    <div id="transitSupplyMap" style="height: 700px; border-radius: var(--radius);"></div>
-                  </div>
-
-                  <!-- Transit Categories Stacked (Right) -->
-                  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Category 1: First / Last Mile -->
-                    <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
-                      <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-                        <span style="display: inline-block; width: 12px; height: 12px; background-color: #f59e0b; border-radius: 2px;"></span>
-                        First / Last Mile
-                      </h3>
-                      <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Locations:</strong> Texas Medical Center, Rice University Stadium, Fannin South Station P&amp;R (1,500 spaces)
-                      </div>
-                      <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Service:</strong> Red Line for first &amp; last mile. Direct shuttles to stadium from TMC &amp; Rice Univ.
-                      </div>
-                      <label class="control-label">Utilization (Target: 10,000)</label>
-                      <input type="range" id="holistic_firstlast" class="slider" min="0" max="12000" step="200" value="5000">
-                      <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
-                    </div>
-
-                    <!-- Category 2: High Visitor Locations -->
-                    <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
-                      <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-                        <span style="display: inline-block; width: 12px; height: 12px; background-color: #ef4444; border-radius: 2px;"></span>
-                        High Visitor Locations
-                      </h3>
-                      <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Locations:</strong> Downtown, Galleria, Fan Fest
-                      </div>
-                      <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus. Some on private shuttles.
-                      </div>
-                      <label class="control-label">Utilization (Target: 8,000)</label>
-                      <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200" value="5000">
-                      <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
-                    </div>
-
-                    <!-- Category 3: Park & Ride Locations -->
-                    <div class="control-group" style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
-                      <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
-                        <span style="display: inline-block; width: 12px; height: 12px; background-color: #22c55e; border-radius: 2px;"></span>
-                        Park &amp; Ride Locations
-                      </h3>
-                      <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&amp;R (922 spaces), West Bellfort P&amp;R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&amp;R (1,468 spaces), Butler Stadium, Barnett, Delmar
-                      </div>
-                      <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
-                        <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
-                      </div>
-                      <label class="control-label">Utilization (Target: 6,000)</label>
-                      <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200" value="5000">
-                      <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
-                    </div>
-                  </div>
+              <!-- Map and Transit Categories Side by Side -->
+              <div class="control-row" style="margin-bottom: 30px;">
+                <!-- Transit Supply Map (Left) -->
+                <div style="flex: 0 0 50%;">
+                  <div id="transitSupplyMap" style="height: 700px; border-radius: var(--radius);"></div>
                 </div>
 
-                <div class="section-divider"></div>
+                <!-- Transit Categories Stacked (Right) -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+                  <!-- Category 1: First / Last Mile -->
+                  <div class="control-group"
+                    style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                    <h3
+                      style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                      <span
+                        style="display: inline-block; width: 12px; height: 12px; background-color: #f59e0b; border-radius: 2px;"></span>
+                      First / Last Mile
+                    </h3>
+                    <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Locations:</strong> Texas Medical Center, Rice University Stadium, Fannin South Station
+                      P&amp;R (1,500 spaces)
+                    </div>
+                    <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Service:</strong> Red Line for first &amp; last mile. Direct shuttles to stadium from TMC
+                      &amp; Rice Univ.
+                    </div>
+                    <label class="control-label">Utilization (Target: 10,000)</label>
+                    <input type="range" id="holistic_firstlast" class="slider" min="0" max="12000" step="200"
+                      value="5000">
+                    <div class="slider-value"><span id="holistic_firstlastValue">5,000</span> total trips</div>
+                  </div>
 
-                <!-- Total Holistic Utilization Display -->
-                <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
-                  <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
-                    Total Holistic Transit Utilization
+                  <!-- Category 2: High Visitor Locations -->
+                  <div class="control-group"
+                    style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                    <h3
+                      style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                      <span
+                        style="display: inline-block; width: 12px; height: 12px; background-color: #ef4444; border-radius: 2px;"></span>
+                      High Visitor Locations
+                    </h3>
+                    <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Locations:</strong> Downtown, Galleria, Fan Fest
+                    </div>
+                    <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Service:</strong> Direct shuttles from hotels. Some on Red Line plus existing local bus.
+                      Some on private shuttles.
+                    </div>
+                    <label class="control-label">Utilization (Target: 8,000)</label>
+                    <input type="range" id="holistic_highvisitor" class="slider" min="0" max="10000" step="200"
+                      value="5000">
+                    <div class="slider-value"><span id="holistic_highvisitorValue">5,000</span> total trips</div>
                   </div>
-                  <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
-                    <span id="totalHolisticCapacity">15,000</span>
-                  </div>
-                  <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
-                    total trips (Target: 24,000)
+
+                  <!-- Category 3: Park & Ride Locations -->
+                  <div class="control-group"
+                    style="background: var(--panel); padding: 10px; border-radius: var(--radius);">
+                    <h3
+                      style="margin: 0 0 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+                      <span
+                        style="display: inline-block; width: 12px; height: 12px; background-color: #22c55e; border-radius: 2px;"></span>
+                      Park &amp; Ride Locations
+                    </h3>
+                    <div style="margin-bottom: 12px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Locations:</strong> West Loop TC (772 spaces), Hillcroft P&amp;R (922 spaces), West
+                      Bellfort P&amp;R (2,024 spaces), Tidwell TC (809 spaces), Westchase P&amp;R (1,468 spaces), Butler
+                      Stadium, Barnett, Delmar
+                    </div>
+                    <div style="margin-bottom: 16px; font-size: 13px; color: var(--muted); line-height: 1.5;">
+                      <strong>Service:</strong> Houston METRO. Regional Transit + ISD.
+                    </div>
+                    <label class="control-label">Utilization (Target: 6,000)</label>
+                    <input type="range" id="holistic_parkride" class="slider" min="0" max="10000" step="200"
+                      value="5000">
+                    <div class="slider-value"><span id="holistic_parkrideValue">5,000</span> total trips</div>
                   </div>
                 </div>
               </div>
+
+              <div class="section-divider"></div>
+
+              <!-- Total Holistic Utilization Display -->
+              <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
+                  Total Holistic Transit Utilization
+                </div>
+                <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
+                  <span id="totalHolisticCapacity">15,000</span>
+                </div>
+                <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                  total trips (Target: 24,000)
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div class="card" style="margin-bottom: 20px;">
-              <div class="hd">Regional Transit Agencies</div>
-              <div class="bd">
-                <p class="profile-note">Set the utilization for each transit agency, excluding Houston Metro.</p>
+          <!-- <div class="card" style="margin-bottom: 20px;">
+            <div class="hd">Regional Transit Agencies</div>
+            <!-- <div class="bd">
+              <!-- <p class="profile-note">Set the utilization for each transit agency, excluding Houston Metro.</p> -->
 
-                <!-- Side-by-side layout: Map on left, Sliders on right -->
-                <div style="display: flex; gap: 30px; margin-bottom: 30px;">
-                  <!-- METRO Rail Map (Left) -->
-                  <div style="flex: 0 0 50%;">
+          <!-- Side-by-side layout: Map on left, Sliders on right -->
+          <!-- <div style="display: flex; gap: 30px; margin-bottom: 30px;"> -->
+          <!-- METRO Rail Map (Left) -->
+          <!-- <div style="flex: 0 0 50%;">
                     <iframe
                       src="https://map.ridemetro.org/#sRail"
                       style="width: 100%; height: 700px; border: 1px solid var(--border); border-radius: var(--radius);"
                       title="Houston METRO Rail Map">
                     </iframe>
-                  </div>
+                  </div> -->
 
-                  <!-- Transit Agency Sliders (Right) - Container for sliders and total -->
-                  <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;">
-                    <!-- Sliders Grid -->
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
-                      <!-- Row 1 -->
-                      <div class="control-group">
-                        <label class="control-label">Galveston Island Transit</label>
-                        <input type="range" id="transit_galveston" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_galvestonValue">250</span> total trips</div>
-                      </div>
+          <!-- Transit Agency Sliders (Right) - Container for sliders and total -->
+          <!-- <div style="flex: 1; display: flex; flex-direction: column; gap: 20px;"> -->
+          <!-- Sliders Grid -->
+          <!-- <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <!-- Row 1 -->
+          <!-- <div class="control-group">
+                      <label class="control-label">Galveston Island Transit</label>
+                      <input type="range" id="transit_galveston" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_galvestonValue">250</span> total trips</div>
+                    </div> -->
 
-                      <div class="control-group">
-                        <label class="control-label">Harris County Transit</label>
-                        <input type="range" id="transit_harris" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_harrisValue">250</span> total trips</div>
-                      </div>
+          <!-- <div class="control-group">
+                      <label class="control-label">Harris County Transit</label>
+                      <input type="range" id="transit_harris" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_harrisValue">250</span> total trips</div>
+                    </div> -->
 
-                      <!-- Row 2 -->
-                      <div class="control-group">
-                        <label class="control-label">Brazos Transit</label>
-                        <input type="range" id="transit_brazos" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_brazosValue">250</span> total trips</div>
-                      </div>
+          <!-- Row 2 -->
+          <!-- <div class="control-group">
+                      <label class="control-label">Brazos Transit</label>
+                      <input type="range" id="transit_brazos" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_brazosValue">250</span> total trips</div>
+                    </div> -->
 
-                      <div class="control-group">
-                        <label class="control-label">Conroe Transit</label>
-                        <input type="range" id="transit_conroe" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_conroeValue">250</span> total trips</div>
-                      </div>
+          <!-- <div class="control-group">
+                      <label class="control-label">Conroe Transit</label>
+                      <input type="range" id="transit_conroe" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_conroeValue">250</span> total trips</div>
+                    </div> -->
 
-                      <div class="control-group">
-                        <label class="control-label">Colorado Valley Transit</label>
-                        <input type="range" id="transit_colorado" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_coloradoValue">250</span> total trips</div>
-                      </div>
+          <!-- <div class="control-group">
+                      <label class="control-label">Colorado Valley Transit</label>
+                      <input type="range" id="transit_colorado" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_coloradoValue">250</span> total trips</div>
+                    </div> -->
 
-                      <!-- Row 3 -->
-                      <div class="control-group">
-                        <label class="control-label">Gulf Coast Transit District</label>
-                        <input type="range" id="transit_gulfcoast" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_gulfcoastValue">250</span> total trips</div>
-                      </div>
+          <!-- Row 3 -->
+          <!-- <div class="control-group">
+                      <label class="control-label">Gulf Coast Transit District</label>
+                      <input type="range" id="transit_gulfcoast" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_gulfcoastValue">250</span> total trips</div>
+                    </div> -->
 
-                      <div class="control-group">
-                        <label class="control-label">Fort Bend Transit</label>
-                        <input type="range" id="transit_fortbend" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_fortbendValue">250</span> total trips</div>
-                      </div>
+          <!-- <div class="control-group">
+                      <label class="control-label">Fort Bend Transit</label>
+                      <input type="range" id="transit_fortbend" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_fortbendValue">250</span> total trips</div>
+                    </div> -->
 
-                      <div class="control-group">
-                        <label class="control-label">Woodlands Township</label>
-                        <input type="range" id="transit_woodlands" class="slider" min="0" max="500" step="50" value="250">
-                        <div class="slider-value"><span id="transit_woodlandsValue">250</span> total trips</div>
-                      </div>
-                    </div>
+          <!-- <div class="control-group">
+                      <label class="control-label">Woodlands Township</label>
+                      <input type="range" id="transit_woodlands" class="slider" min="0" max="500" step="50" value="250">
+                      <div class="slider-value"><span id="transit_woodlandsValue">250</span> total trips</div>
+                    </div> -->
+          <!-- </div> --> -->
 
-                    <!-- Total Utilization Display -->
-                    <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
-                      <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
-                        Total Trips Using Regional Transit
-                      </div>
-                      <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
-                        <span id="totalTransitCapacity">2,000</span>
-                      </div>
-                      <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
-                        total trips
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- /SECTION: TRANSIT SERVICE -->
+          <!-- Total Utilization Display -->
+          <!-- <div style="background: var(--panel); padding: 20px; border-radius: var(--radius); text-align: center;">
+                  <!-- <div style="font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">
+                    Total Trips Using Regional Transit
+                  </div> -->
+          <!-- <div style="font-size: 32px; font-weight: 700; color: var(--accent);">
+                    <span id="totalTransitCapacity">2,000</span>
+                  </div> -->
+          <!-- <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                    total trips
+                  </div> -->
+          <!-- </div> -->
+          <!-- </div> -->
         </div>
       </div>
+    </div>
+    </div>
+    <!-- /SECTION: TRANSIT SERVICE -->
+    </div>
+    </div>
     </div>
   </main>
 
@@ -1135,9 +1267,11 @@
   </footer>
 
   <!-- Enlarged image modal (Freeway-Bottlenecks time-based map) -->
-  <div class="modal pm-image-modal" id="pmBottlenecksImageModal" role="dialog" aria-modal="true" aria-label="Enlarged map view">
+  <div class="modal pm-image-modal" id="pmBottlenecksImageModal" role="dialog" aria-modal="true"
+    aria-label="Enlarged map view">
     <div class="pm-image-modal-content" onclick="event.stopPropagation()">
-      <button type="button" class="pm-image-modal-close" id="pmBottlenecksImageModalClose" aria-label="Close">&times;</button>
+      <button type="button" class="pm-image-modal-close" id="pmBottlenecksImageModalClose"
+        aria-label="Close">&times;</button>
       <img id="pmBottlenecksImageModalImg" src="" alt="" />
     </div>
   </div>
@@ -1226,7 +1360,7 @@
     function updateMenuWidth() {
       const subVisible = pmSubList.children.length > 0 && document.querySelector('.pm-column-sub.visible');
       const subSubVisible = pmSubSubList.children.length > 0 && document.querySelector('.pm-column-subsub.visible');
-      
+
       if (subSubVisible) {
         pmMenu.style.minWidth = '720px';
       } else if (subVisible) {
@@ -1293,7 +1427,7 @@
       clearColumn(pmSubList);
       clearColumn(pmSubSubList);
       document.querySelector('.pm-column-subsub').classList.remove('visible');
-      
+
       if (!mainKey || !PM_TREE[mainKey] || !PM_TREE[mainKey].children) {
         document.querySelector('.pm-column-sub').classList.remove('visible');
         updateMenuWidth();
@@ -1302,7 +1436,7 @@
 
       const children = PM_TREE[mainKey].children;
       const subColumn = document.querySelector('.pm-column-sub');
-      
+
       if (Object.keys(children).length === 0) {
         subColumn.classList.remove('visible');
         updateMenuWidth();
@@ -1339,7 +1473,7 @@
       clearColumn(pmSubSubList);
       const subNode = PM_TREE[mainKey]?.children?.[subKey];
       const subSubColumn = document.querySelector('.pm-column-subsub');
-      
+
       if (!subNode || !subNode.children || Object.keys(subNode.children).length === 0) {
         subSubColumn.classList.remove('visible');
         updateMenuWidth();
@@ -1547,18 +1681,18 @@
             ? 'data/baseline_weekend/route_travel_time/'
             : 'data/baseline_weekday/route_travel_time/';
           const ids = [
-            'pmRouteImg1a','pmRouteImg1b','pmRouteImg1c',
-            'pmRouteImg2a','pmRouteImg2b','pmRouteImg2c',
-            'pmRouteImg3a','pmRouteImg3b','pmRouteImg3c',
-            'pmRouteImg4a','pmRouteImg4b','pmRouteImg4c',
-            'pmRouteImg5a','pmRouteImg5b','pmRouteImg5c'
+            'pmRouteImg1a', 'pmRouteImg1b', 'pmRouteImg1c',
+            'pmRouteImg2a', 'pmRouteImg2b', 'pmRouteImg2c',
+            'pmRouteImg3a', 'pmRouteImg3b', 'pmRouteImg3c',
+            'pmRouteImg4a', 'pmRouteImg4b', 'pmRouteImg4c',
+            'pmRouteImg5a', 'pmRouteImg5b', 'pmRouteImg5c'
           ];
           const files = [
-            '1a.png','1b.png','1c.png',
-            '2a.png','2b.png','2c.png',
-            '3a.png','3b.png','3c.png',
-            '4a.png','4b.png','4c.png',
-            '5a.png','5b.png','5c.png'
+            '1a.png', '1b.png', '1c.png',
+            '2a.png', '2b.png', '2c.png',
+            '3a.png', '3b.png', '3c.png',
+            '4a.png', '4b.png', '4c.png',
+            '5a.png', '5b.png', '5c.png'
           ];
           ids.forEach((id, idx) => {
             const el = document.getElementById(id);
@@ -1765,8 +1899,8 @@
       const option = select.value;
       const config = {
         wc_ingress: { file: 'trip_flow_WC_ingress.png', alt: 'WC Event Trips – Ingress' },
-        wc_egress:  { file: 'trip_flow_WC_egress.png',  alt: 'WC Event Trips – Egress' },
-        fan_ingress:{ file: 'trip_flow_fan_ingress.png',alt: 'Fan Fest Trips – Ingress' },
+        wc_egress: { file: 'trip_flow_WC_egress.png', alt: 'WC Event Trips – Egress' },
+        fan_ingress: { file: 'trip_flow_fan_ingress.png', alt: 'Fan Fest Trips – Ingress' },
         fan_egress: { file: 'trip_flow_fan_egress.png', alt: 'Fan Fest Trips – Egress' }
       }[option] || { file: 'trip_flow_WC_ingress.png', alt: 'WC Event Trips – Ingress' };
       img.src = currentWcBase + config.file;
@@ -1819,7 +1953,7 @@
         });
 
         const geojsonLayer = L.geoJSON(geojsonData, {
-          style: function(feature) {
+          style: function (feature) {
             const description = feature.properties.description;
             const color = colorMap[description] || '#666666';
 
@@ -1830,7 +1964,7 @@
               fillOpacity: 0
             };
           },
-          onEachFeature: function(feature, layer) {
+          onEachFeature: function (feature, layer) {
             if (feature.properties && feature.properties.description) {
               layer.bindTooltip(feature.properties.description, {
                 permanent: false,
@@ -1883,7 +2017,7 @@
         const valueDisplay = document.getElementById(`holistic_${category}Value`);
         if (slider && valueDisplay) {
           updateSliderGradient(slider);
-          slider.addEventListener('input', function() {
+          slider.addEventListener('input', function () {
             valueDisplay.textContent = parseInt(this.value).toLocaleString();
             updateSliderGradient(this);
             updateTotalHolisticCapacity();
@@ -1921,7 +2055,7 @@
         const valueDisplay = document.getElementById(`transit_${agency}Value`);
         if (slider && valueDisplay) {
           updateSliderGradient(slider);
-          slider.addEventListener('input', function() {
+          slider.addEventListener('input', function () {
             valueDisplay.textContent = parseInt(this.value).toLocaleString();
             updateSliderGradient(this);
             updateTotalTransitCapacity();
@@ -1991,7 +2125,7 @@
       }
     }
 
-    document.getElementById('pmBottlenecksRouteList')?.addEventListener('click', function(e) {
+    document.getElementById('pmBottlenecksRouteList')?.addEventListener('click', function (e) {
       const btn = e.target.closest('.pm-route-btn');
       if (!btn) return;
       const routeNum = btn.getAttribute('data-route');
@@ -2012,7 +2146,7 @@
       if (imgA) { imgA.alt = routeLabel + ' – ' + BOTTLENECK_TIMES[0].label; updateBottlenecksTimeImage(); }
       if (imgC) { imgC.src = prefix + 'c.png'; imgC.alt = routeLabel + ' – Mitigation Strategies'; }
     });
-    document.getElementById('pmBottlenecksTimeSlider')?.addEventListener('input', function() {
+    document.getElementById('pmBottlenecksTimeSlider')?.addEventListener('input', function () {
       updateBottlenecksTimeImage();
       const imgA = document.getElementById('pmBottlenecksImgA');
       const slider = document.getElementById('pmBottlenecksTimeSlider');
@@ -2022,7 +2156,7 @@
         imgA.alt = (routeBtn ? routeBtn.textContent.trim() : 'Route ' + currentBottlenecksRoute) + ' – ' + t.label;
       }
     });
-    document.getElementById('pmBottlenecksBackBtn')?.addEventListener('click', function() {
+    document.getElementById('pmBottlenecksBackBtn')?.addEventListener('click', function () {
       const keyView = document.getElementById('pmBottlenecksKeyMapView');
       const detailView = document.getElementById('pmBottlenecksRouteDetailView');
       if (keyView) keyView.style.display = '';
@@ -2046,25 +2180,25 @@
     }
 
     // Bottlenecks time-based image → modal
-    document.querySelector('.pm-bottlenecks-map-wrap')?.addEventListener('click', function() {
+    document.querySelector('.pm-bottlenecks-map-wrap')?.addEventListener('click', function () {
       const imgA = document.getElementById('pmBottlenecksImgA');
       openImageInModal(imgA);
     });
 
     // TDM link-level maps → reuse same modal
-    document.getElementById('pmTdmMapAm')?.addEventListener('click', function() {
+    document.getElementById('pmTdmMapAm')?.addEventListener('click', function () {
       openImageInModal(this);
     });
-    document.getElementById('pmTdmMapPm')?.addEventListener('click', function() {
+    document.getElementById('pmTdmMapPm')?.addEventListener('click', function () {
       openImageInModal(this);
     });
-    document.getElementById('pmTdmOdMap')?.addEventListener('click', function() {
+    document.getElementById('pmTdmOdMap')?.addEventListener('click', function () {
       openImageInModal(this);
     });
-    document.getElementById('pmTdmVmtVht')?.addEventListener('click', function() {
+    document.getElementById('pmTdmVmtVht')?.addEventListener('click', function () {
       openImageInModal(this);
     });
-    document.getElementById('pmTdmHexImg')?.addEventListener('click', function() {
+    document.getElementById('pmTdmHexImg')?.addEventListener('click', function () {
       openImageInModal(this);
     });
 
@@ -2103,12 +2237,12 @@
       wireTabs('pmTdmContent', 'overview');
     })();
     pmBottlenecksImageModalClose?.addEventListener('click', closeBottlenecksImageModal);
-    pmBottlenecksImageModal?.addEventListener('click', function(e) { if (e.target === pmBottlenecksImageModal) closeBottlenecksImageModal(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && pmBottlenecksImageModal?.classList.contains('show')) closeBottlenecksImageModal(); });
+    pmBottlenecksImageModal?.addEventListener('click', function (e) { if (e.target === pmBottlenecksImageModal) closeBottlenecksImageModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pmBottlenecksImageModal?.classList.contains('show')) closeBottlenecksImageModal(); });
 
     // Key-Arterials: corridor list click → show 2 images; Back → show key map + list
     let currentCorridorBase = 'data/baseline_weekday/corridor_volume/';
-    document.getElementById('pmCorridorRouteList')?.addEventListener('click', function(e) {
+    document.getElementById('pmCorridorRouteList')?.addEventListener('click', function (e) {
       const btn = e.target.closest('.pm-route-btn');
       if (!btn) return;
       const routeNum = btn.getAttribute('data-route');
@@ -2124,7 +2258,7 @@
       if (imgA) { imgA.src = prefix + 'a.png'; imgA.alt = routeLabel + ' (a)'; }
       if (imgB) { imgB.src = prefix + 'b.png'; imgB.alt = routeLabel + ' (b)'; }
     });
-    document.getElementById('pmCorridorBackBtn')?.addEventListener('click', function() {
+    document.getElementById('pmCorridorBackBtn')?.addEventListener('click', function () {
       const keyView = document.getElementById('pmCorridorKeyMapView');
       const detailView = document.getElementById('pmCorridorDetailView');
       if (keyView) keyView.style.display = '';
@@ -2169,4 +2303,5 @@
     }
   </script>
 </body>
+
 </html>
