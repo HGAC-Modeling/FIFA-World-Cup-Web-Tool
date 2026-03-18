@@ -26,18 +26,22 @@ function switchTab(tab) {
   // Get tab buttons
   const btnRoadNetwork = document.getElementById('btnRoadNetwork');
   const btnParkingRideshare = document.getElementById('btnParkingRideshare');
+  const btnHotelsRentals = document.getElementById('btnHotelsRentals');
 
   // Get sections
   const roadNetworkSection = document.getElementById('roadNetworkSection');
   const parkingRideshareSection = document.getElementById('parkingRideshareSection');
+  const hotelsRentalsSection = document.getElementById('hotelsRentalsSection');
 
   // Update button states
-  btnRoadNetwork.classList.toggle('active', tab === 'roadNetwork');
-  btnParkingRideshare.classList.toggle('active', tab === 'parkingRideshare');
+  if (btnRoadNetwork) btnRoadNetwork.classList.toggle('active', tab === 'roadNetwork');
+  if (btnParkingRideshare) btnParkingRideshare.classList.toggle('active', tab === 'parkingRideshare');
+  if (btnHotelsRentals) btnHotelsRentals.classList.toggle('active', tab === 'hotelsRentals');
 
   // Show/hide sections
-  roadNetworkSection.style.display = tab === 'roadNetwork' ? 'block' : 'none';
-  parkingRideshareSection.style.display = tab === 'parkingRideshare' ? 'block' : 'none';
+  if (roadNetworkSection) roadNetworkSection.style.display = tab === 'roadNetwork' ? 'block' : 'none';
+  if (parkingRideshareSection) parkingRideshareSection.style.display = tab === 'parkingRideshare' ? 'block' : 'none';
+  if (hotelsRentalsSection) hotelsRentalsSection.style.display = tab === 'hotelsRentals' ? 'block' : 'none';
 
   // Re-invalidate maps when switching tabs to ensure proper rendering
   if (tab === 'roadNetwork') {
@@ -46,6 +50,10 @@ function switchTab(tab) {
       if (fanfestClosuresMap) fanfestClosuresMap.invalidateSize();
       if (priorityRoutesMap) priorityRoutesMap.invalidateSize();
       if (plannedConstructionMap) plannedConstructionMap.invalidateSize();
+    }, 100);
+  } else if (tab === 'hotelsRentals') {
+    setTimeout(() => {
+      if (hotelsMap) hotelsMap.invalidateSize();
     }, 100);
   }
 }
@@ -478,6 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Set up tab switching event listeners
   const btnRoadNetwork = document.getElementById('btnRoadNetwork');
   const btnParkingRideshare = document.getElementById('btnParkingRideshare');
+  const btnHotelsRentals = document.getElementById('btnHotelsRentals');
 
   if (btnRoadNetwork) {
     btnRoadNetwork.addEventListener('click', () => switchTab('roadNetwork'));
@@ -485,6 +494,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (btnParkingRideshare) {
     btnParkingRideshare.addEventListener('click', () => switchTab('parkingRideshare'));
+  }
+
+  if (btnHotelsRentals) {
+    btnHotelsRentals.addEventListener('click', () => switchTab('hotelsRentals'));
   }
 });
 

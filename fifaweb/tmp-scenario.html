@@ -217,6 +217,7 @@
         <div class="event-selector">
           <button class="event-btn active" id="btnRoadNetwork">Road Network</button>
           <button class="event-btn" id="btnParkingRideshare">Parking & Rideshare</button>
+          <button class="event-btn" id="btnHotelsRentals">Hotels & Rentals</button>
         </div>
       </div>
 
@@ -354,16 +355,28 @@
               style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
               title="Houston TranStar Traffic Map">
             </iframe>
-            <div style="margin-top: 20px;">
-              <h4 style="margin: 0 0 8px 0; font-size: 18px; color: var(--ink);">Short-term Rentals</h4>
-              <iframe
-                src="https://mycity.maps.arcgis.com/apps/dashboards/065c7bd5d89b4e09b1e7e4a2c7ae753d"
-                style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
-                title="Houston TranStar Dashboard">
-              </iframe>
-              <h4 style="margin: 24px 0 8px 0; font-size: 18px; color: var(--ink);">Hotels</h4>
-              <div id="hotelsMap" style="height: 600px; border-radius: var(--radius);"></div>
-            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: HOTELS & RENTALS -->
+      <div class="section" id="hotelsRentalsSection" style="display: none;">
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Hotels & Rentals</h2>
+        <p class="profile-note" style="margin-bottom: 20px;">
+          View short-term rentals and hotel locations.
+        </p>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="hd">Accommodations</div>
+          <div class="bd">
+            <h4 style="margin: 0 0 8px 0; font-size: 18px; color: var(--ink);">Short-term Rentals</h4>
+            <iframe
+              src="https://mycity.maps.arcgis.com/apps/dashboards/065c7bd5d89b4e09b1e7e4a2c7ae753d"
+              style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
+              title="Houston TranStar Dashboard">
+            </iframe>
+            <h4 style="margin: 24px 0 8px 0; font-size: 18px; color: var(--ink);">Hotels</h4>
+            <div id="hotelsMap" style="height: 600px; border-radius: var(--radius);"></div>
           </div>
         </div>
       </div>
