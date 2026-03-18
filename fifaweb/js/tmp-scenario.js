@@ -117,7 +117,7 @@ async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
 
     // Add GeoJSON layer to the map
     const geojsonLayer = L.geoJSON(geojsonData, {
-      style: function(feature) {
+      style: function (feature) {
         // Style for LineString features
         if (feature.geometry.type === 'LineString') {
           return {
@@ -127,7 +127,7 @@ async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
           };
         }
       },
-      pointToLayer: function(feature, latlng) {
+      pointToLayer: function (feature, latlng) {
         // Style for Point features (like Gate 11)
         return L.circleMarker(latlng, {
           radius: 8,
@@ -138,7 +138,7 @@ async function createRoadClosureMap(containerId, geojsonPath, lineColor) {
           fillOpacity: 0.8
         });
       },
-      onEachFeature: function(feature, layer) {
+      onEachFeature: function (feature, layer) {
         // Add tooltip with description on mouseover
         if (feature.properties && feature.properties.description) {
           layer.bindTooltip(feature.properties.description, {
@@ -193,7 +193,7 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
 
     // Add GeoJSON layer to the map with unique colors
     const geojsonLayer = L.geoJSON(geojsonData, {
-      style: function(feature) {
+      style: function (feature) {
         // Use the routeColor property from enhanced GeoJSON
         const color = feature.properties.routeColor || '#00cc88';
 
@@ -203,7 +203,7 @@ async function createPriorityRoutesMap(containerId, geojsonPath) {
           opacity: 0.8
         };
       },
-      onEachFeature: function(feature, layer) {
+      onEachFeature: function (feature, layer) {
         // Collect route data for table
         if (feature.properties.RouteName) {
           routeNumber++;
@@ -323,7 +323,7 @@ function initializeParkingNRG() {
 
   if (spacesSlider && spacesValue) {
     updateSliderGradient(spacesSlider);
-    spacesSlider.addEventListener('input', function() {
+    spacesSlider.addEventListener('input', function () {
       spacesValue.textContent = parseInt(this.value).toLocaleString();
       updateSliderGradient(this);
       updateParkingTotal();
@@ -332,7 +332,7 @@ function initializeParkingNRG() {
 
   if (ppvSlider && ppvValue) {
     updateSliderGradient(ppvSlider);
-    ppvSlider.addEventListener('input', function() {
+    ppvSlider.addEventListener('input', function () {
       ppvValue.textContent = parseFloat(this.value).toFixed(1);
       updateSliderGradient(this);
       updateParkingTotal();
@@ -364,7 +364,7 @@ function initializeParkingFanFest() {
 
   if (spacesSlider && spacesValue) {
     updateSliderGradient(spacesSlider);
-    spacesSlider.addEventListener('input', function() {
+    spacesSlider.addEventListener('input', function () {
       spacesValue.textContent = parseInt(this.value).toLocaleString();
       updateSliderGradient(this);
       updateParkingTotal();
@@ -373,7 +373,7 @@ function initializeParkingFanFest() {
 
   if (ppvSlider && ppvValue) {
     updateSliderGradient(ppvSlider);
-    ppvSlider.addEventListener('input', function() {
+    ppvSlider.addEventListener('input', function () {
       ppvValue.textContent = parseFloat(this.value).toFixed(1);
       updateSliderGradient(this);
       updateParkingTotal();
@@ -405,7 +405,7 @@ function initializeRideshareNRG() {
 
   if (pickupsSlider && pickupsValue) {
     updateSliderGradient(pickupsSlider);
-    pickupsSlider.addEventListener('input', function() {
+    pickupsSlider.addEventListener('input', function () {
       pickupsValue.textContent = parseInt(this.value).toLocaleString();
       updateSliderGradient(this);
       updateRideshareTotal();
@@ -414,7 +414,7 @@ function initializeRideshareNRG() {
 
   if (ppvSlider && ppvValue) {
     updateSliderGradient(ppvSlider);
-    ppvSlider.addEventListener('input', function() {
+    ppvSlider.addEventListener('input', function () {
       ppvValue.textContent = parseFloat(this.value).toFixed(1);
       updateSliderGradient(this);
       updateRideshareTotal();
@@ -446,7 +446,7 @@ function initializeRideshareFanFest() {
 
   if (pickupsSlider && pickupsValue) {
     updateSliderGradient(pickupsSlider);
-    pickupsSlider.addEventListener('input', function() {
+    pickupsSlider.addEventListener('input', function () {
       pickupsValue.textContent = parseInt(this.value).toLocaleString();
       updateSliderGradient(this);
       updateRideshareTotal();
@@ -455,7 +455,7 @@ function initializeRideshareFanFest() {
 
   if (ppvSlider && ppvValue) {
     updateSliderGradient(ppvSlider);
-    ppvSlider.addEventListener('input', function() {
+    ppvSlider.addEventListener('input', function () {
       ppvValue.textContent = parseFloat(this.value).toFixed(1);
       updateSliderGradient(this);
       updateRideshareTotal();
@@ -469,7 +469,7 @@ function initializeRideshareFanFest() {
 /**
  * Page initialization
  */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   console.log('TMP Scenario page loaded');
 
   // Initialize all placeholder maps
@@ -543,7 +543,7 @@ async function createHotelsMap(containerId, geojsonPath) {
     const geojsonData = await response.json();
 
     const hotelsLayer = L.geoJSON(geojsonData, {
-      pointToLayer: function(feature, latlng) {
+      pointToLayer: function (feature, latlng) {
         return L.circleMarker(latlng, {
           radius: 5,
           fillColor: '#e11d48',
@@ -553,7 +553,7 @@ async function createHotelsMap(containerId, geojsonPath) {
           fillOpacity: 0.9
         });
       },
-      onEachFeature: function(feature, layer) {
+      onEachFeature: function (feature, layer) {
         if (feature.properties && feature.properties.name) {
           layer.bindTooltip(feature.properties.name, {
             permanent: false,
@@ -567,13 +567,13 @@ async function createHotelsMap(containerId, geojsonPath) {
 
     const bounds = hotelsLayer.getBounds();
     if (bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [30, 30] });
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 10 });
     } else {
-      map.setView([29.7604, -95.3698], 10);
+      map.setView([29.7604, -95.3698], 5);
     }
   } catch (error) {
     console.error('Error loading Hotels GeoJSON:', error);
-    map.setView([29.7604, -95.3698], 10);
+    map.setView([29.7604, -95.3698], 5);
   }
 
   return map;
@@ -600,10 +600,10 @@ function populatePriorityRoutesTable() {
     row.style.transition = 'background 0.2s';
 
     // Add hover effect
-    row.addEventListener('mouseenter', function() {
+    row.addEventListener('mouseenter', function () {
       this.style.background = 'var(--panel)';
     });
-    row.addEventListener('mouseleave', function() {
+    row.addEventListener('mouseleave', function () {
       this.style.background = 'white';
     });
 
