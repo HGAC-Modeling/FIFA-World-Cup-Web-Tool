@@ -151,9 +151,26 @@
         right: auto;
       }
     }
+
+    .page-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.4rem;
+      pointer-events: none;
+      z-index: 100;
+      user-select: none;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
+  <div class="page-watermark">Under Development</div>
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
@@ -191,116 +208,7 @@
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
   </header>
 
-  <main>
-    <div class="control-panel">
-      <!-- Game Plan Overview Section -->
-      <div class="section">
-        <div class="card">
-          <div class="hd">Game Plan Overview</div>
-          <div class="bd">
-            <p style="margin-bottom: 20px; font-size: 14px; color: #555; line-height: 1.5;">
-              The Game Plan module allows you to configure and manage operational strategies, traffic control protocols, and resource allocation across different phases of the FIFA World Cup event.
-            </p>
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Select Event Phase</label>
-                <select class="select-input">
-                  <option>Pre-Event Setup</option>
-                  <option>Ingress Operations</option>
-                  <option>During Event / Steady State</option>
-                  <option>Egress Operations</option>
-                  <option>Post-Event Teardown</option>
-                </select>
-              </div>
-              <div class="control-group">
-                <label class="control-label">Operational Status</label>
-                <div style="padding: 10px; background-color: #e6f4ea; border-radius: 4px; color: #1e8e3e; font-weight: 500; text-align: center;">
-                  🟢 Ready for Deployment
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Traffic Control Points -->
-      <div class="section">
-        <div class="card">
-          <div class="hd">Traffic Control Points (TCPs)</div>
-          <div class="bd">
-            <div class="control-group">
-              <label class="control-label">Active TCP Locations</label>
-              <ul style="list-style: none; padding: 0; margin: 0; border: 1px solid #eee; border-radius: 4px;">
-                <li style="padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background-color: #fafafa;">
-                  <strong style="font-size: 13px;">TCP-01: Main Entrance (Kirby Dr)</strong>
-                  <span style="color: #666; font-size: 12px; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #ddd;">Staffing: 4 Officers, 2 Flaggers</span>
-                </li>
-                <li style="padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
-                  <strong style="font-size: 13px;">TCP-02: VIP/FIFA Constituent Routing</strong>
-                  <span style="color: #666; font-size: 12px; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #ddd;">Staffing: 2 Officers, 1 Supervisor</span>
-                </li>
-                <li style="padding: 12px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background-color: #fafafa;">
-                  <strong style="font-size: 13px;">TCP-03: Transit Hub Ingress</strong>
-                  <span style="color: #666; font-size: 12px; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #ddd;">Staffing: Houston METRO Police</span>
-                </li>
-                <li style="padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;">
-                  <strong style="font-size: 13px;">TCP-04: Rideshare / TNC Drop-off</strong>
-                  <span style="color: #666; font-size: 12px; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #ddd;">Staffing: 3 Coordinators</span>
-                </li>
-              </ul>
-              <button class="save-scenario-btn" style="margin-top: 15px; width: auto; padding: 8px 16px; font-size: 13px;">+ Add New TCP</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Resource Allocation -->
-      <div class="section">
-        <div class="card">
-          <div class="hd">Resource Field Allocation</div>
-          <div class="bd">
-            <div class="profile-note" style="margin-bottom: 15px;">Adjust the sliders to allocate the appropriate number of resources required for the selected event phase.</div>
-            <div class="control-row">
-              <div class="control-group">
-                <label class="control-label">Law Enforcement Personnel</label>
-                <input type="range" class="slider" min="0" max="500" step="10" value="250">
-                <div class="slider-value"><span>250</span></div>
-              </div>
-              <div class="control-group">
-                <label class="control-label">Traffic Management Vehicles</label>
-                <input type="range" class="slider" min="0" max="100" step="5" value="45">
-                <div class="slider-value"><span>45</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Incident Management -->
-      <div class="section">
-        <div class="card">
-          <div class="hd">Incident Management Scenarios</div>
-          <div class="bd">
-            <div class="control-group">
-              <label class="control-label">Select Active Contingency Protocol</label>
-              <select class="select-input">
-                <option>None (Normal Operations)</option>
-                <option>Severe Weather Delay</option>
-                <option>Major Arterial Closure</option>
-                <option>Mass Transit Service Interruption</option>
-                <option>Security Incident - Stadium Perimeter</option>
-              </select>
-            </div>
-            
-            <div class="section-divider"></div>
-
-            <div style="text-align: right;">
-               <button class="save-scenario-btn" style="display: inline-block; width: auto; padding: 10px 24px; font-size: 14px; font-weight: 600;">Save Game Plan</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <main style="min-height: 60vh;">
   </main>
 
   <footer>
