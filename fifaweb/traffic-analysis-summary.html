@@ -1968,12 +1968,38 @@
           }
         }).addTo(map);
 
+        const parkingResponse = await fetch('data/parkingFacility/Parking Facilities.geojson');
+        const parkingData = await parkingResponse.json();
+        
+        const parkingLayer = L.geoJSON(parkingData, {
+          pointToLayer: function (feature, latlng) {
+            return L.circleMarker(latlng, {
+              radius: 6,
+              fillColor: '#3b82f6',
+              color: '#ffffff',
+              weight: 1,
+              opacity: 1,
+              fillOpacity: 0.8
+            });
+          },
+          onEachFeature: function (feature, layer) {
+            if (feature.properties && feature.properties.Name) {
+              layer.bindTooltip(feature.properties.Name, {
+                permanent: false,
+                sticky: true
+              });
+            }
+          }
+        }).addTo(map);
+
         if (parkRideFeature) {
           const parkRideLayer = L.geoJSON(parkRideFeature);
           const bounds = parkRideLayer.getBounds();
+          bounds.extend(parkingLayer.getBounds());
           map.fitBounds(bounds, { padding: [50, 50], maxZoom: 11 });
         } else {
           const bounds = geojsonLayer.getBounds();
+          bounds.extend(parkingLayer.getBounds());
           map.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
         }
       } catch (error) {
