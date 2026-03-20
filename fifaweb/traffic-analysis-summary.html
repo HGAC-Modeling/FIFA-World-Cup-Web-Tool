@@ -426,7 +426,7 @@
             <img id="pmBottlenecksLegendImg" src="data/baseline_weekday/bottlenecks/legend.png" alt="Bottlenecks legend"
               class="pm-bottlenecks-legend-img" />
           </div>
-          <div class="pm-bottlenecks-c-wrap">
+          <div id="pmBottlenecksCWrap" class="pm-bottlenecks-c-wrap">
             <img id="pmBottlenecksImgC" src="" alt="" />
           </div>
         </div>
@@ -1642,6 +1642,7 @@
       const pmBreadcrumbTrailBottlenecks = document.getElementById('pmBreadcrumbTrailBottlenecks');
       const pmBreadcrumbTrailCorridor = document.getElementById('pmBreadcrumbTrailCorridor');
       const pmBreadcrumbTrailIncident = document.getElementById('pmBreadcrumbTrailIncident');
+      const pmBottlenecksCWrap = document.getElementById('pmBottlenecksCWrap');
 
       const isWcTripFlowWeekday = value === 'baseline_weekday_wc_trips';
       const isWcTripFlowWeekend = value === 'baseline_weekend_wc_trips';
@@ -1720,6 +1721,9 @@
           if (legendImg) legendImg.src = currentBottlenecksBase + 'legend.png';
           if (keyView) keyView.style.display = '';
           if (detailView) detailView.style.display = 'none';
+          if (pmBottlenecksCWrap) {
+            pmBottlenecksCWrap.style.display = isBottlenecksWeekend ? 'none' : '';
+          }
         }
       }
       if (pmCorridorVolume) {
@@ -2209,6 +2213,10 @@
     document.querySelector('.pm-bottlenecks-map-wrap')?.addEventListener('click', function () {
       const imgA = document.getElementById('pmBottlenecksImgA');
       openImageInModal(imgA);
+    });
+    document.querySelector('.pm-bottlenecks-legend-wrap')?.addEventListener('click', function () {
+      const legendImg = document.getElementById('pmBottlenecksLegendImg');
+      openImageInModal(legendImg);
     });
 
     // TDM link-level maps → reuse same modal
