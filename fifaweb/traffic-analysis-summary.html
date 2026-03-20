@@ -505,10 +505,10 @@
               <li>2. Partial lane closures: 60% capacity reduction</li>
               <li>3. Closure duration: 10:00 AM – 12:00 PM</li>
             </ul>
-            <p class="pm-incident-footnote">
+            <!-- <p class="pm-incident-footnote">
               Switch between Incident Scenario 1, 2, and 3 in the Performance Measures menu to compare
               different locations and diversion strategies.
-            </p>
+            </p> -->
           </aside>
           <div class="pm-incident-images">
             <div class="pm-bottlenecks-detail-grid">
@@ -1750,21 +1750,21 @@
             if (scenarioNum === '1') {
               incidentText.textContent = 'Incident Scenario 1 describes a major capacity reduction on the I-610 South Loop, affecting game-day traffic approaching NRG Park.';
               incidentList.innerHTML = ''
-                + '<li>1. I-610 SB, south of I-69</li>'
-                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
-                + '<li>3. Closure duration: 10:00 AM – 12:00 PM</li>';
+                + '<li> I-610 SB, south of I-69</li>'
+                + '<li> Partial lane closures: 60% capacity reduction</li>'
+                + '<li> Closure duration: 10:00 AM – 12:00 PM</li>';
             } else if (scenarioNum === '2') {
               incidentText.textContent = 'Incident Scenario 2 reflects a major northbound capacity reduction on SH 288 north of the I-610 South Loop.';
               incidentList.innerHTML = ''
-                + '<li>1. SH 288 NB, north of I-610 south loop</li>'
-                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
-                + '<li>3. Closure duration: 2:00 – 4:00 PM</li>';
+                + '<li> SH 288 NB, north of I-610 south loop</li>'
+                + '<li> Partial lane closures: 60% capacity reduction</li>'
+                + '<li> Closure duration: 2:00 – 4:00 PM</li>';
             } else if (scenarioNum === '3') {
               incidentText.textContent = 'Incident Scenario 3 captures a capacity reduction on the Sidney Sherman Bridge along I-610 southbound.';
               incidentList.innerHTML = ''
-                + '<li>1. Sidney Sherman Bridge on I-610 SB</li>'
-                + '<li>2. Partial lane closures: 60% capacity reduction</li>'
-                + '<li>3. Closure duration: 10:00 AM – 12:00 PM</li>';
+                + '<li> Sidney Sherman Bridge on I-610 SB</li>'
+                + '<li> Partial lane closures: 60% capacity reduction</li>'
+                + '<li> Closure duration: 10:00 AM – 12:00 PM</li>';
             }
           }
         }
