@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office"
+  xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,7 +55,7 @@
       z-index: 1000;
       background: #ffffff;
       border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
       padding: 8px 0;
       display: none;
       min-width: 240px;
@@ -81,18 +83,29 @@
       box-sizing: border-box;
     }
 
-    .pm-column-main { left: 0; border-right: 1px solid #f0f0f0; }
-    .pm-column-sub { 
-      left: 240px; 
-      border-right: 1px solid #f0f0f0; 
+    .pm-column-main {
+      left: 0;
+      border-right: 1px solid #f0f0f0;
+    }
+
+    .pm-column-sub {
+      left: 240px;
+      border-right: 1px solid #f0f0f0;
       display: none;
     }
-    .pm-column-subsub { 
-      left: 480px; 
+
+    .pm-column-subsub {
+      left: 480px;
       display: none;
     }
-    .pm-column-sub.visible { display: block; }
-    .pm-column-subsub.visible { display: block; }
+
+    .pm-column-sub.visible {
+      display: block;
+    }
+
+    .pm-column-subsub.visible {
+      display: block;
+    }
 
     .pm-column-title {
       padding: 6px 16px;
@@ -155,7 +168,7 @@
     }
   </style>
 
-<!--[if gte mso 9]><xml>
+  <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
 <mso:_dlc_DocId msdt:dt="string">NMHUSEVQPPWE-1272307384-1916</mso:_dlc_DocId>
 <mso:_dlc_DocIdItemGuid msdt:dt="string">09893f5f-240d-41a9-9cd4-b7876dfedd60</mso:_dlc_DocIdItemGuid>
@@ -163,14 +176,17 @@
 </mso:CustomDocumentProperties>
 </xml><![endif]-->
 </head>
+
 <body>
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
       <div class="tab"><a href="index.html" style="color: inherit; text-decoration: none;">Overview</a></div>
-      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events Analysis</a></div>
-      
-      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a></div>
+      <div class="tab"><a href="big-data-analysis.html" style="color: inherit; text-decoration: none;">Prior Events
+          Analysis</a></div>
+
+      <div class="tab"><a href="demand-scenario.html" style="color: inherit; text-decoration: none;">Demand Inputs</a>
+      </div>
       <div class="tab active">Supply Inputs</div>
       <div class="tab">
         <div class="pm-container">
@@ -197,7 +213,8 @@
         </div>
       </div>
       <div class="tab"><a href="game-plan.html" style="color: inherit; text-decoration: none;">Game Plan</a></div>
-      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event Analysis</a></div>
+      <div class="tab"><a href="post-event-analysis.html" style="color: inherit; text-decoration: none;">Post Event
+          Analysis</a></div>
     </div>
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
   </header>
@@ -206,10 +223,15 @@
     <div class="control-panel">
       <!-- Page Introduction -->
       <div class="section">
-        <h1 style="margin: 0 0 12px 0; font-size: 28px; color: var(--ink);">Supply Inputs</h1>
-        <p class="profile-note" style="font-size: 14px; margin-bottom: 0;">
-          This page displays predetermined supply information for the FIFA World Cup events, including road network conditions, transit service capacity, parking availability, and rideshare operations.
-        </p>
+        <div class="card">
+          <div class="hd">Supply Inputs</div>
+          <div class="bd">
+            <p class="profile-note" style="font-size: 14px; margin: 0;">
+              This page displays predetermined supply-side information including road closures, planned construction,
+              parking capacity, rideshare capacity, hotel and short-term rentals.
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- CATEGORY TABS -->
@@ -246,7 +268,8 @@
 
                 <!-- Fan Fest Closures Map -->
                 <div>
-                  <label class="control-label" style="margin-bottom: 8px; display: block;">Fan Fest Area (East Downtown)</label>
+                  <label class="control-label" style="margin-bottom: 8px; display: block;">Fan Fest Area (East
+                    Downtown)</label>
                   <div id="fanfestClosuresMap" style="height: 350px; border-radius: var(--radius);"></div>
                 </div>
               </div>
@@ -259,8 +282,10 @@
                     <li>Closure on McNee Rd. (potential)</li>
                     <li>Closure on Lantern Point Dr</li>
                     <li>Closure on Murworth Dr</li>
-                    <li>Closure on Kirby Dr. between Westridge St. and Gate 11 could be as early as 6 hours prior to the start of the game</li>
-                    <li>The section of Kirby Dr. south of Westridge St. will likely be closed during half-time to accomodate pedestrian movement.</li>
+                    <li>Closure on Kirby Dr. between Westridge St. and Gate 11 could be as early as 6 hours prior to the
+                      start of the game</li>
+                    <li>The section of Kirby Dr. south of Westridge St. will likely be closed during half-time to
+                      accomodate pedestrian movement.</li>
                   </ul>
                 </div>
 
@@ -280,7 +305,8 @@
                   </div>
 
                   <div style="margin-top: 12px; margin-left: 16px;">
-                    <strong style="color: var(--accent); font-size: 14px;">Additional Potential Closures for Public Safety (in addition to above):</strong>
+                    <strong style="color: var(--accent); font-size: 14px;">Additional Potential Closures for Public
+                      Safety (in addition to above):</strong>
                     <ul style="margin: 8px 0; padding-left: 24px;">
                       <li>Polk St. to Chartres St. (Chartres remains open)</li>
                       <li>Dallas to Chartres St. (Chartres remains open)</li>
@@ -307,21 +333,36 @@
 
                 <!-- Expandable Routes Table -->
                 <div style="margin-top: 20px;">
-                  <button id="toggleRoutesTable" onclick="toggleRoutesTable()" style="padding: 10px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--muted); border-radius: var(--radius); background: white; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;">
+                  <button id="toggleRoutesTable" onclick="toggleRoutesTable()"
+                    style="padding: 10px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--muted); border-radius: var(--radius); background: white; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;">
                     <span id="toggleIcon">▼</span> Show Routes Table
                   </button>
 
                   <!-- Collapsible table container -->
-                  <div id="routesTableContainer" style="display: none; margin-top: 12px; max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: var(--radius); background: white;">
+                  <div id="routesTableContainer"
+                    style="display: none; margin-top: 12px; max-height: 600px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: var(--radius); background: white;">
                     <table id="routesTable" style="width: 100%; border-collapse: collapse;">
-                      <thead style="position: sticky; top: 0; background: var(--panel); z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                      <thead
+                        style="position: sticky; top: 0; background: var(--panel); z-index: 10; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                         <tr>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">No.</th>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Color</th>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Category</th>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Origin</th>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Destination</th>
-                          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">Route/Frequency</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            No.</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            Color</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            Category</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            Origin</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            Destination</th>
+                          <th
+                            style="padding: 12px; text-align: left; border-bottom: 2px solid #e0e0e0; font-size: 13px; font-weight: 600; color: var(--ink);">
+                            Route/Frequency</th>
                         </tr>
                       </thead>
                       <tbody id="routesTableBody">
@@ -350,8 +391,7 @@
           <div class="hd">Current Construction - Houston TranStar</div>
           <div class="bd">
             <p class="profile-note">Real-time construction and incident information from Houston TranStar.</p>
-            <iframe
-              src="https://traffic.houstontranstar.org/layers/layers_ve.aspx?&inc=true&rc=true&rfw=true&lc=true"
+            <iframe src="https://traffic.houstontranstar.org/layers/layers_ve.aspx?&inc=true&rc=true&rfw=true&lc=true"
               style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
               title="Houston TranStar Traffic Map">
             </iframe>
@@ -370,8 +410,7 @@
           <div class="hd">Accommodations</div>
           <div class="bd">
             <h4 style="margin: 0 0 8px 0; font-size: 18px; color: var(--ink);">Short-term Rentals</h4>
-            <iframe
-              src="https://mycity.maps.arcgis.com/apps/dashboards/065c7bd5d89b4e09b1e7e4a2c7ae753d"
+            <iframe src="https://mycity.maps.arcgis.com/apps/dashboards/065c7bd5d89b4e09b1e7e4a2c7ae753d"
               style="width: 100%; height: 700px; border: none; border-radius: var(--radius);"
               title="Houston TranStar Dashboard">
             </iframe>
@@ -383,10 +422,10 @@
 
       <!-- SECTION 3: PARKING -->
       <div class="section" id="parkingRideshareSection" style="display: none;">
-        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Parking</h2>
-        <p class="profile-note" style="margin-bottom: 20px;">
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Parking Capacity</h2>
+        <h3 class="profile-note" style="margin-bottom: 20px;">
           Parking capacity and people served at NRG Stadium and Fan Fest locations.
-        </p>
+        </h3>
 
         <!-- Combined Parking Card: NRG Stadium & Fan Fest -->
         <div class="card" style="margin-bottom: 20px;">
@@ -401,14 +440,16 @@
 
                 <!-- NRG Parking Map Image -->
                 <div style="margin-bottom: 16px;">
-                  <img src="assets/NRG Parking Map.png" alt="NRG Stadium Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius);">
+                  <img src="assets/NRG Parking Map.png" alt="NRG Stadium Parking Map"
+                    style="max-width: 100%; height: auto; border-radius: var(--radius);">
                 </div>
 
                 <!-- NRG Controls -->
                 <div class="control-group">
                   <label class="control-label">Number of Spaces</label>
-                  <input type="range" id="parking_nrg_spaces" class="slider" min="0" max="10000" step="100" value="5000">
-                  <div class="slider-value"><span id="parking_nrg_spacesValue">5,000</span> spaces</div>
+                  <input type="range" id="parking_nrg_spaces" class="slider" min="0" max="17000" step="100"
+                    value="10800">
+                  <div class="slider-value"><span id="parking_nrg_spacesValue">10,800</span> spaces</div>
                 </div>
 
                 <div class="control-group">
@@ -418,12 +459,13 @@
                 </div>
 
                 <!-- NRG Total People Served Display -->
-                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
+                <div
+                  style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
                   <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
                     Total People Served
                   </div>
                   <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
-                    <span id="parking_nrg_total">12,500</span>
+                    <span id="parking_nrg_total">27,000</span>
                   </div>
                   <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
                     people
@@ -437,17 +479,20 @@
 
                 <!-- Fan Fest Parking Map Image -->
                 <div style="margin-bottom: 16px; position: relative;">
-                  <img src="assets/NRG Parking Map.png" alt="Fan Fest Parking Map" style="max-width: 100%; height: auto; border-radius: var(--radius); opacity: 0.3; filter: grayscale(50%);">
-                  <p class="profile-note" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; font-style: italic; text-align: center; width: 80%;">
+                  <img src="assets/Fanfest Parking Map.png" alt="Fan Fest Parking Map"
+                    style="max-width: 100%; height: auto; border-radius: var(--radius);">
+                  <!-- <p class="profile-note"
+                    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; font-style: italic; text-align: center; width: 80%;">
                     Data pending - will display Fan Fest parking.
-                  </p>
+                  </p> -->
                 </div>
 
                 <!-- Fan Fest Controls -->
                 <div class="control-group">
                   <label class="control-label">Number of Spaces</label>
-                  <input type="range" id="parking_fanfest_spaces" class="slider" min="0" max="10000" step="100" value="5000">
-                  <div class="slider-value"><span id="parking_fanfest_spacesValue">5,000</span> spaces</div>
+                  <input type="range" id="parking_fanfest_spaces" class="slider" min="0" max="20000" step="100"
+                    value="8000">
+                  <div class="slider-value"><span id="parking_fanfest_spacesValue">8,000</span> spaces</div>
                 </div>
 
                 <div class="control-group">
@@ -457,12 +502,13 @@
                 </div>
 
                 <!-- Fan Fest Total People Served Display -->
-                <div style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
+                <div
+                  style="background: var(--panel); padding: 16px; border-radius: var(--radius); text-align: center; margin-top: 16px;">
                   <div style="font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
                     Total People Served
                   </div>
                   <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
-                    <span id="parking_fanfest_total">12,500</span>
+                    <span id="parking_fanfest_total">20,000</span>
                   </div>
                   <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
                     people
@@ -474,7 +520,7 @@
         </div>
 
         <!-- SECTION 4: RIDESHARE -->
-        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Rideshare</h2>
+        <h2 style="margin: 0 0 16px 0; font-size: 22px; color: var(--ink);">Rideshare Capacity</h2>
         <p class="profile-note" style="margin-bottom: 20px;">
           Rideshare capacity per hour at NRG Stadium and Fan Fest locations.
         </p>
@@ -483,7 +529,8 @@
         <div class="card" style="margin-bottom: 20px;">
           <div class="hd">NRG Stadium & Fan Fest Rideshare</div>
           <div class="bd">
-            <p class="profile-note">Adjust rideshare pickups/dropoffs and occupancy to calculate people served per hour.</p>
+            <p class="profile-note">Adjust rideshare pickups/dropoffs and occupancy to calculate people served per hour.
+            </p>
 
             <div class="control-row">
               <!-- NRG Stadium Column -->
@@ -493,14 +540,16 @@
                 <!-- NRG Controls -->
                 <div class="control-group">
                   <label class="control-label">Pickups + Dropoffs per Hour</label>
-                  <input type="range" id="rideshare_nrg_pickups" class="slider" min="0" max="3000" step="50" value="1000">
-                  <div class="slider-value"><span id="rideshare_nrg_pickupsValue">1,000</span> pickups+dropoffs/hour</div>
+                  <input type="range" id="rideshare_nrg_pickups" class="slider" min="0" max="3000" step="50"
+                    value="1000">
+                  <div class="slider-value"><span id="rideshare_nrg_pickupsValue">1,000</span> pickups+dropoffs/hour
+                  </div>
                 </div>
 
                 <div class="control-group">
                   <label class="control-label">People per Vehicle</label>
-                  <input type="range" id="rideshare_nrg_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
-                  <div class="slider-value"><span id="rideshare_nrg_ppvValue">2.5</span> people/vehicle</div>
+                  <input type="range" id="rideshare_nrg_ppv" class="slider" min="1" max="5" step="0.1" value="2.7">
+                  <div class="slider-value"><span id="rideshare_nrg_ppvValue">2.7</span> people/vehicle</div>
                 </div>
 
                 <div class="section-divider"></div>
@@ -511,7 +560,7 @@
                     People Served per Hour
                   </div>
                   <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
-                    <span id="rideshare_nrg_total">2,500</span>
+                    <span id="rideshare_nrg_total">2,700</span>
                   </div>
                   <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
                     people/hour
@@ -526,14 +575,16 @@
                 <!-- Fan Fest Controls -->
                 <div class="control-group">
                   <label class="control-label">Pickups + Dropoffs per Hour</label>
-                  <input type="range" id="rideshare_fanfest_pickups" class="slider" min="0" max="3000" step="50" value="1000">
-                  <div class="slider-value"><span id="rideshare_fanfest_pickupsValue">1,000</span> pickups+dropoffs/hour</div>
+                  <input type="range" id="rideshare_fanfest_pickups" class="slider" min="0" max="3000" step="50"
+                    value="1500">
+                  <div class="slider-value"><span id="rideshare_fanfest_pickupsValue">1,500</span> pickups+dropoffs/hour
+                  </div>
                 </div>
 
                 <div class="control-group">
                   <label class="control-label">People per Vehicle</label>
-                  <input type="range" id="rideshare_fanfest_ppv" class="slider" min="1" max="5" step="0.1" value="2.5">
-                  <div class="slider-value"><span id="rideshare_fanfest_ppvValue">2.5</span> people/vehicle</div>
+                  <input type="range" id="rideshare_fanfest_ppv" class="slider" min="1" max="5" step="0.1" value="2.7">
+                  <div class="slider-value"><span id="rideshare_fanfest_ppvValue">2.7</span> people/vehicle</div>
                 </div>
 
                 <div class="section-divider"></div>
@@ -544,7 +595,7 @@
                     People Served per Hour
                   </div>
                   <div style="font-size: 28px; font-weight: 700; color: var(--accent);">
-                    <span id="rideshare_fanfest_total">2,500</span>
+                    <span id="rideshare_fanfest_total">4,050</span>
                   </div>
                   <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">
                     people/hour
@@ -575,4 +626,5 @@
   <script src="js/tmp-scenario.js"></script>
   <script src="js/performance-measures-menu.js"></script>
 </body>
+
 </html>
