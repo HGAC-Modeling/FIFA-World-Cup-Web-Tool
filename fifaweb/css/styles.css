@@ -190,9 +190,14 @@ svg.chart{width:100%;height:160px}
 #arrivalChart.chart, #departureChart.chart{height:275px}
 footer{background:var(--bg);color:#fff;padding:20px 20px;margin-top:auto}
 .footer-inner{max-width:90vw;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.footer-org{font-size:14px;line-height:1.6;display:flex;align-items:flex-start;gap:10px}
+.footer-org .footer-home-icon{flex-shrink:0;margin-top:2px;color:var(--accent,#5b6cf8)}
+.footer-contact{text-align:right}
 .footer-contact h4{margin:0 0 4px;font-size:16px}
 .footer-contact p{margin:0;font-size:14px}
-.footer-org{font-size:14px;line-height:1.6}
+.footer-social{display:flex;gap:14px;align-items:center;margin-top:10px;justify-content:flex-end}
+.footer-social a{color:var(--muted,#6b7280);transition:color 0.2s ease,transform 0.2s ease;display:inline-flex}
+.footer-social a:hover{color:var(--accent,#5b6cf8);transform:translateY(-2px)}
 
 /* Demand Scenario Styles */
 .control-panel{max-width:1200px;margin:0 auto}
