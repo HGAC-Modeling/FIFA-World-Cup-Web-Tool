@@ -736,6 +736,16 @@
                   </div>
                 </div>
               </section>
+              <section>
+                <h4 style="margin:12px 0 6px;">Regional Mobility Map</h4>
+                <div class="card" style="margin:0;">
+                  <div class="bd">
+                    <img id="pmTdmRegionalMap" src="data/TDM Scenario/regional_map.png"
+                      alt="Regional mobility map for the TDM scenario"
+                      style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;" />
+                  </div>
+                </div>
+              </section>
             </div>
 
             <!-- 3. Why TDM -->
@@ -873,6 +883,16 @@
                     </div>
                   </div>
                 </div> -->
+              </section>
+              <section>
+                <h4 style="margin:12px 0 6px;">TDM Model Map</h4>
+                <div class="card" style="margin:0;">
+                  <div class="bd">
+                    <img id="pmTdmModelMap" src="data/TDM Scenario/TDM_model_map.png"
+                      alt="TDM model scenario map"
+                      style="width:100%;max-height:360px;object-fit:contain;display:block;border-radius:10px;cursor:pointer;" />
+                  </div>
+                </div>
               </section>
             </div>
 
@@ -2286,6 +2306,12 @@
       openImageInModal(this);
     });
     document.getElementById('pmTdmVmtVht')?.addEventListener('click', function () {
+      openImageInModal(this);
+    });
+    document.getElementById('pmTdmRegionalMap')?.addEventListener('click', function () {
+      openImageInModal(this);
+    });
+    document.getElementById('pmTdmModelMap')?.addEventListener('click', function () {
       openImageInModal(this);
     });
     document.getElementById('pmTdmHexImg')?.addEventListener('click', function () {
