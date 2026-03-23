@@ -52,9 +52,18 @@ function switchTab(tab) {
       if (plannedConstructionMap) plannedConstructionMap.invalidateSize();
     }, 100);
   } else if (tab === 'hotelsRentals') {
-    setTimeout(() => {
+    setTimeout(async () => {
+      // If user opens Hotels tab before async map init finishes,
+      // initialize here to guarantee the map appears.
+      if (!hotelsMap) {
+        try {
+          hotelsMap = await createHotelsMap('hotelsMap', 'data/hotels/Hotel.json');
+        } catch (error) {
+          console.error('Error initializing hotels map on tab open:', error);
+        }
+      }
       if (hotelsMap) hotelsMap.invalidateSize();
-    }, 100);
+    }, 250);
   }
 }
 
