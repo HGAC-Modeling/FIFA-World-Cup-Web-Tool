@@ -124,14 +124,27 @@ function switchModel(model) {
 
 // Initialize
 function init() {
-  setupEventListeners();
   initializeSliders();
+
+  // Force NRG profile preset to Default on initial page load
+  const nrgProfilePreset = document.getElementById('nrg_profilePreset');
+  if (nrgProfilePreset) {
+    nrgProfilePreset.value = 'default';
+  }
+  state.nrg.selectedProfilePreset = 'default';
 
   // Initialize all model profiles with defaults
   generateDefaultProfilesNRG();
   generateDefaultProfilesFanFest();
 
   switchModel('nrg'); // Start with NRG Stadium
+
+  // Bind listeners after initial render so defaults always appear on first load.
+  try {
+    setupEventListeners();
+  } catch (error) {
+    console.error('Error binding event listeners:', error);
+  }
 }
 
 function initializeSliders() {
@@ -806,71 +819,14 @@ function updateAirportsEgressAuto() {
 // ========== PROFILE GENERATION - NRG ==========
 
 function generateDefaultProfilesNRG() {
-  // Parse game start time (format: "HH:MM")
-  const [startHour, startMinute] = state.nrg.gameStartTime.split(':').map(Number);
-  const gameStartDecimal = startHour + startMinute / 60;
-
-  // Calculate game end time
-  const gameEndDecimal = gameStartDecimal + state.nrg.gameDuration / 60;
-
-  // Ingress peak: 1 hour before game start
-  const ingressPeakHour = gameStartDecimal - 1;
-
-  // Egress peak: at game end
-  const egressPeakHour = gameEndDecimal;
-
-  // Initialize profile arrays (18 hours: 6am-11pm)
-  const ingressProfile = new Array(18).fill(0);
-  const egressProfile = new Array(18).fill(0);
-
-  // Generate ingress bell curve (centered around ingressPeakHour)
-  for (let i = 0; i < 18; i++) {
-    const hour = i + 6; // Convert index to actual hour (6am = index 0)
-
-    // Bell curve formula: e^(-(x-μ)²/(2σ²))
-    // σ (standard deviation) controls spread. Using σ=1.5 for ~5 hour spread
-    const sigma = 1.5;
-    const exponent = -Math.pow(hour - ingressPeakHour, 2) / (2 * sigma * sigma);
-    ingressProfile[i] = Math.exp(exponent);
-  }
-
-  // Generate egress bell curve (centered around egressPeakHour)
-  for (let i = 0; i < 18; i++) {
-    const hour = i + 6;
-
-    const sigma = 1.5;
-    const exponent = -Math.pow(hour - egressPeakHour, 2) / (2 * sigma * sigma);
-    egressProfile[i] = Math.exp(exponent);
-  }
-
-  // Normalize to sum to 100%
-  const ingressSum = ingressProfile.reduce((a, b) => a + b, 0);
-  const egressSum = egressProfile.reduce((a, b) => a + b, 0);
-
-  for (let i = 0; i < 18; i++) {
-    ingressProfile[i] = (ingressProfile[i] / ingressSum * 100);
-    egressProfile[i] = (egressProfile[i] / egressSum * 100);
-  }
-
-  // Round to 1 decimal place
-  state.nrg.ingressProfile = ingressProfile.map(v => Math.round(v * 10) / 10);
-  state.nrg.egressProfile = egressProfile.map(v => Math.round(v * 10) / 10);
-
-  // Final adjustment to ensure exactly 100% (adjust largest value)
-  const finalIngressSum = state.nrg.ingressProfile.reduce((a, b) => a + b, 0);
-  const finalEgressSum = state.nrg.egressProfile.reduce((a, b) => a + b, 0);
-
-  if (Math.abs(finalIngressSum - 100) > 0.01) {
-    const maxIngressIdx = state.nrg.ingressProfile.indexOf(Math.max(...state.nrg.ingressProfile));
-    state.nrg.ingressProfile[maxIngressIdx] += (100 - finalIngressSum);
-    state.nrg.ingressProfile[maxIngressIdx] = Math.round(state.nrg.ingressProfile[maxIngressIdx] * 10) / 10;
-  }
-
-  if (Math.abs(finalEgressSum - 100) > 0.01) {
-    const maxEgressIdx = state.nrg.egressProfile.indexOf(Math.max(...state.nrg.egressProfile));
-    state.nrg.egressProfile[maxEgressIdx] += (100 - finalEgressSum);
-    state.nrg.egressProfile[maxEgressIdx] = Math.round(state.nrg.egressProfile[maxEgressIdx] * 10) / 10;
-  }
+  // Fixed default profile for NRG Stadium (6:00 AM - 8:00 PM provided by user).
+  // Remaining hours (9:00 PM - 11:00 PM) are set to 0%.
+  state.nrg.ingressProfile = [
+    0, 4, 14, 48, 30, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+  ];
+  state.nrg.egressProfile = [
+    0, 0, 0, 0, 0, 0, 0, 0, 70, 25, 5, 0, 0, 0, 0, 0, 0, 0
+  ];
 }
 
 // Load Prior Event Profile from CSV
@@ -895,7 +851,7 @@ async function loadPriorEventProfile(filename) {
     const departureRideshareIdx = headers.findIndex(h => h.trim().toLowerCase() === 'departure profile rideshare');
 
     if (timeRangeIdx === -1 || arrivalAutoIdx === -1 || departureAutoIdx === -1 ||
-        arrivalRideshareIdx === -1 || departureRideshareIdx === -1) {
+      arrivalRideshareIdx === -1 || departureRideshareIdx === -1) {
       throw new Error('CSV missing required columns');
     }
 
