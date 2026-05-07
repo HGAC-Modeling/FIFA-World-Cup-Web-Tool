@@ -33,7 +33,9 @@
           baseline_weekday_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekday_wc_trips' },
           baseline_weekday_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekday_bottlenecks' },
           baseline_weekday_route_travel: { label: 'Route Travel Time', value: 'baseline_weekday_route_travel' },
-          baseline_weekday_corridor: { label: 'Key-Arterials', value: 'baseline_weekday_corridor' }
+          baseline_weekday_corridor: { label: 'Key-Arterials', value: 'baseline_weekday_corridor' },
+          baseline_weekday_volume: { label: 'Baseline volume', value: 'baseline_weekday_volume' },
+          baseline_weekday_congestion: { label: 'Baseline congestion', value: 'baseline_weekday_congestion' }
         }
       },
       baseline_weekend: {
@@ -42,7 +44,9 @@
           baseline_weekend_wc_trips: { label: 'WC Trips Flow Patterns', value: 'baseline_weekend_wc_trips' },
           baseline_weekend_bottlenecks: { label: 'Freeway-Bottlenecks', value: 'baseline_weekend_bottlenecks' },
           baseline_weekend_route_travel: { label: 'Route Travel Time', value: 'baseline_weekend_route_travel' },
-          baseline_weekend_corridor: { label: 'Key-Arterials', value: 'baseline_weekend_corridor' }
+          baseline_weekend_corridor: { label: 'Key-Arterials', value: 'baseline_weekend_corridor' },
+          baseline_weekend_volume: { label: 'Baseline volume', value: 'baseline_weekend_volume' },
+          baseline_weekend_congestion: { label: 'Baseline congestion', value: 'baseline_weekend_congestion' }
         }
       },
       incident_scenario: {

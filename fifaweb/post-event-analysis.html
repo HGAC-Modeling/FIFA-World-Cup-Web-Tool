@@ -153,20 +153,33 @@
       }
     }
 
-    .page-watermark {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-25deg);
-      font-size: clamp(2.5rem, 10vw, 6rem);
-      font-weight: 700;
-      color: rgba(0, 0, 0, 0.08);
-      text-transform: uppercase;
-      letter-spacing: 0.4rem;
-      pointer-events: none;
-      z-index: 100;
-      user-select: none;
-      white-space: nowrap;
+    .post-event-full-width {
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 0;
+    }
+
+    .post-event-full-width .grid {
+      display: block;
+      width: 100vw;
+      max-width: 100vw;
+      margin: 0;
+    }
+
+    .post-event-full-width .map-card {
+      width: 100vw;
+      max-width: 100vw;
+      border-radius: 0;
+      box-shadow: none;
+      height: calc(100vh - 155px) !important;
+      min-height: 760px !important;
+    }
+
+    .post-event-full-width .map {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
   </style>
 
@@ -179,7 +192,6 @@
 </xml><![endif]-->
 </head>
 <body>
-  <div class="page-watermark">Under Development</div>
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
@@ -218,7 +230,27 @@
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
   </header>
 
-  <main style="min-height: 60vh;">
+  <main class="post-event-full-width">
+    <div class="grid">
+      <div class="map-card" style="height: calc(100vh - 210px); min-height: 720px;">
+        <div class="map-toolbar">
+          <div class="pm-wc-single-controls">
+            <label for="eventSel">Post Event Match:</label>
+            <select id="eventSel">
+              <option value="june14_2026_germany_curacao">June 14, 2026 (Sunday): Group E: Germany vs. Curaçao</option>
+              <option value="june17_2026_portugal_playoff1">June 17, 2026 (Wednesday): Group K: Portugal vs. Playoff Winner 1</option>
+              <option value="june20_2026_netherlands_playoffb">June 20, 2026 (Saturday): Group F: Netherlands vs. UEFA Playoff Winner B</option>
+              <option value="june23_2026_portugal_uzbekistan">June 23, 2026 (Tuesday): Group K: Portugal vs. Uzbekistan</option>
+              <option value="june26_2026_capeverde_saudiarabia">June 26, 2026 (Friday): Group H: Cape Verde vs. Saudi Arabia</option>
+              <option value="june29_2026_groupc_groupf">June 29, 2026 (Monday): Group C Winner vs. Group F Runner-up</option>
+              <option value="july4_2026_winner73_winner74">July 4, 2026 (Saturday): Winner of Match 73 vs. Winner of Match 74</option>
+            </select>
+          </div>
+        </div>
+        <iframe id="mapFrame" class="map" title="Post Event map dashboard"
+          src="https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082"></iframe>
+      </div>
+    </div>
   </main>
 
 

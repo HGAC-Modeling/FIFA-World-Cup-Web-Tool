@@ -13,10 +13,13 @@ async function loadCSV(url) {
 }
 
 const POST_EVENT_MAPS = {
-  jan8_college_football: "https://felt.com/embed/map/Event-1-NRG-Jan-8-2024-College-Football-copy-M2aOwIdcQaat71xrbsuTbB?loc=29.685,-95.411,12.56z",
-  jan11_playoff: "https://felt.com/embed/map/Event-2-NRG-Jan-11-Playoff-copy-CSHN59AG9BT5KO1HZRoTWAbB?loc=29.69314,-95.41,12.56z",
-  jun28_beyonce: "https://felt.com/embed/map/Event-3-NRG-Jun-28-Beyonce-Concert-copy-9CS5Yjof2TcyzNbEgkbTF9BA?loc=29.685,-95.411,12.56z",
-  oct6_football: "https://felt.com/embed/map/Event4-NRG-Oct-6-2024-Football-Game-copy-MG79CIP7sTmS7yntvbbBYeC?loc=29.685,-95.411,12.56z"
+  june14_2026_germany_curacao: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  june17_2026_portugal_playoff1: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  june20_2026_netherlands_playoffb: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  june23_2026_portugal_uzbekistan: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  june26_2026_capeverde_saudiarabia: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  june29_2026_groupc_groupf: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
+  july4_2026_winner73_winner74: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082"
 };
 
 // Post Event Data Configuration
@@ -61,7 +64,7 @@ let postEventSel, postMapFrame, postBuffer, postBufferOut, postTimeSelector, pos
 // Post Event Analysis data cache
 let postEventDataCache = {};
 let postEventDataLoaded = false;
-let postEventCurrentEvent = 'jan8_college_football';
+let postEventCurrentEvent = 'june14_2026_germany_curacao';
 let postEventCurrentDataType = 'trips';
 
 // OD data from CSV with time periods
@@ -78,10 +81,11 @@ function setupPostEventEventListeners() {
   // Event selector listener
   if (postEventSel) {
     postEventSel.addEventListener('change', async () => { 
-      if (postMapFrame) postMapFrame.src = POST_EVENT_MAPS[postEventSel.value]; 
+      if (postMapFrame) postMapFrame.src = POST_EVENT_MAPS[postEventSel.value] || ''; 
       
       // Load data for new event and update chord diagram
       postEventCurrentEvent = postEventSel.value;
+      if (!postChordDiagram) return;
       if (postChordDiagram) {
         postChordDiagram.innerHTML = '<div style="padding: 50px; text-align: center;">Loading post-event data...</div>';
       }
@@ -710,6 +714,21 @@ async function initializePostEventData() {
     
     // Set up event listeners
     setupPostEventEventListeners();
+
+    // Always initialize map in case this page is running in map-only mode.
+    if (postEventSel && !postEventSel.value) {
+      postEventSel.value = postEventCurrentEvent;
+    }
+    if (postMapFrame) {
+      const selected = postEventSel ? postEventSel.value : postEventCurrentEvent;
+      postMapFrame.src = POST_EVENT_MAPS[selected] || POST_EVENT_MAPS[postEventCurrentEvent];
+    }
+
+    // If analytic containers are missing, stop after map setup.
+    if (!postChordDiagram || !postTimeSelector || !postSpecialEventData) {
+      console.log('Post-event map-only mode initialized');
+      return;
+    }
     
     // Load data
     await loadPostEventData(postEventCurrentEvent);
