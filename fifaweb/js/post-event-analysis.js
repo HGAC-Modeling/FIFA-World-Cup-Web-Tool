@@ -22,6 +22,42 @@ const POST_EVENT_MAPS = {
   july4_2026_winner73_winner74: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082"
 };
 
+// Congestion view uses a separate ArcGIS compare app per match.
+// Placeholder: same URL for all 7 matches until unique appids are provided.
+const POST_EVENT_CONGESTION_MAPS = {
+  june14_2026_germany_curacao: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  june17_2026_portugal_playoff1: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  june20_2026_netherlands_playoffb: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  june23_2026_portugal_uzbekistan: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  june26_2026_capeverde_saudiarabia: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  june29_2026_groupc_groupf: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
+  july4_2026_winner73_winner74: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5"
+};
+
+// Active view tab: 'travelTime' (default, shows dashboard with map + bar chart)
+// or 'congestion' (shows compare iframe; bar chart hidden via different source)
+let postEventCurrentView = 'travelTime';
+
+// Resolve which iframe URL to load based on currently selected tab + event
+function getPostEventMapUrl(eventKey, view) {
+  const key = eventKey || postEventCurrentEvent;
+  const tab = view || postEventCurrentView;
+  const dict = tab === 'congestion' ? POST_EVENT_CONGESTION_MAPS : POST_EVENT_MAPS;
+  return dict[key] || dict[postEventCurrentEvent] || '';
+}
+
+// Apply current tab + event to the iframe (and toggle button state)
+function applyPostEventView() {
+  if (postMapFrame) {
+    postMapFrame.src = getPostEventMapUrl();
+  }
+  document.querySelectorAll('#peViewToggle .pe-toggle-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-pe-view') === postEventCurrentView;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+}
+
 // Post Event Data Configuration
 // Update these paths to point to your post-event specific CSV files
 const POST_EVENT_DATA_CONFIG = {
@@ -78,13 +114,23 @@ const postEventTimeLabels = [
 
 // Set up event listeners for Post Event Analysis
 function setupPostEventEventListeners() {
+  // View toggle (Travel Time / Congestion)
+  document.querySelectorAll('#peViewToggle .pe-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-pe-view');
+      if (!next || next === postEventCurrentView) return;
+      postEventCurrentView = next;
+      applyPostEventView();
+    });
+  });
+
   // Event selector listener
   if (postEventSel) {
-    postEventSel.addEventListener('change', async () => { 
-      if (postMapFrame) postMapFrame.src = POST_EVENT_MAPS[postEventSel.value] || ''; 
-      
-      // Load data for new event and update chord diagram
+    postEventSel.addEventListener('change', async () => {
       postEventCurrentEvent = postEventSel.value;
+      applyPostEventView();
+
+      // Load data for new event and update chord diagram
       if (!postChordDiagram) return;
       if (postChordDiagram) {
         postChordDiagram.innerHTML = '<div style="padding: 50px; text-align: center;">Loading post-event data...</div>';
@@ -719,10 +765,10 @@ async function initializePostEventData() {
     if (postEventSel && !postEventSel.value) {
       postEventSel.value = postEventCurrentEvent;
     }
-    if (postMapFrame) {
-      const selected = postEventSel ? postEventSel.value : postEventCurrentEvent;
-      postMapFrame.src = POST_EVENT_MAPS[selected] || POST_EVENT_MAPS[postEventCurrentEvent];
+    if (postEventSel) {
+      postEventCurrentEvent = postEventSel.value || postEventCurrentEvent;
     }
+    applyPostEventView();
 
     // If analytic containers are missing, stop after map setup.
     if (!postChordDiagram || !postTimeSelector || !postSpecialEventData) {

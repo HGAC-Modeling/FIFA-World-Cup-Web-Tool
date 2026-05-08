@@ -188,6 +188,10 @@
 
     .post-event-full-width .map-toolbar {
       padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     .post-event-full-width .map {
@@ -195,6 +199,45 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    /* View toggle (Travel Time / Congestion) */
+    .pe-view-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--panel, #f3f4f8);
+      border: 1px solid rgba(91,108,248,0.18);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .pe-view-toggle .pe-toggle-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink, #1f2937);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pe-view-toggle .pe-toggle-btn:hover {
+      background: rgba(91,108,248,0.08);
+    }
+
+    .pe-view-toggle .pe-toggle-btn.active {
+      background: var(--accent, #5b6cf8);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(91,108,248,0.35);
+    }
+
+    .pe-view-toggle .pe-toggle-btn:focus-visible {
+      outline: 2px solid var(--accent, #5b6cf8);
+      outline-offset: 2px;
     }
   </style>
 
@@ -260,6 +303,11 @@
               <option value="june29_2026_groupc_groupf">June 29, 2026 (Monday): Group C Winner vs. Group F Runner-up</option>
               <option value="july4_2026_winner73_winner74">July 4, 2026 (Saturday): Winner of Match 73 vs. Winner of Match 74</option>
             </select>
+          </div>
+
+          <div id="peViewToggle" class="pe-view-toggle" role="tablist" aria-label="Post Event view">
+            <button type="button" class="pe-toggle-btn active" data-pe-view="travelTime" role="tab" aria-selected="true">Travel Time</button>
+            <button type="button" class="pe-toggle-btn" data-pe-view="congestion" role="tab" aria-selected="false">Congestion</button>
           </div>
         </div>
         <iframe id="mapFrame" class="map" title="Post Event map dashboard"
