@@ -12,38 +12,17 @@ async function loadCSV(url) {
   return d3.csvParse(text);
 }
 
-const POST_EVENT_MAPS = {
-  june14_2026_germany_curacao: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  june17_2026_portugal_playoff1: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  june20_2026_netherlands_playoffb: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  june23_2026_portugal_uzbekistan: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  june26_2026_capeverde_saudiarabia: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  june29_2026_groupc_groupf: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082",
-  july4_2026_winner73_winner74: "https://arcadis.maps.arcgis.com/apps/dashboards/478fb1c41ed9405d9a4521e988d85082"
-};
-
-// Congestion view uses a separate ArcGIS compare app per match.
-// Placeholder: same URL for all 7 matches until unique appids are provided.
-const POST_EVENT_CONGESTION_MAPS = {
-  june14_2026_germany_curacao: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  june17_2026_portugal_playoff1: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  june20_2026_netherlands_playoffb: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  june23_2026_portugal_uzbekistan: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  june26_2026_capeverde_saudiarabia: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  june29_2026_groupc_groupf: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5",
-  july4_2026_winner73_winner74: "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5"
-};
+const POST_EVENT_TRAVEL_TIME_URL = "https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176";
+const POST_EVENT_CONGESTION_URL = "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5";
 
 // Active view tab: 'travelTime' (default, shows dashboard with map + bar chart)
 // or 'congestion' (shows compare iframe; bar chart hidden via different source)
 let postEventCurrentView = 'travelTime';
 
-// Resolve which iframe URL to load based on currently selected tab + event
-function getPostEventMapUrl(eventKey, view) {
-  const key = eventKey || postEventCurrentEvent;
+// Resolve which iframe URL to load based on the active view tab
+function getPostEventMapUrl(view) {
   const tab = view || postEventCurrentView;
-  const dict = tab === 'congestion' ? POST_EVENT_CONGESTION_MAPS : POST_EVENT_MAPS;
-  return dict[key] || dict[postEventCurrentEvent] || '';
+  return tab === 'congestion' ? POST_EVENT_CONGESTION_URL : POST_EVENT_TRAVEL_TIME_URL;
 }
 
 // Apply current tab + event to the iframe (and toggle button state)
@@ -95,7 +74,7 @@ const POST_EVENT_DATA_CONFIG = {
 };
 
 // DOM elements will be initialized after DOM is loaded
-let postEventSel, postMapFrame, postBuffer, postBufferOut, postTimeSelector, postTimeSlider, postPlayButton, postChordDiagram, postArrivalChart, postDepartureChart, postSpecialEventData;
+let postMapFrame, postBuffer, postBufferOut, postTimeSelector, postTimeSlider, postPlayButton, postChordDiagram, postArrivalChart, postDepartureChart, postSpecialEventData;
 
 // Post Event Analysis data cache
 let postEventDataCache = {};
@@ -123,38 +102,6 @@ function setupPostEventEventListeners() {
       applyPostEventView();
     });
   });
-
-  // Event selector listener
-  if (postEventSel) {
-    postEventSel.addEventListener('change', async () => {
-      postEventCurrentEvent = postEventSel.value;
-      applyPostEventView();
-
-      // Load data for new event and update chord diagram
-      if (!postChordDiagram) return;
-      if (postChordDiagram) {
-        postChordDiagram.innerHTML = '<div style="padding: 50px; text-align: center;">Loading post-event data...</div>';
-      }
-      
-      try {
-        await loadPostEventData(postEventCurrentEvent);
-        const timeValue = postTimeSelector ? postTimeSelector.value : 'all';
-        drawPostEventChordDiagram(timeValue, postEventCurrentDataType);
-        
-        // Update arrival and departure charts
-        drawPostEventProfileChart('arrivalChart', 'arrival', 'var(--good)');
-        drawPostEventProfileChart('departureChart', 'departure', 'var(--med)');
-        
-        // Update special event data
-        displayPostEventSpecialEventData();
-      } catch (error) {
-        console.error('Error loading post-event data:', error);
-        if (postChordDiagram) {
-          postChordDiagram.innerHTML = '<div style="padding: 50px; text-align: center; color: red;">Error loading post-event data</div>';
-        }
-      }
-    });
-  }
 
   // Buffer slider listener
   if (postBuffer) {
@@ -730,7 +677,6 @@ function stopPostEventAnimation() {
 
 // Initialize DOM elements
 function initializePostEventDOMElements() {
-  postEventSel = document.getElementById('eventSel');
   postMapFrame = document.getElementById('mapFrame');
   postBuffer = document.getElementById('bufferRange');
   postBufferOut = document.getElementById('bufferOut');
@@ -743,7 +689,6 @@ function initializePostEventDOMElements() {
   postSpecialEventData = document.getElementById('specialEventData');
   
   console.log('DOM elements initialized:', {
-    postEventSel: !!postEventSel,
     postMapFrame: !!postMapFrame,
     postChordDiagram: !!postChordDiagram,
     postArrivalChart: !!postArrivalChart,
@@ -762,12 +707,6 @@ async function initializePostEventData() {
     setupPostEventEventListeners();
 
     // Always initialize map in case this page is running in map-only mode.
-    if (postEventSel && !postEventSel.value) {
-      postEventSel.value = postEventCurrentEvent;
-    }
-    if (postEventSel) {
-      postEventCurrentEvent = postEventSel.value || postEventCurrentEvent;
-    }
     applyPostEventView();
 
     // If analytic containers are missing, stop after map setup.

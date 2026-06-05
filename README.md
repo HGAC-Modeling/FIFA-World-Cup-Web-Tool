@@ -27,7 +27,7 @@ A **static web application** for the Houston-Galveston Area Council (H-GAC) FIFA
 - [Alternative Azure hosting (non-container)](#alternative-azure-hosting-non-container)
   - [Azure Static Web Apps](#azure-static-web-apps)
   - [Azure Storage Static Website](#azure-storage-static-website)
-- [Embedded maps (ArcGIS, Felt, Power BI)](#embedded-maps-arcgis-felt-power-bi)
+- [Embedded maps (ArcGIS)](#embedded-maps-arcgis-felt-power-bi)
 - [Large files and Git LFS](#large-files-and-git-lfs)
 - [Configuration reference](#configuration-reference)
 - [Contributing](#contributing)
@@ -58,9 +58,6 @@ This reflects the actual on-disk layout.
 fifawebapp/                                # ← Git repository root
 ├── README.md                              # This file
 ├── Dockerfile                             # nginx container build (see Azure Option C)
-├── OD.ipynb                               # Offline analysis notebook (not used at runtime)
-├── refrenceTDMscenario.html               # Reference prototype HTML (not linked from app)
-├── .whitesource                           # Mend/WhiteSource config (security scanning)
 │
 └── fifaweb/                               # ★ Application root — host THIS folder
     │
@@ -101,7 +98,7 @@ fifawebapp/                                # ← Git repository root
     │   │   └── route_travel_time/
     │   ├── baseline_weekend/              # Same structure as baseline_weekday
     │   ├── TDM Scenario/                  # TDM maps, OD travel time, baseline vs TDM
-    │   ├── incident_scenario/             # Incident scenario images (1, 2, 3)
+    │   ├── incident_scenario/             # Incident scenario 
     │   ├── priorEvents/                   # Prior event CSVs (Trip, percent, profile, special event)
     │   │   ├── arrivalDeparture/
     │   │   └── OD_Hourly_Flows/
@@ -110,36 +107,8 @@ fifawebapp/                                # ← Git repository root
     │   ├── OD_Hourly_Flows/               # Working copies of OD hourly CSVs
     │   ├── OD_routes/                     # unique_priority_routes.geojson
     │   ├── performance measure/           # scenario route performance + ridership CSV/GeoJSON
-    │   ├── parkingFacility/               # Parking facility GeoJSON
-    │   ├── hotels/                        # Hotel.json (Supply Inputs map)
-    │   ├── Priority Routes/               # Priority routes shapefile components
-    │   ├── transit_supply_map_circles.geojson
-    │   ├── nrg_origin_destination_routes.csv
-    │   ├── scenario_route_performance.csv
-    │   ├── stadiumAttendance*.csv
-    │   └── *.csv                          # Many event-level CSVs at the data/ root
-    │
-    ├── maps/                              # Standalone Deck.gl / Mapbox HTML exports
-    │   ├── heatmap_trips_map_AM.html      #  (used as standalone visualizations)
-    │   ├── heatmap_trips_map_MD.html
-    │   ├── heatmap_trips_map_OV.html
-    │   ├── heatmap_trips_map_PM.html
-    │   ├── hexagon_trips_map_AM.html
-    │   ├── hexagon_trips_map_MD.html
-    │   ├── hexagon_trips_map_OV.html
-    │   └── hexagon_trips_map_PM.html
-    │
-    ├── schema/
-    │   └── README.md                      # Demand Scenario CSV schema documentation
-    │
-    └── specs/                             # Feature specs and implementation notes (reference only)
-        ├── demand_scenario_spec.txt
-        ├── demand_scenario_implementation_notes.txt
-        ├── tmp_scenario_spec.txt
-        ├── tmp_scenario_implementation_notes.txt
-        ├── transit_targets.txt
-        └── road_closures/
-            └── nrg_closures.geojson
+
+
 ```
 
 ### Things to be aware of
@@ -158,7 +127,7 @@ fifawebapp/                                # ← Git repository root
 | **UI** | HTML5, CSS3, vanilla JavaScript (no framework) |
 | **Charts** | [D3.js v7](https://d3js.org/) → `fifaweb/js/d3.v7.min.js` |
 | **Maps** | [Leaflet](https://leafletjs.com/) → `fifaweb/js/leaflet.js` + `fifaweb/css/leaflet.css` |
-| **Embedded analytics** | ArcGIS Dashboards / Instant Apps, Felt embeds, Power BI iframes |
+| **Embedded analytics** | ArcGIS Dashboards / Instant Apps |
 | **Data** | Static CSV / GeoJSON / JSON / PNG under `fifaweb/data/`, loaded via `fetch()` |
 
 Where to get vendor files:
@@ -182,18 +151,8 @@ Place them at:
 2. Right-click `index.html` → **Open with Live Server**.
 3. URL should look like `http://127.0.0.1:5500/index.html`.
 
-### Option 2 — Python built-in server
 
-From the **`fifaweb`** directory:
-
-```bash
-cd fifaweb
-python -m http.server 8080
-```
-
-Open: <http://localhost:8080/index.html>
-
-### Option 3 — Node `serve`
+### Option 2 — Node `serve`
 
 ```bash
 npx serve fifaweb -p 8080
@@ -355,7 +314,7 @@ The default `nginx:alpine` is fine for most environments. Swap it if your org st
 
 The default nginx config serves files from `/usr/share/nginx/html/` on port 80 — exactly what this app needs. You only need to customize if your org requires:
 
-- Custom **CSP headers** to allow ArcGIS / Felt / Power BI iframes (see [Embedded maps](#embedded-maps-arcgis-felt-power-bi)).
+- Custom **CSP headers** to allow ArcGIS.
 - A specific compression policy, log format, or health-check path.
 
 If so, add an `nginx.conf` next to the Dockerfile and include it:
@@ -677,7 +636,7 @@ az storage account show \
 
 ---
 
-## Embedded maps (ArcGIS, Felt, Power BI)
+## Embedded maps (ArcGIS)
 
 Embedded maps work locally but can fail when hosted if the host’s headers or sharing settings are different from the source.
 
@@ -741,6 +700,3 @@ fifaweb/data/** filter=lfs diff=lfs merge=lfs -text
 
 ---
 
-## License and attribution
-
-This is a transportation planning tool for H-GAC FIFA 2026. Logos and embedded data are property of their respective organizations. Confirm sharing/usage rights for ArcGIS items, Felt maps, and Power BI dashboards before deploying publicly.
