@@ -188,9 +188,95 @@
     .gp-content h4 {
       margin: 0 0 6px;
     }
+
+    /* Full-width Game Plan layout — align card with header/footer span */
+    body[data-page="game-plan"] main {
+      max-width: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 12px 20px 16px;
+      box-sizing: border-box;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    #gamePlanContent {
+      width: 100%;
+      max-width: 100%;
+      height: calc((100vh - 120px) * 0.85) !important;
+      min-height: 612px;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #gamePlanContent .map-toolbar {
+      flex-shrink: 0;
+    }
+
+    #gamePlanContent .gp-body {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    #gamePlanContent .pm-tdm-layout {
+      grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+      width: 100%;
+      max-width: none;
+      gap: 24px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    #gamePlanContent .pm-tdm-tabs {
+      width: 100%;
+      max-height: 100%;
+      height: auto;
+      align-self: stretch;
+      overflow-y: auto;
+    }
+
+    #gamePlanContent .pm-tdm-tab {
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    #gamePlanContent .pm-tdm-panels {
+      width: 100%;
+      max-width: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      max-height: 100%;
+    }
+
+    #gamePlanContent .gp-content {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 1400px) {
+      #gamePlanContent .pm-tdm-layout {
+        grid-template-columns: 300px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      body[data-page="game-plan"] main {
+        padding: 12px 12px 20px;
+      }
+    }
   </style>
 </head>
-<body>
+<body data-page="game-plan">
   <header>
     <img src="assets/wc_logo 2.png" alt="FIFA Logo" class="logo" />
     <div class="tabs">
@@ -237,7 +323,7 @@
         </div>
       </div>
 
-      <div style="padding:20px; display:flex; flex-direction:column; gap:24px;">
+      <div class="gp-body">
         <div class="pm-tdm-layout">
           <nav class="pm-tdm-tabs">
             <button type="button" class="pm-tdm-tab pm-tdm-tab-active" data-tdm-tab-button="houston-host">Houston Host Committee</button>
