@@ -159,46 +159,13 @@
       overflow-x: hidden;
     }
 
-    .post-event-full-width {
-      width: 100vw;
-      max-width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      padding: 0;
-    }
-
-    .post-event-full-width .grid {
-      display: block;
-      width: 100vw;
-      max-width: 100vw;
-      margin: 0;
-      padding: 0;
-    }
-
-    .post-event-full-width .map-card {
-      width: 100vw;
-      max-width: 100vw;
-      margin: 0;
-      padding: 0;
-      border-radius: 0;
-      box-shadow: none;
-      height: calc(100vh - 80px) !important;
-      min-height: 1050px !important;
-    }
-
-    .post-event-full-width .map-toolbar {
-      padding: 12px 24px;
+    /* Toolbar layout for view toggle (iframe uses shared pm-baseline-* classes) */
+    #postEventMapContent .map-toolbar {
       display: flex;
       align-items: center;
-      gap: 24px;
+      justify-content: space-between;
       flex-wrap: wrap;
-    }
-
-    .post-event-full-width .map {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
+      gap: 12px;
     }
 
     /* View toggle (Travel Time / Congestion) */
@@ -288,17 +255,20 @@
     <img src="assets/image 2023.png" alt="HGAC Logo" class="logo" />
   </header>
 
-  <main class="post-event-full-width">
-    <div class="grid">
-      <div class="map-card" style="height: calc(100vh - 210px); min-height: 720px;">
-        <div class="map-toolbar">
-          <div id="peViewToggle" class="pe-view-toggle" role="tablist" aria-label="Post Event view">
-            <button type="button" class="pe-toggle-btn active" data-pe-view="travelTime" role="tab" aria-selected="true">Travel Time</button>
-            <button type="button" class="pe-toggle-btn" data-pe-view="congestion" role="tab" aria-selected="false">Congestion</button>
-          </div>
+  <main>
+    <div id="postEventMapContent" class="map-card pm-baseline-iframe-card">
+      <div class="map-toolbar">
+        <div class="pm-breadcrumb">
+          <strong>Post Event Analysis</strong>
+          <span id="peViewBreadcrumb" style="margin-left:4px; color:var(--muted); font-weight:500;">Travel Time</span>
         </div>
-        <iframe id="mapFrame" class="map" title="Post Event map dashboard"
-          src="https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176"></iframe>
+        <div id="peViewToggle" class="pe-view-toggle" role="tablist" aria-label="Post Event view">
+          <button type="button" class="pe-toggle-btn active" data-pe-view="travelTime" role="tab" aria-selected="true">Travel Time</button>
+          <button type="button" class="pe-toggle-btn" data-pe-view="congestion" role="tab" aria-selected="false">Congestion</button>
+        </div>
+      </div>
+      <div class="pm-baseline-iframe-wrap">
+        <iframe id="mapFrame" class="pm-baseline-iframe" title="Post Event map" loading="lazy"></iframe>
       </div>
     </div>
   </main>

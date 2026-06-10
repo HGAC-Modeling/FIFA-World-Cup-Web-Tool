@@ -12,8 +12,13 @@ async function loadCSV(url) {
   return d3.csvParse(text);
 }
 
-const POST_EVENT_TRAVEL_TIME_URL = "https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176";
-const POST_EVENT_CONGESTION_URL = "https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5";
+// ArcGIS apps on arcadis.maps.arcgis.com — same iframe embed pattern as Baseline volume / congestion.
+// Congestion uses Instant Compare (same app type as Baseline congestion).
+// Travel Time uses the org-portal dashboard URL (arcadis.maps.arcgis.com, not www.arcgis.com).
+const POST_EVENT_TRAVEL_TIME_URL =
+  'https://arcadis.maps.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
+const POST_EVENT_CONGESTION_URL =
+  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5';
 
 // Active view tab: 'travelTime' (default, shows dashboard with map + bar chart)
 // or 'congestion' (shows compare iframe; bar chart hidden via different source)
@@ -25,10 +30,14 @@ function getPostEventMapUrl(view) {
   return tab === 'congestion' ? POST_EVENT_CONGESTION_URL : POST_EVENT_TRAVEL_TIME_URL;
 }
 
-// Apply current tab + event to the iframe (and toggle button state)
+// Apply current tab to the iframe (same pattern as Baseline volume / congestion maps).
 function applyPostEventView() {
   if (postMapFrame) {
     postMapFrame.src = getPostEventMapUrl();
+  }
+  const breadcrumb = document.getElementById('peViewBreadcrumb');
+  if (breadcrumb) {
+    breadcrumb.textContent = postEventCurrentView === 'congestion' ? 'Congestion' : 'Travel Time';
   }
   document.querySelectorAll('#peViewToggle .pe-toggle-btn').forEach(btn => {
     const isActive = btn.getAttribute('data-pe-view') === postEventCurrentView;
