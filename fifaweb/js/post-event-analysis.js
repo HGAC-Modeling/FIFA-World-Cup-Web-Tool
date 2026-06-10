@@ -16,7 +16,8 @@ async function loadCSV(url) {
 // Congestion uses Instant Compare (same app type as Baseline congestion).
 // Travel Time uses the org-portal dashboard URL (arcadis.maps.arcgis.com, not www.arcgis.com).
 const POST_EVENT_TRAVEL_TIME_URL =
-  'https://arcadis.maps.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
+  'https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
+  // 'https://arcadis.maps.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
 const POST_EVENT_CONGESTION_DEFAULT =
   'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
 
