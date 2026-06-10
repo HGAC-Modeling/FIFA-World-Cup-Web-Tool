@@ -224,6 +224,25 @@
       display: flex;
       flex-direction: column;
       padding: 20px;
+      gap: 16px;
+    }
+
+    #gamePlanContent .gp-overview {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(59, 130, 246, 0.15);
+      border-left: 5px solid var(--accent, #2563eb);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.08);
+    }
+
+    #gamePlanContent .gp-overview p {
+      margin: 0;
+      line-height: 1.65;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     #gamePlanContent .pm-tdm-layout {
@@ -324,6 +343,15 @@
       </div>
 
       <div class="gp-body">
+        <section class="gp-overview">
+          <p>
+            The Game Plan presents a high-level summary of transportation planning and operational activities by stakeholder.
+            It draws on information collected through one-on-one meetings, stakeholder workshops, and publicly available website content.
+            The summary is intended to serve as a planning reference for H-GAC in future mega-event preparedness efforts.
+            It is not a comprehensive inventory of all stakeholder actions, but rather an overview of key activities relevant to
+            regional transportation planning and operations.
+          </p>
+        </section>
         <div class="pm-tdm-layout">
           <nav class="pm-tdm-tabs">
             <button type="button" class="pm-tdm-tab pm-tdm-tab-active" data-tdm-tab-button="houston-host">Houston Host Committee</button>
