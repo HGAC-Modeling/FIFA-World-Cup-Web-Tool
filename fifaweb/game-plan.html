@@ -152,35 +152,41 @@
       }
     }
 
-    /* Game Plan placeholder panel — centered entity name */
-    .gp-entity-placeholder {
+    .gp-content p {
+      margin: 0 0 8px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .gp-content ul,
+    .gp-content ol {
+      margin: 0;
+      padding-left: 1.2rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 360px;
-      padding: 48px 24px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #f0f7ff, #ffffff);
-      border: 1px solid rgba(59, 130, 246, 0.12);
-      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.06);
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
-    .gp-entity-placeholder .gp-entity-name {
-      font-size: 1.75rem;
-      font-weight: 700;
+    .gp-content a {
       color: var(--accent, #2563eb);
-      letter-spacing: 0.01em;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
-    .gp-entity-placeholder .gp-entity-sub {
-      display: block;
-      margin-top: 8px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--muted, #64748b);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .gp-content a:hover {
+      opacity: 0.85;
+    }
+
+    .gp-content h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .gp-content h4 {
+      margin: 0 0 6px;
     }
   </style>
 </head>
@@ -242,93 +248,266 @@
             <button type="button" class="pm-tdm-tab" data-tdm-tab-button="eado-dth">EaDo and DTH+</button>
             <button type="button" class="pm-tdm-tab" data-tdm-tab-button="has">HAS (Houston Airport System)</button>
             <button type="button" class="pm-tdm-tab" data-tdm-tab-button="regional-transit">Regional Transit</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="txdot">Texas Department of Transportation (TxDOT)</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="rideshare-tnc">Rideshare / Transportation Network Companies (TNCs)</button>
+            <button type="button" class="pm-tdm-tab" data-tdm-tab-button="port-houston">Port of Houston</button>
           </nav>
           <div class="pm-tdm-panels">
             <div class="pm-tdm-panel pm-tdm-panel-active" data-tdm-tab="houston-host">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">Houston Host Committee</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>Houston Host Committee</h3>
+                <p>
+                  The Houston Host Committee website includes the most up-to-date information:
+                  <a href="https://www.fwc26houston.com/" target="_blank" rel="noopener noreferrer">https://www.fwc26houston.com/</a>
+                </p>
+                <p>It is the official home of the FIFA World Cup 2026 in Houston and provides information on:</p>
+                <ul>
+                  <li>Latest news and media inquiry</li>
+                  <li>FIFA Fan Festival in East Downtown</li>
+                  <li>Plan visit and find details about specific matches</li>
+                  <li>Community and volunteer opportunities</li>
+                </ul>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="metro">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">METRO</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>METRO</h3>
+                <p>
+                  METRO released routes and service improvements for FIFA World Cup 2026:
+                  <a href="https://www.ridemetro.org/world-cup" target="_blank" rel="noopener noreferrer">https://www.ridemetro.org/world-cup</a>
+                </p>
+                <p>The website includes information for fans:</p>
+                <ul>
+                  <li>How to get to Houston Stadium</li>
+                  <li>How to get to the FIFA Fan Festival</li>
+                  <li>How to get to downtown Houston</li>
+                  <li>Airport information for out-of-town visitors</li>
+                  <li>Ways to pay fare</li>
+                  <li>Answers to common questions</li>
+                </ul>
+              </section>
+              <section class="gp-content">
+                <h4>Operations Plan</h4>
+                <p>
+                  In February 2026, METRO released their public safety, customer experience and operations plan for FIFA World Cup 2026.
+                  Highlights of the operations plan are provided in the PowerPoint presentation.
+                </p>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="transtar">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">TranStar</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>TranStar</h3>
+                <p>
+                  TranStar website provides real-time information on traffic, incidents, emergencies, construction and road closures:
+                  <a href="https://www.houstontranstar.org/" target="_blank" rel="noopener noreferrer">https://www.houstontranstar.org/</a>
+                </p>
+                <p>During FIFA 2026 World Cup, TranStar will serve as the operational enabler for:</p>
+                <ul>
+                  <li>Regional and statewide coordination</li>
+                  <li>Freeway and frontage road staging</li>
+                  <li>Incident management and traffic operations response</li>
+                  <li>Centralized operations</li>
+                </ul>
+              </section>
+              <section class="gp-content">
+                <h4>Strategies</h4>
+                <ul>
+                  <li>Identified gameday freeway bottlenecks and slowdowns from modeling</li>
+                  <li>Workshops focused on operational readiness for optimal staging plan, incident response, bottleneck mitigation, and frontage road operations</li>
+                  <li>Coordinated with Tow-and-Go program to communicate clearance operation plan</li>
+                  <li>Alternative frontage road and arterial routes for traffic diversion in case of major freeway incident and closure (identified through incident scenario modeling)</li>
+                  <li>Finalize time-of-day deployment windows around expected peaks near stadium: 9 AM–12 PM ingress and 2 PM–5 PM egress for weekday noon matches</li>
+                  <li>Translate modeled diversion paths into operator playbooks that specify when to shift traffic to frontage roads versus alternative arterials, and who owns the decision for each scenario</li>
+                  <li>Run at least one command-and-control rehearsal with TxDOT, HPD, HCSO, METRO PD, and tow vendors focused on a major I-610 or SH 288 incident during stadium ingress</li>
+                  <li>Publish a concise operations matrix tying each hotspot to lead agency, backup agency, trigger condition, staging asset, and public-information channel</li>
+                </ul>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="city-houston">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">City of Houston</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>City of Houston</h3>
+                <p>
+                  City of Houston Public Works (HPW) manages arterial network and traffic control signals.
+                  During FIFA 2026 World Cup, HPW will lead arterial operations around stadium, Fan Fest and adjacent districts.
+                </p>
+              </section>
+              <section class="gp-content">
+                <h4>Strategies</h4>
+                <ul>
+                  <li>Identified key arterial corridors through modeling and expected traffic surge on game days for each corridor</li>
+                  <li>Prioritized corridors for signal timing and operational improvements</li>
+                  <li>State of good infrastructure and equipment repair early on for event readiness</li>
+                  <li>Complete corridor-level retiming and confirm field validation before first match window</li>
+                  <li>Implement advanced signal timing systems on key corridors</li>
+                  <li>Dedicated technicians in high-profile areas</li>
+                  <li>Use traffic-signal consultants for active arterial management</li>
+                  <li>Draw technician staffing plan based on event peaks and pre-position technicians in field before any potential failure occurs</li>
+                  <li>Ensure coordination with TranStar so all traffic signal interventions complement each other and there are no conflicting interventions</li>
+                  <li>Prepare contingency timing plans for scenarios early on so that they can be pushed and implemented quickly when needed</li>
+                </ul>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="hgac-commute">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">H-GAC Commute Solutions</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>H-GAC Commute Solutions</h3>
+                <p>
+                  H-GAC Commute Solutions group released <em>Lift-Off to a Better Commute</em> and <em>What's Your Game Plan</em>:
+                  <a href="https://www.yourcommutesolution.org/game-plan" target="_blank" rel="noopener noreferrer">https://www.yourcommutesolution.org/game-plan</a>
+                </p>
+                <p>It provides the following travel demand management (TDM) solutions:</p>
+                <ul>
+                  <li>Event calendar and high traffic days</li>
+                  <li>For residents — build your commute plan</li>
+                  <li>For businesses — employer toolkit</li>
+                  <li>For media — media kit</li>
+                  <li>Information on telework, carpool, vanpool, and emergency ride home program</li>
+                  <li>Link to transit agency updates and park &amp; ride maps</li>
+                </ul>
+              </section>
+              <section class="gp-content">
+                <p>
+                  The group hosted several in-person and virtual workshops with management districts and community outreach
+                  to increase awareness, provide resources and answer questions.
+                </p>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="eado-dth">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">EaDo and DTH+</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>EaDo and Downtown Houston+</h3>
+                <p>
+                  East Downtown (EaDo) and Downtown Houston+ management districts serve as place-based stewards in and around
+                  the 39-day FIFA Fan Festival. The management districts collaborated with many stakeholders so that the
+                  region is ready for this global event.
+                </p>
+              </section>
+              <section class="gp-content">
+                <h4>Event Readiness</h4>
+                <p>
+                  Leading up to the FIFA World Cup 2026, several capital infrastructure upgrades were made in the districts.
+                  Released communications on how Houston is getting ready for the FIFA World Cup 2026 with more than 200 projects
+                  and nearly $500 million in citywide investment.
+                </p>
+                <p>
+                  Houston Business Readiness Playbook consolidates critical information businesses need to operate confidently
+                  during the tournament including, but not limited to cultural profiles, traffic demand projections (page 7),
+                  permitting, do's &amp; don'ts, and much more.
+                </p>
+              </section>
+              <section class="gp-content">
+                <h4>Mobility Activities</h4>
+                <p>
+                  Mobility related activities led by the management districts include first-mile and last-mile connectivity,
+                  wayfinding, sidewalk improvements, lighting and safety on Columbia Tap and Trail among many others.
+                </p>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="has">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">HAS (Houston Airport System)</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>Houston Airport System (HAS)</h3>
+                <p>
+                  To support FIFA World Cup 2026 operations across the three Houston airports, HAS developed the airport
+                  operational planning framework:
+                </p>
+                <ul>
+                  <li>FIFA Mobility Plan coordination with the Houston Host Committee</li>
+                  <li>Passenger demand forecasting</li>
+                  <li>Airport capacity analysis &amp; stress points (checkpoints, CBP processing, curbsides, staging areas)</li>
+                </ul>
+              </section>
+              <section class="gp-content">
+                <h4>Landside Operations</h4>
+                <p>
+                  Overlay historical demand with anticipated inbound/outbound fan movements, air-service load factor, seat count,
+                  and charter tracking to plan for passenger traffic. To manage landside operations during peak demand, the HAS
+                  mobility plan will focus on:
+                </p>
+                <ul>
+                  <li>Review of historical curbside and landside performance with SMEs</li>
+                  <li>Validation of flow rates, dwell times, and turnaround speeds under peak demand</li>
+                  <li>Staging-lot planning for all modes of transportation</li>
+                  <li>Ground transportation and mobility planning</li>
+                  <li>Coordination with METRO and rideshare operators on capacity and access</li>
+                </ul>
+              </section>
+              <section class="gp-content">
+                <h4>Airport Command Center</h4>
+                <p>
+                  HAS will have a dedicated FIFA World Cup Airport Command Center in a designated space within the IAH Integrated
+                  Coordination Center (ICC) to provide real-time visibility into key performance indicators by:
+                </p>
+                <ul>
+                  <li>Receiving operational information from IAH, HOU, and EFD</li>
+                  <li>Maintaining situational awareness of airport operations during tournament play</li>
+                  <li>Monitoring passenger volumes, operational impacts, and disruptions</li>
+                  <li>Coordinating airport operational responses when needed</li>
+                  <li>Providing updates and operational reporting to the City of Houston FIFA Area Command and airport key stakeholders</li>
+                </ul>
               </section>
             </div>
 
             <div class="pm-tdm-panel" data-tdm-tab="regional-transit">
-              <section>
-                <div class="gp-entity-placeholder">
-                  <div>
-                    <div class="gp-entity-name">Regional Transit</div>
-                    <span class="gp-entity-sub">Stakeholder</span>
-                  </div>
-                </div>
+              <section class="gp-content">
+                <h3>Regional Transit Providers</h3>
+                <p>
+                  Coordinated with regional transit providers through Regional Transit Coordination Subcommittee (RTCS) meeting.
+                  A few regional transit providers including Fort Bend Transit and Woodlands Township expressed interest in
+                  expanding transit services during FIFA World Cup 2026 but expressed that funding was constrained.
+                </p>
+                <p>
+                  The Woodlands Township shared plans for The Woodlands Express enhanced transit service during the event between
+                  three town center locations and Houston downtown and NRG stadium.
+                </p>
+              </section>
+            </div>
+
+            <div class="pm-tdm-panel" data-tdm-tab="txdot">
+              <section class="gp-content">
+                <h3>Texas Department of Transportation (TxDOT)</h3>
+                <p>TxDOT has undertaken several initiatives to improve mobility during FIFA World Cup 2026 in Houston:</p>
+                <ul>
+                  <li>Temporary construction pause from June 1 through August 1 for certain projects</li>
+                  <li>Access restoration in construction areas by reopening certain roadways and pedestrian areas for use during event</li>
+                  <li>Improved signage, expanded traffic monitoring, driver information and messaging</li>
+                  <li>Landscaping and tree-planting along major corridors</li>
+                  <li>Corridor cleaning, painting and visual upgrades</li>
+                </ul>
+              </section>
+            </div>
+
+            <div class="pm-tdm-panel" data-tdm-tab="rideshare-tnc">
+              <section class="gp-content">
+                <h3>Rideshare / Transportation Network Companies (TNCs)</h3>
+                <p>
+                  Coordinated early with Uber and Lyft to facilitate communication exchange with NRG stadium, City of Houston
+                  and Host Committee. Discussed the following issues:
+                </p>
+                <ul>
+                  <li>Share road closure and TNC circulation plans early for both stadium and Fan Fest</li>
+                  <li>Multiple designated pickup and drop-off zones for added capacity</li>
+                  <li>Early permitting of curb plans</li>
+                  <li>Geofenced pickup and drop-off zones to prevent unsafe behavior</li>
+                  <li>Use app-based geofencing, wayfinding signs, and advance visitor messaging together so fans understand where pickup is allowed and how far they may need to walk</li>
+                </ul>
+              </section>
+            </div>
+
+            <div class="pm-tdm-panel" data-tdm-tab="port-houston">
+              <section class="gp-content">
+                <h3>Port of Houston</h3>
+                <p>
+                  Port of Houston was an informed stakeholder with communications through workshops and meetings on anticipated
+                  high traffic times. Discussed road closures in East Downtown and communicating them to traffic map providers
+                  early on, diversion of truck traffic to avoid high delay area on game days, sharing information with freight
+                  partners so they can schedule their routes and delivery to avoid getting stuck in traffic, evaluate temporary
+                  suspension of toll on BW 8 to encourage diversion of truck to east and north — avoiding areas near stadium
+                  and downtown, modeled potential disruption of traffic on Sidney Sherman Bridge (I-610 East Loop) and diversion routes.
+                </p>
               </section>
             </div>
           </div>
