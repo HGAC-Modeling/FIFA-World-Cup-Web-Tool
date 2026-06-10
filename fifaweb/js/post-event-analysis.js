@@ -17,17 +17,32 @@ async function loadCSV(url) {
 // Travel Time uses the org-portal dashboard URL (arcadis.maps.arcgis.com, not www.arcgis.com).
 const POST_EVENT_TRAVEL_TIME_URL =
   'https://arcadis.maps.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
-const POST_EVENT_CONGESTION_URL =
-  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=fb2f0a54d9a14fa2b57ddbe5b25616f5';
+const POST_EVENT_CONGESTION_DEFAULT =
+  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
+
+// Per-match congestion maps — same Baseline Weekday compare app until unique appids are provided.
+const POST_EVENT_CONGESTION_MAPS = {
+  june14_2026_germany_curacao: POST_EVENT_CONGESTION_DEFAULT,
+  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_DEFAULT,
+  june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_DEFAULT,
+  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_DEFAULT,
+  june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_DEFAULT,
+  june29_2026_groupc_groupf: POST_EVENT_CONGESTION_DEFAULT,
+  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_DEFAULT
+};
 
 // Active view tab: 'travelTime' (default, shows dashboard with map + bar chart)
 // or 'congestion' (shows compare iframe; bar chart hidden via different source)
 let postEventCurrentView = 'travelTime';
 
-// Resolve which iframe URL to load based on the active view tab
-function getPostEventMapUrl(view) {
+// Resolve which iframe URL to load based on the active view tab and selected event.
+function getPostEventMapUrl(view, eventKey) {
   const tab = view || postEventCurrentView;
-  return tab === 'congestion' ? POST_EVENT_CONGESTION_URL : POST_EVENT_TRAVEL_TIME_URL;
+  if (tab === 'congestion') {
+    const key = eventKey || postEventCurrentEvent;
+    return POST_EVENT_CONGESTION_MAPS[key] || POST_EVENT_CONGESTION_DEFAULT;
+  }
+  return POST_EVENT_TRAVEL_TIME_URL;
 }
 
 // Apply current tab to the iframe (same pattern as Baseline volume / congestion maps).
@@ -38,6 +53,10 @@ function applyPostEventView() {
   const breadcrumb = document.getElementById('peViewBreadcrumb');
   if (breadcrumb) {
     breadcrumb.textContent = postEventCurrentView === 'congestion' ? 'Congestion' : 'Travel Time';
+  }
+  const eventControls = document.getElementById('peEventControls');
+  if (eventControls) {
+    eventControls.hidden = postEventCurrentView !== 'congestion';
   }
   document.querySelectorAll('#peViewToggle .pe-toggle-btn').forEach(btn => {
     const isActive = btn.getAttribute('data-pe-view') === postEventCurrentView;
@@ -83,7 +102,7 @@ const POST_EVENT_DATA_CONFIG = {
 };
 
 // DOM elements will be initialized after DOM is loaded
-let postMapFrame, postBuffer, postBufferOut, postTimeSelector, postTimeSlider, postPlayButton, postChordDiagram, postArrivalChart, postDepartureChart, postSpecialEventData;
+let postEventSel, postMapFrame, postBuffer, postBufferOut, postTimeSelector, postTimeSlider, postPlayButton, postChordDiagram, postArrivalChart, postDepartureChart, postSpecialEventData;
 
 // Post Event Analysis data cache
 let postEventDataCache = {};
@@ -111,6 +130,16 @@ function setupPostEventEventListeners() {
       applyPostEventView();
     });
   });
+
+  // Event selector — visible for Congestion only; updates congestion map URL.
+  if (postEventSel) {
+    postEventSel.addEventListener('change', () => {
+      postEventCurrentEvent = postEventSel.value;
+      if (postEventCurrentView === 'congestion' && postMapFrame) {
+        postMapFrame.src = getPostEventMapUrl('congestion', postEventCurrentEvent);
+      }
+    });
+  }
 
   // Buffer slider listener
   if (postBuffer) {
@@ -686,6 +715,7 @@ function stopPostEventAnimation() {
 
 // Initialize DOM elements
 function initializePostEventDOMElements() {
+  postEventSel = document.getElementById('eventSel');
   postMapFrame = document.getElementById('mapFrame');
   postBuffer = document.getElementById('bufferRange');
   postBufferOut = document.getElementById('bufferOut');
@@ -716,6 +746,12 @@ async function initializePostEventData() {
     setupPostEventEventListeners();
 
     // Always initialize map in case this page is running in map-only mode.
+    if (postEventSel && !postEventSel.value) {
+      postEventSel.value = postEventCurrentEvent;
+    }
+    if (postEventSel) {
+      postEventCurrentEvent = postEventSel.value || postEventCurrentEvent;
+    }
     applyPostEventView();
 
     // If analytic containers are missing, stop after map setup.
