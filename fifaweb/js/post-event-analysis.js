@@ -13,47 +13,72 @@ async function loadCSV(url) {
 }
 
 // ArcGIS apps on arcadis.maps.arcgis.com — same iframe embed pattern as Baseline volume / congestion.
-// Congestion uses Instant Compare (same app type as Baseline congestion).
-// Travel Time uses the org-portal dashboard URL (arcadis.maps.arcgis.com, not www.arcgis.com).
-const POST_EVENT_TRAVEL_TIME_URL =
+const POST_EVENT_TRAVEL_TIME_1HOUR_URL =
   'https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
-  // 'https://arcadis.maps.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
-const POST_EVENT_CONGESTION_DEFAULT =
+const POST_EVENT_TRAVEL_TIME_15MIN_URL =
+  'https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
+
+const POST_EVENT_CONGESTION_1HOUR_DEFAULT =
+  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
+const POST_EVENT_CONGESTION_15MIN_DEFAULT =
   'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
 
-// Per-match congestion maps — same Baseline Weekday compare app until unique appids are provided.
-const POST_EVENT_CONGESTION_MAPS = {
-  june14_2026_germany_curacao: POST_EVENT_CONGESTION_DEFAULT,
-  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_DEFAULT,
-  june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_DEFAULT,
-  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_DEFAULT,
-  june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_DEFAULT,
-  june29_2026_groupc_groupf: POST_EVENT_CONGESTION_DEFAULT,
-  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_DEFAULT
+// Per-match congestion maps (1-hour) — update when unique appids are provided.
+const POST_EVENT_CONGESTION_1HOUR_MAPS = {
+  june14_2026_germany_curacao: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june29_2026_groupc_groupf: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_1HOUR_DEFAULT
 };
 
-// Active view tab: 'travelTime' (default, shows dashboard with map + bar chart)
-// or 'congestion' (shows compare iframe; bar chart hidden via different source)
-let postEventCurrentView = 'travelTime';
+// Per-match congestion maps (15-min) — same links for now; update when unique appids are provided.
+const POST_EVENT_CONGESTION_15MIN_MAPS = {
+  june14_2026_germany_curacao: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june29_2026_groupc_groupf: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_15MIN_DEFAULT
+};
 
-// Resolve which iframe URL to load based on the active view tab and selected event.
-function getPostEventMapUrl(view, eventKey) {
+// Active view: 'travelTime' | 'congestion'; interval: '1hour' | '15min'
+let postEventCurrentView = 'travelTime';
+let postEventCurrentInterval = '1hour';
+
+const POST_EVENT_INTERVAL_LABELS = {
+  '1hour': '1-Hour',
+  '15min': '15-min'
+};
+
+// Resolve which iframe URL to load based on view, interval, and selected event.
+function getPostEventMapUrl(view, eventKey, interval) {
   const tab = view || postEventCurrentView;
+  const intv = interval || postEventCurrentInterval;
+  const key = eventKey || postEventCurrentEvent;
+
   if (tab === 'congestion') {
-    const key = eventKey || postEventCurrentEvent;
-    return POST_EVENT_CONGESTION_MAPS[key] || POST_EVENT_CONGESTION_DEFAULT;
+    const maps = intv === '15min' ? POST_EVENT_CONGESTION_15MIN_MAPS : POST_EVENT_CONGESTION_1HOUR_MAPS;
+    const fallback = intv === '15min' ? POST_EVENT_CONGESTION_15MIN_DEFAULT : POST_EVENT_CONGESTION_1HOUR_DEFAULT;
+    return maps[key] || fallback;
   }
-  return POST_EVENT_TRAVEL_TIME_URL;
+
+  return intv === '15min' ? POST_EVENT_TRAVEL_TIME_15MIN_URL : POST_EVENT_TRAVEL_TIME_1HOUR_URL;
 }
 
-// Apply current tab to the iframe (same pattern as Baseline volume / congestion maps).
+// Apply current view + interval to the iframe.
 function applyPostEventView() {
   if (postMapFrame) {
     postMapFrame.src = getPostEventMapUrl();
   }
   const breadcrumb = document.getElementById('peViewBreadcrumb');
   if (breadcrumb) {
-    breadcrumb.textContent = postEventCurrentView === 'congestion' ? 'Congestion' : 'Travel Time';
+    const viewLabel = postEventCurrentView === 'congestion' ? 'Congestion' : 'Travel Time';
+    const intervalLabel = POST_EVENT_INTERVAL_LABELS[postEventCurrentInterval] || postEventCurrentInterval;
+    breadcrumb.textContent = `${viewLabel} / ${intervalLabel}`;
   }
   const eventControls = document.getElementById('peEventControls');
   if (eventControls) {
@@ -61,6 +86,11 @@ function applyPostEventView() {
   }
   document.querySelectorAll('#peViewToggle .pe-toggle-btn').forEach(btn => {
     const isActive = btn.getAttribute('data-pe-view') === postEventCurrentView;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+  document.querySelectorAll('#peIntervalToggle .pe-toggle-btn').forEach(btn => {
+    const isActive = btn.getAttribute('data-pe-interval') === postEventCurrentInterval;
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
   });
@@ -132,12 +162,22 @@ function setupPostEventEventListeners() {
     });
   });
 
+  // Interval toggle (1-Hour / 15-min) — applies to both Travel Time and Congestion.
+  document.querySelectorAll('#peIntervalToggle .pe-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-pe-interval');
+      if (!next || next === postEventCurrentInterval) return;
+      postEventCurrentInterval = next;
+      applyPostEventView();
+    });
+  });
+
   // Event selector — visible for Congestion only; updates congestion map URL.
   if (postEventSel) {
     postEventSel.addEventListener('change', () => {
       postEventCurrentEvent = postEventSel.value;
-      if (postEventCurrentView === 'congestion' && postMapFrame) {
-        postMapFrame.src = getPostEventMapUrl('congestion', postEventCurrentEvent);
+      if (postEventCurrentView === 'congestion') {
+        applyPostEventView();
       }
     });
   }

@@ -213,6 +213,23 @@
       outline-offset: 2px;
     }
 
+    .pe-interval-toggle {
+      background: #fff;
+      border-color: rgba(91, 108, 248, 0.22);
+    }
+
+    .pe-interval-toggle .pe-toggle-btn {
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    .pe-toolbar-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(91, 108, 248, 0.2);
+      flex-shrink: 0;
+    }
+
     .pe-event-controls {
       display: flex;
       align-items: center;
@@ -309,6 +326,11 @@
           <div id="peViewToggle" class="pe-view-toggle" role="tablist" aria-label="Post Event view">
             <button type="button" class="pe-toggle-btn active" data-pe-view="travelTime" role="tab" aria-selected="true">Travel Time</button>
             <button type="button" class="pe-toggle-btn" data-pe-view="congestion" role="tab" aria-selected="false">Congestion</button>
+          </div>
+          <span class="pe-toolbar-divider" aria-hidden="true"></span>
+          <div id="peIntervalToggle" class="pe-view-toggle pe-interval-toggle" role="tablist" aria-label="Time interval">
+            <button type="button" class="pe-toggle-btn active" data-pe-interval="1hour" role="tab" aria-selected="true">1-Hour</button>
+            <button type="button" class="pe-toggle-btn" data-pe-interval="15min" role="tab" aria-selected="false">15-min</button>
           </div>
           <div id="peEventControls" class="pe-event-controls" hidden>
             <label for="eventSel">Post Event Match:</label>
