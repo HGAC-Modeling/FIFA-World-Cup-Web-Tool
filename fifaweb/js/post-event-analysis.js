@@ -16,7 +16,7 @@ async function loadCSV(url) {
 const POST_EVENT_TRAVEL_TIME_1HOUR_URL =
   'https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
 const POST_EVENT_TRAVEL_TIME_15MIN_URL =
-  'https://www.arcgis.com/apps/dashboards/7f4a466a2de649eea587699a9f2e5176';
+  'https://www.arcgis.com/apps/dashboards/367b42146b294672b87fefa9db00faf8';
 
 const POST_EVENT_CONGESTION_1HOUR_DEFAULT =
   'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
