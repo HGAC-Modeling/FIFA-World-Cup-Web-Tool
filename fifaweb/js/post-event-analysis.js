@@ -21,7 +21,7 @@ const POST_EVENT_TRAVEL_TIME_15MIN_URL =
 const POST_EVENT_CONGESTION_1HOUR_DEFAULT =
   'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=8770fc5b16784fef8e59786d912da6d8';
 const POST_EVENT_CONGESTION_15MIN_DEFAULT =
-  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
+  'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=cc8ffabdae1646128fc673ad219e5cf5';
 
 // Per-match congestion maps (1-hour) — update when unique appids are provided.
 const POST_EVENT_CONGESTION_1HOUR_MAPS = {
