@@ -19,7 +19,7 @@ const POST_EVENT_TRAVEL_TIME_15MIN_URL =
   'https://www.arcgis.com/apps/dashboards/367b42146b294672b87fefa9db00faf8';
 
 const POST_EVENT_CONGESTION_1HOUR_DEFAULT =
-  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
+  'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=8770fc5b16784fef8e59786d912da6d8';
 const POST_EVENT_CONGESTION_15MIN_DEFAULT =
   'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=17a305ab5f2d4f0ea12419fdfe91c1fd';
 
