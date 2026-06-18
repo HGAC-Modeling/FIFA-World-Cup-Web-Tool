@@ -26,7 +26,7 @@ const POST_EVENT_CONGESTION_15MIN_DEFAULT =
 // Per-match congestion maps (1-hour) — update when unique appids are provided.
 const POST_EVENT_CONGESTION_1HOUR_MAPS = {
   june14_2026_germany_curacao: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
-  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june17_2026_portugal_playoff1: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=e47d502203024746a1f1bdc3eb3afbcb',
   june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
   june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
   june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
@@ -37,7 +37,7 @@ const POST_EVENT_CONGESTION_1HOUR_MAPS = {
 // Per-match congestion maps (15-min) — same links for now; update when unique appids are provided.
 const POST_EVENT_CONGESTION_15MIN_MAPS = {
   june14_2026_germany_curacao: POST_EVENT_CONGESTION_15MIN_DEFAULT,
-  june17_2026_portugal_playoff1: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june17_2026_portugal_playoff1: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=760afe205dbe4e3e8b2f1ca554deb329',
   june20_2026_netherlands_playoffb: POST_EVENT_CONGESTION_15MIN_DEFAULT,
   june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_15MIN_DEFAULT,
   june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_15MIN_DEFAULT,
