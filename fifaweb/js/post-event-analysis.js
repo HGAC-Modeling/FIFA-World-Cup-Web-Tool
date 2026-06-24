@@ -28,7 +28,7 @@ const POST_EVENT_CONGESTION_1HOUR_MAPS = {
   june14_2026_germany_curacao: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
   june17_2026_portugal_playoff1: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=e47d502203024746a1f1bdc3eb3afbcb',
   june20_2026_netherlands_playoffb: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=5f4ec80460114411807d4eec6d7ba997',
-  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
+  june23_2026_portugal_uzbekistan: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=d3ad4bde4ad740f2b5916fb02d11316b',
   june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
   june29_2026_groupc_groupf: POST_EVENT_CONGESTION_1HOUR_DEFAULT,
   july4_2026_winner73_winner74: POST_EVENT_CONGESTION_1HOUR_DEFAULT
@@ -39,7 +39,7 @@ const POST_EVENT_CONGESTION_15MIN_MAPS = {
   june14_2026_germany_curacao: POST_EVENT_CONGESTION_15MIN_DEFAULT,
   june17_2026_portugal_playoff1: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=760afe205dbe4e3e8b2f1ca554deb329',
   june20_2026_netherlands_playoffb: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=d18d0c262447489f96332e4742ee6c3b',
-  june23_2026_portugal_uzbekistan: POST_EVENT_CONGESTION_15MIN_DEFAULT,
+  june23_2026_portugal_uzbekistan: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=5b687f82f8084034a1be8f47d17b4957',
   june26_2026_capeverde_saudiarabia: POST_EVENT_CONGESTION_15MIN_DEFAULT,
   june29_2026_groupc_groupf: POST_EVENT_CONGESTION_15MIN_DEFAULT,
   july4_2026_winner73_winner74: POST_EVENT_CONGESTION_15MIN_DEFAULT
