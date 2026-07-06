@@ -31,7 +31,7 @@ const POST_EVENT_CONGESTION_1HOUR_MAPS = {
   june23_2026_portugal_uzbekistan: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=d3ad4bde4ad740f2b5916fb02d11316b',
   june26_2026_capeverde_saudiarabia: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=ec9d16b23b4c42a9ac71bce5c74dd8c9',
   june29_2026_groupc_groupf: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=69cf166e0d0f4d38b05cd250b239dde4',
-  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_1HOUR_DEFAULT
+  july4_2026_winner73_winner74: 'https://arcadis.maps.arcgis.com/apps/instant/compare/index.html?appid=c5fcb88355474ff3a817f40e140896b5'
 };
 
 // Per-match congestion maps (15-min) — same links for now; update when unique appids are provided.
@@ -42,7 +42,7 @@ const POST_EVENT_CONGESTION_15MIN_MAPS = {
   june23_2026_portugal_uzbekistan: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=5b687f82f8084034a1be8f47d17b4957',
   june26_2026_capeverde_saudiarabia: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=1d13d28b2531446a993a81766bf5406b',
   june29_2026_groupc_groupf: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=9bb2942eb7c744309ef632331ebdef58',
-  july4_2026_winner73_winner74: POST_EVENT_CONGESTION_15MIN_DEFAULT
+  july4_2026_winner73_winner74: 'https://arcadis.maps.arcgis.com/apps/mapviewer/index.html?webmap=d4fe9a2185a640a18956ebdc03aa3c9b'
 };
 
 // Active view: 'travelTime' | 'congestion'; interval: '1hour' | '15min'
